@@ -64,6 +64,8 @@ this contract; the [release contract](../docs/releases/releases.md) owns release
 
 ## Readable release layout
 
+- Keep adjacent bullets in a category together without blank lines between them.
+  Leave a blank line after headings and around fenced code examples.
 - Give each bullet one coherent outcome, normally in one or two short sentences.
   Split independent changes into separate bullets even when they belong to the
   same release or hard cut. Wrapping source lines does not split a rendered
