@@ -129,6 +129,23 @@ TOML
     printf '# Changelog\n\n## [1.2.4]\n\n- Prepared change.\n\n## [1.2.3] - 2026-10-12\n\n- Previous.\n' > "$root/CHANGELOG.md"
     (cd "$root" && "$REAL_CARGO" generate-lockfile > /dev/null)
 }
+# A resolved path dependency can own its version outside the coordinated workspace.
+root="$fixture/path-consumer"
+make_workspace "$root"
+mkdir -p "$root/helper/src"
+printf '[package]\nname="helper"\nversion="0.0.0"\nedition="2024"\n[workspace]\n' > "$root/helper/Cargo.toml"
+touch "$root/helper/src/lib.rs"
+sed -i.bak '/^members = /a\
+exclude = ["helper"]
+' "$root/Cargo.toml"
+printf '\n[dependencies]\nhelper = { path = "../helper" }\n' >> "$root/primary/Cargo.toml"
+(cd "$root" && "$REAL_CARGO" generate-lockfile && bash "$helper" prepare primary && bash "$helper" check primary)
+"${YQ:-yq}" -p toml -o json '.' "$root/Cargo.lock" |
+    jq -e '[.package[] | select(.name == "helper") | .version] == ["0.0.0"]' > /dev/null
+perl -0pi -e 's/(name = "helper"\nversion = ")0\.0\.0/${1}0.0.1/' "$root/Cargo.lock"
+if (cd "$root" && bash "$helper" check-graph primary); then
+    echo 'stale nonmember identity accepted' >&2; exit 1
+fi
 mkdir "$fixture/success"
 make_workspace "$fixture/success"
 # Tool/allowance admission must refuse before a preparation transaction or write.

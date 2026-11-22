@@ -101,10 +101,11 @@ architecture on another.
   as JSON, SQL and expected output. Rust snippets used as parser/scanner input or
   compiler qualification cases remain legitimate test data; they must not be
   used to patch an application's executable implementation.
-- Place module-wide types after imports and any required endpoint group.
-  Prefer a section-specific type immediately above the operations that use it.
-  Give handwritten structs and enums the standard type header, including
-  small private helpers.
+- Follow the [shared module ordering and type-header rules](../../TOKO-TOOLING.md#rust-workspaces-and-portable-tooling).
+  In a policy module, put the named settings near the top and keep an anonymous
+  compile-time assertion with the declarations it validates.
+  Give handwritten structs and enums the standard type header, including small
+  private helpers.
 
   ```rust
   ///

@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.46.1] - Unreleased
+
+### 🐛 Fixed
+
+- Coordinated Cargo releases verify local path dependencies against the resolved graph and bump only workspace members. [#403](https://github.com/dragginzgame/toko-tooling/issues/403)
+
+### 🥾 Governance
+
+- Prefer named module-wide Rust constants before module-wide types, after imports
+  and any required endpoint group. Keep section-local constants and compile-time
+  assertions with the declarations or operations they support.
+
 ## [0.46.0] - 2026-11-20
 
 ### ⚠️ Breaking
