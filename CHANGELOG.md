@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.46.3] - Unreleased
+
+### 🥾 Governance
+
+- Keep changelog bullets together within each category and leave blank lines around fenced examples.
+
 ## [0.46.2] - 2026-11-22
 
 ### 🐛 Fixed
