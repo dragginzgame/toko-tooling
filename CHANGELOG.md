@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.46.2] - Unreleased
+
+### 🐛 Fixed
+
+- Admit optional local dependencies during coordinated Cargo release checks and preserve their independent versions. [#404](https://github.com/dragginzgame/toko-tooling/issues/404)
+- Refuse a member with a literal package version before rendering or installing release metadata, and identify its manifest. [#405](https://github.com/dragginzgame/toko-tooling/issues/405)
+- Resolve relative publication evidence directories from the working directory even with `CDPATH` set. [#406](https://github.com/dragginzgame/toko-tooling/issues/406)
+
 ## [0.46.1] - 2026-11-22
 
 ### 🐛 Fixed

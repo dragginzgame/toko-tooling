@@ -99,7 +99,11 @@ for goal in publish-check publish; do
     done
 done
 reset_case
-PUB_WAIT_PREPARE=1 run -j2 publish-check
+CDPATH=. PUB_WAIT_PREPARE=1 run -j2 publish-check CARGO_PUBLISH_EVIDENCE_ROOT='relative evidence'
+attempts=('relative evidence'/check.selection.*/arguments)
+[[ ${#attempts[@]} == 1 && -f "${attempts[0]}" ]]
+printf '%s\0' cargo publish --locked --registry crates-io --package library@1.2.3 --package cli@2.0.0 --dry-run > "$fixture/expected-arguments"
+cmp "$fixture/expected-arguments" "${attempts[0]}"
 printf '%s\n' metadata prepare verify publish > "$fixture/expected-events"
 cmp "$fixture/expected-events" "$fixture/events"
 

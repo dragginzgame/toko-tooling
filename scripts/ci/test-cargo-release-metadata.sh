@@ -7,6 +7,10 @@ ROOT="$(cd -P "${ROOT%/*}/../.." && printf '%s/.' "$PWD")"
 ROOT="${ROOT%/.}"
 # shellcheck source=scripts/ci/fixture-lifecycle.sh
 source "$ROOT/scripts/ci/fixture-lifecycle.sh"
+case "$#:${1:-}:${2:-}" in
+    0::|2:--case:workspace-admission) ;;
+    *) echo 'usage: test-cargo-release-metadata.sh [--case workspace-admission]' >&2; exit 2 ;;
+esac
 fixture="$(fixture_create "${TMPDIR:-/tmp}/cargo-release-metadata-test.XXXXXX")"
 fixture_complete=false
 trap 'fixture_finish "$?" "$fixture" "failed Cargo metadata fixture retained"' EXIT
@@ -138,13 +142,31 @@ touch "$root/helper/src/lib.rs"
 sed -i.bak '/^members = /a\
 exclude = ["helper"]
 ' "$root/Cargo.toml"
-printf '\n[dependencies]\nhelper = { path = "../helper" }\n' >> "$root/primary/Cargo.toml"
+printf '\n[dependencies]\nhelper = { path = "../helper", optional = true }\n' >> "$root/primary/Cargo.toml"
 (cd "$root" && "$REAL_CARGO" generate-lockfile && bash "$helper" prepare primary && bash "$helper" check primary)
 "${YQ:-yq}" -p toml -o json '.' "$root/Cargo.lock" |
     jq -e '[.package[] | select(.name == "helper") | .version] == ["0.0.0"]' > /dev/null
 perl -0pi -e 's/(name = "helper"\nversion = ")0\.0\.0/${1}0.0.1/' "$root/Cargo.lock"
 if (cd "$root" && bash "$helper" check-graph primary); then
     echo 'stale nonmember identity accepted' >&2; exit 1
+fi
+for package in primary secondary; do
+    root="$fixture/literal-$package"
+    make_workspace "$root"
+    sed -i.bak 's/version.workspace = true/version = "1.2.3"/' "$root/$package/Cargo.toml"
+    mkdir "$root/attempts"
+    if (cd "$root" && TMPDIR="$root/attempts" INSTALL_EVENTS="$root/install.events" \
+        bash "$helper" prepare primary) > "$root/result.log" 2>&1; then
+        echo "accepted literal version in $package" >&2; exit 1
+    fi
+    grep -Fq "release member must inherit workspace.package.version: $root/$package/Cargo.toml" "$root/result.log"
+    [[ ! -e "$root/install.events" ]]
+    candidates=("$root"/attempts/cargo-release-backup.*/candidate)
+    [[ -d "${candidates[0]}" && -z "$(ls -A "${candidates[0]}")" ]]
+done
+if [[ "${2:-}" == workspace-admission ]]; then
+    fixture_complete=true
+    exit 0
 fi
 mkdir "$fixture/success"
 make_workspace "$fixture/success"
@@ -468,7 +490,7 @@ for failure in type export missing-version missing-date wrong-version wrong-date
                 printf 'sort --workspace --check\n' > "$attempts/expected-events"
                 printf 'locate-project --workspace --message-format plain --manifest-path %s/source/Cargo.toml\n' \
                     "${retained[0]}" >> "$attempts/expected-events"
-                [[ "$failure" != metadata ]] || printf 'metadata --locked --format-version 1\n' >> "$attempts/expected-events"
+                [[ "$failure" != metadata ]] || printf 'metadata --locked --all-features --format-version 1\n' >> "$attempts/expected-events"
                 cmp "$attempts/expected-events" "$events"
             fi ;;
     esac
@@ -498,7 +520,7 @@ for mode in default ordered sort-failure grouped grouped-failure; do
         cmp "$fixture/committed-manifest" "$events.manifest"
         if [[ "$mode" == ordered || "$mode" == grouped ]]; then
             [[ "$status" == 0 && ! -e "$(cat "$events.root")" ]] || exit 1
-            grep -Fxq 'metadata --locked --format-version 1' "$events"
+            grep -Fxq 'metadata --locked --all-features --format-version 1' "$events"
         else
             [[ "$status" == 24 && -d "$(cat "$events.root")" ]] || exit 1
             if grep -q '^metadata ' "$events"; then exit 1; fi

@@ -1129,8 +1129,9 @@ comparison separate from parsed semantic equality at its owning boundary.
 the reusable Cargo-only metadata flow. Adopt it as a snapshot root; its version
 reader, changelog finalizer and preparation transaction are required companions.
 It requires root `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md`, workspace-inherited package versions
-and no source-less packages outside the workspace. It admits actual workspace
-and lock identities before mutation. Explicitly approved independently versioned
+for coordinated members. Locked metadata with all workspace features enabled
+accounts for optional local dependencies as well. Nonmember path packages keep
+their own versions; local lock identities must match the resolved graph before mutation. Explicitly approved independently versioned
 groups use the opt-in contract below. Existing consumer policy adapters are not
 replaced by adoption alone.
 
