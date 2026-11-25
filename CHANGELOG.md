@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.46.5] - Unreleased
+
+### 🛠️ Tooling
+
+- Show root workspace packages by default in `make deps-list`. Add `DEPENDENCY_MANIFEST=qualification/Cargo.toml` to include qualification packages.
+
 ## [0.46.4] - 2026-11-25
 
 ### 🥾 Governance

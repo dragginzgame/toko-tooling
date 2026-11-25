@@ -158,7 +158,8 @@ cost in the actual consumer artifact, rather than rejecting duplicates by count.
 ## Repository dependency maintenance
 
 Use `make deps-list` for a read-only table of local packages, versions and release
-groups across the root and optional `qualification/` workspace. It runs
+groups in the root workspace. Add `DEPENDENCY_MANIFEST=qualification/Cargo.toml`
+to include the qualification workspace. It runs
 `cargo metadata --no-deps --locked`, joins members to each workspace's existing
 `ci/cargo-release-groups.json` when present, and does not compile, fetch, update
 locks or check publication status. Ungrouped packages show `-`; qualification

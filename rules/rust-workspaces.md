@@ -252,7 +252,7 @@ version, so Cargo can omit private path-only dev-dependencies from published pac
 Publishable members may depend on private members only through these path-only
 development edges; versioned private dependencies and normal/build edges are rejected
 before release preparation.
-Use `make deps-list` for the complete package/version/group view; do not add unused
+Use `make deps-list` for the root workspace package/version/group view; do not add unused
 dependencies or suppress unused-dependency lints merely to maintain that display.
 The qualification catalog
 separately owns its private members and references to the product packages.
