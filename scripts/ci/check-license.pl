@@ -28,22 +28,22 @@ my $root = "$FindBin::Bin/../..";
 $root .= '/../..' if $FindBin::Bin =~ m{/vendor/toko-tooling/scripts/ci\z};
 my $canonical_path = "$root/LICENSE.md";
 my $expected = read_file($canonical_path);
-$expected =~ /\A# TOKO STUDIOS NETWORK LICENCE\n## Version 1\.0\n/
+$expected =~ /\A# TOKO STUDIOS NETWORK LICENCE\n## Version 1\.1\n/
     or die "canonical licence has an unexpected title or version\n";
-$expected =~ /\*\*Licence identifier:\*\* TSNL-1\.0\n/
+$expected =~ /\*\*Licence identifier:\*\* TSNL-1\.1\n/
     or die "canonical licence has an unexpected identifier\n";
 $expected =~ /governed by the laws of the Principality of Monaco/
     or die "canonical licence lacks the selected governing law\n";
 $expected =~ /competent courts of the Principality of Monaco have exclusive jurisdiction/
     or die "canonical licence lacks the selected forum\n";
-$expected =~ /\*\*Adopted by Toko Studios Limited on 10 November 2026\.\*\*/
-    or die "canonical licence lacks its adoption record\n";
+$expected =~ /\*\*Version date:\*\* 25 November 2026\./
+    or die "canonical licence lacks the selected version date\n";
 $expected !~ /\{\{|\}\}|Draft for Legal Review|not approved for publication or adoption/
     or die "canonical licence retains draft text or a placeholder\n";
 
 my $actual = read_file($file);
 $actual eq $expected
-    or die "licence bytes differ from canonical TSNL-1.0: $file\n";
+    or die "licence bytes differ from canonical TSNL-1.1: $file\n";
 
 if (defined $archive) {
     -f $archive && !-l $archive or die "archive must be a regular non-symlink file\n";
@@ -74,6 +74,6 @@ if (defined $archive) {
     my @entries = $tar->get_files;
     @entries == 1 && $entries[0]->get_content eq $expected
         or die "archive licence bytes differ from $file\n";
-    print "[OK] $archive:$member matches TSNL-1.0 byte-for-byte\n";
+    print "[OK] $archive:$member matches TSNL-1.1 byte-for-byte\n";
 }
-print "[OK] $file matches canonical TSNL-1.0\n";
+print "[OK] $file matches canonical TSNL-1.1\n";

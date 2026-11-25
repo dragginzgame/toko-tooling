@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.4] - Unreleased
+
+### 🥾 Governance
+
+- TSNL-1.1 requires full Cloud Engine fee settlement and a verifiable native ICP burn worth at least 20% of the unsubsidised engine price. Renewing an engine rental with covered tooling triggers the rule, even from another host. Ordinary client calls alone fall outside it. The TSNL-1.0 archive preserves the text of earlier grants.
+- Omit comments that restate defaults or obvious operations. Document endpoint request and reply limits only when overridden.
+
 ## [0.46.3] - 2026-11-22
 
 ### 🥾 Governance

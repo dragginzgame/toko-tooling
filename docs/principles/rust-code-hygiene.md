@@ -193,7 +193,6 @@ transport and endpoint projection.
   // my_shard
   // Returns the signed-in user's shard once confirmed, otherwise None.
   // scope  : read
-  // limits : default
   #[canic::query(scope = "read")]
   fn my_shard(session: SessionView) -> Option<Principal> {
       // ...
@@ -201,8 +200,9 @@ transport and endpoint projection.
   ```
 
   A controller-only endpoint declared with `guard = controller` and no
-  session scope lists `// guard  : canister controller` immediately before
-  the limits line.
+  session scope lists `// guard  : canister controller` after the behavior
+  line. If only the reply budget is overridden, a final `// limits : reply …`
+  line names that override.
 - Public APIs document purpose, ownership, invariants, and caller-visible
   failure behavior.
 - Public APIs with reachable panic paths include a `# Panics` section; prefer a

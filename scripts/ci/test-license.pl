@@ -44,10 +44,10 @@ write_file($source, $canonical);
 my $checker = "$root/scripts/ci/check-license.pl";
 my $check = sub { system($^X, $checker, '--file', $source, @_); };
 
-is($check->(), 0, 'exact adopted TSNL-1.0 accepted');
+is($check->(), 0, 'exact canonical TSNL-1.1 accepted');
 for my $changed (
-    $canonical =~ s/TSNL-1\.0/TSNL-9.9/r,
-    $canonical =~ s/one hundred percent \(100%\)/zero percent (0%)/r,
+    $canonical =~ s/TSNL-1\.1/TSNL-9.9/r,
+    $canonical =~ s/twenty percent \(20%\)/zero percent (0%)/r,
     $canonical . "\nAdditional permission.\n",
     $canonical =~ s/\n/\r\n/gr,
 ) {
@@ -71,7 +71,7 @@ my $package = sub {
 };
 my $archive_check = sub { $check->('--archive', $archive, '--member', $member, @_); };
 $package->([$member, $canonical], ['example-0.1.0/src/lib.rs', 'pub fn example() {}']);
-is($archive_check->(), 0, 'package preserves exact adopted licence');
+is($archive_check->(), 0, 'package preserves exact canonical licence');
 my $good_archive = read_file($archive);
 for my $record ([$member, $canonical . "\n"], ['example-0.1.0/OTHER', $canonical]) {
     $package->($record);
