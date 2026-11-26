@@ -355,9 +355,9 @@ to include siblings; cross-repository delivery requires an explicit request.
   the code-section size checked by the runtime.
 - Do not use gzip, zip or other compressed byte counts to rank Wasm footprint,
   claim Wasm size savings or establish code-section headroom. Omit compressed
-  sizes from Wasm comparison tables, progress updates and final summaries unless
-  transport/compression measurement is explicitly requested. A requested transport
-  comparison must be labelled separately and cannot replace either raw metric.
+  sizes from Wasm comparisons, audits, release notes and agent reports. Use
+  compressed byte counts only for upload handling or a specifically requested
+  transfer measurement.
   This reporting rule does not remove compression or required upload admission
   checks from deployment tooling.
 - Treat compiler optimization and post-link `wasm-opt` as separate stages of

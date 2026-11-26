@@ -32,8 +32,8 @@ obligations; an optional package or pre-1.0 version does not erase them.
 
 ## Wasm size and installation evidence
 
-Record raw and compressed artifact bytes, code-section bytes, defined and
-imported function counts separately, and the exact artifact digest. Reuse the
+Record the final uncompressed module size in bytes, its code-section size in
+bytes, defined and imported function counts, and the exact artifact digest. Reuse the
 owning Wasm inspector; do not recreate its parser in shell. Inspection facts are
 distinct from installation admission. Source the applicable limits and semantics
 from the selected network/runtime version and its consumer qualification; record
@@ -45,8 +45,8 @@ link options and optimizer. Attribute changes through focused feature/endpoint
 ablations or the owning size tools, and retain both artifacts and measurements.
 Source LOC is not Wasm size. Link-time elimination can already remove unused
 private functions; deleting them is hygiene unless measured artifacts shrink.
-Code-section and total bytes, function counts and compressed transport sizes
-answer different questions and must not substitute for one another.
+For size headroom, compare the applicable limit with the corresponding bytes
+in the uncompressed module. Omit gzip sizes from audit evidence and summaries.
 
 An evidenced install-limit rejection that prevents a required deployment can be
 HIGH availability impact. Proximity to a qualified limit is a risk requiring

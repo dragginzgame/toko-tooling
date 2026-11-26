@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.46.9] - Unreleased
+
+### 🥾 Governance
+
+- Report Wasm footprint and headroom from uncompressed module bytes. Remove the canister audit's requirement to report gzip upload size.
+
 ## [0.46.8] - 2026-11-26
 
 ### 🥾 Governance
