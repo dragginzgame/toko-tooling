@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.46.8] - Unreleased
+
+### 🥾 Governance
+
+- Record the Apache-2.0 licensing exception for `dragginzgame/ic-wire`.
+
 ## [0.46.7] - 2026-11-26
 
 ### 🥾 Governance
