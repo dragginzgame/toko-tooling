@@ -210,6 +210,15 @@ file or separate review framework.
 
 ## Validation and evidence
 
+- When an agent runs a verbose build, test or benchmark, capture stdout and
+  stderr in a task-specific log and check the command's own exit status. Reuse
+  the command's existing log when available. Otherwise use an ignored local
+  directory such as `target/logs/`. Short command results can stay inline.
+- Scope searches, diffs and file reads to the question. When full output is
+  needed, save it locally and inspect focused excerpts. For progress checks,
+  show only new relevant lines. Report the outcome, key measurements or first
+  actionable error, and the log path when one was used.
+
 - The caller owns Cargo’s network mode. Use `--locked` to preserve dependency
   selection. Repository commands, CI jobs, release stages and fixtures must
   inherit the caller’s setting. Never add `--offline`, `--frozen` or an offline

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.46.6] - Unreleased
+
+### 🥾 Governance
+
+- Keep verbose agent command output in local logs and report focused results in the terminal.
+
 ## [0.46.5] - 2026-11-25
 
 ### 🛠️ Tooling
