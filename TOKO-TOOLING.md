@@ -86,6 +86,13 @@ at root; `.toko-tooling.snapshot` remains the root ownership receipt. Do not put
 consumer edits in the vendor tree. Product scripts, Makefiles, CI workflows,
 release policies and `AGENTS.md` remain consumer-owned outside it.
 
+When a repository offers a public Make target to install a product CLI, name
+the target after the executable: `make db`, `make canic` or `make blob`, for
+example. The target installs the executable for subsequent use from the shell.
+Use that spelling in help, setup instructions and callers that need the public
+install. When renaming a target, update its callers and remove the old
+`install-<binary>` alias. Each repository owns its install recipe and destination.
+
 Select only used executable entrypoints. Release and publication are explicit
 selections, not companions of the default Make interface. Reference documentation
 stays online, and producer regression suites stay upstream; qualify actual local

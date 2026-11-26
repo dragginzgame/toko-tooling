@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.46.7] - Unreleased
+
+### 🥾 Governance
+
+- Name public product CLI install targets after the executable across repositories, such as `make db`, `make canic` and `make blob`.
+
 ## [0.46.6] - 2026-11-26
 
 ### 🥾 Governance
