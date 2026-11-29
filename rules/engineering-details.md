@@ -954,9 +954,9 @@ blind retries.
   for root and child manifests before Rust formatting. Keep matching `fmt-check`
   sorting and Rust checks in CI and release gates;
   hook activation and independent formatting qualification are separate checks.
-- Keep shell wrappers small and declare dependencies and effects. Use the
-  project's maintained implementation language for substantial tooling. Do not
-  add Python tooling. Fail on invalid inputs rather than hiding broken assumptions.
+- Keep shell wrappers small and declare dependencies and effects. Choose tooling
+  languages under the [shared baseline](../TOKO-TOOLING.md#rust-workspaces-and-portable-tooling).
+  Fail on invalid inputs rather than hiding broken assumptions.
 - Do not use directory paths containing carriage returns or newlines (CR/LF)
   for checkouts, tooling, state or artifacts. Reject those inputs before trimming
   or normalizing them, and check resolved directory aliases as well. Never repair

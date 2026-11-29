@@ -362,8 +362,8 @@ dev-dependencies; this requirement is separate from snapshot installation.
   bundle; a smaller consumer snapshot does not change that distribution.
 - Common engineering rules, integrity and execution admission remain mandatory.
   Product architecture, limits, supported targets and local commands belong in
-  the consumer overlay. Conflicts such as existing Python tooling need a scoped
-  maintainer-approved exception with its reason; they are not implicit defaults.
+  the consumer overlay. Conflicts with binding rules need a scoped
+  maintainer-approved exception with its reason.
   Review conflicts before claiming baseline adoption. Snapshot installation and
   policy adoption are distinct results.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.10] - Unreleased
+
+### 🥾 Governance
+
+- Let repositories choose tooling languages, including Python, without a language exception.
+  Prefer existing tools and document new prerequisites beside the command that uses them.
+
 ## [0.46.9] - 2026-11-26
 
 ### 🥾 Governance
