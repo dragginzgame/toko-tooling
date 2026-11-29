@@ -1128,7 +1128,7 @@ alongside the command that needs them and keep the repository’s usual entry po
 where one exists.
 
 Read the applicable
-[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
+[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/9308f8ef79d4047ecbc7f96f4cb42f0d28f57c9c/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
 for manifests, dependencies, hooks, installers or shared snapshots, and the
 [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3846fcb68e52a00c4a5ee5376c3e4ab8ac1f80af/docs/principles/rust-code-hygiene.md) for Rust implementation.
 
