@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.47.0] - Unreleased
+
+### 🛠️ Tooling
+
+- Require ICP CLI 1.9.0 or newer. Pin verified 1.9.0 archives for Linux x86-64 and Apple Silicon. Retire Intel macOS installation, compatibility and CI coverage across the fleet.
+
 ## [0.46.10] - 2026-11-29
 
 ### 🥾 Governance

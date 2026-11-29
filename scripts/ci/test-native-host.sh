@@ -29,7 +29,7 @@ exit "${HOST_VERSION_STATUS:-0}"
 STUB
 chmod +x "$fixture/bin/uname" "$fixture/bin/sw_vers"
 export PATH="$fixture/bin:$PATH" HOST_OBSERVATIONS="$fixture/observations"
-for scenario in linux darwin-intel darwin-arm wrong-os wrong-arch wrong-version malformed-version \
+for scenario in linux darwin-arm wrong-os wrong-arch wrong-version malformed-version \
     failed-os failed-arch failed-version missing-major extra-major bad-major bad-os bad-arch; do
     export HOST_OS=Darwin HOST_ARCH=arm64 HOST_VERSION=15.0.1
     export HOST_OS_STATUS=0 HOST_ARCH_STATUS=0 HOST_VERSION_STATUS=0
@@ -37,7 +37,6 @@ for scenario in linux darwin-intel darwin-arm wrong-os wrong-arch wrong-version 
     expected=0
     case "$scenario" in
         linux) HOST_OS=Linux; HOST_ARCH=x86_64; args=(Linux x86_64) ;;
-        darwin-intel) HOST_ARCH=x86_64; args=(Darwin x86_64 15) ;;
         darwin-arm) ;;
         wrong-os) HOST_OS=Linux; expected=1 ;;
         wrong-arch) HOST_ARCH=x86_64; expected=1 ;;

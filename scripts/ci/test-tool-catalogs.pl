@@ -59,7 +59,7 @@ for my $version ('01.2.3', '1.02.3', '1.2.03', '1.2', '1.2.3-rc.1', '1.2.3+build
 }
 ($record_status, $record_bytes) = run_records('host', 'ci/host.env', 'JQ');
 is($record_status, 0, 'select host tool across its qualified hosts');
-is(scalar(split /\n/, $record_bytes), 4, 'host selection preserves all four host identities');
+is(scalar(split /\n/, $record_bytes), 3, 'host selection preserves all three host identities');
 ($record_status, $record_bytes) = run_records('ic', 'ci/default.tsv', 'quill');
 is($record_status, 0, 'select IC tool through the canonical pin parser');
 like($record_bytes, qr/\Aquill\t/, 'IC selection retains canonical lowercase tool identity');
@@ -120,7 +120,7 @@ $config->{workflows}[0]{callers}[2]{catalog} = 'ci/default.tsv';
 is($status, 1, 'stale verifier catalog differs');
 is($result->{callers}[2]{role}, 'verifier', 'identifies stale role');
 is($result->{callers}[2]{status}, 'DIFFERS', 'identifies differing selection');
-is(scalar @{$result->{callers}[2]{differences}}, 3, 'all affected host records reported');
+is(scalar @{$result->{callers}[2]{differences}}, 2, 'all affected host records reported');
 my $changed = $qualified;
 $changed =~ s/^(wasm-opt\t132\tdarwin-arm64\t)[0-9a-f]{64}$/${1} . ('0' x 64)/me;
 write_file('ci/digest.tsv', $changed);

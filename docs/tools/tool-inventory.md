@@ -140,8 +140,8 @@ live in [ci/tool-versions.env](../../ci/tool-versions.env):
 Setup itself needs neither parser installed. Distribution packages named `yq`
 may provide a different implementation; they do not replace the selected parser.
 
-Host setup downloads official native binaries for Linux x86-64/ARM64 and macOS
-Intel/Apple Silicon and cloc's portable standalone Perl script. It checks their
+Host setup downloads official native binaries for Linux x86-64/ARM64 and
+Apple Silicon and cloc's portable standalone Perl script. It checks their
 pinned SHA-256 values and exact versions, and
 atomically activates the selected set. Previous sets and failed candidates
 remain in the shared store, referenced by `.tools/host-set.*`. Locks prevent
@@ -208,7 +208,7 @@ and never install tools during counting.
 The [IC set](ic-tools.md) supplies Quill, ICP CLI, didc, ic-wasm and
 wasm-opt. dfx is excluded. Linux ARM64 supports the host set only; the full IC
 set lacks a matching Quill asset. Native CI qualifies both sets on Linux x86-64
-and both macOS architectures; mapping Linux ARM64 is not native qualification.
+and Apple Silicon; mapping Linux ARM64 is not native qualification.
 PocketIC consumers additionally use their selected IC Testkit CLI's explicit
 `setup` and offline `check`; follow the
 [ownership handoff](ic-tools.md#pocketic-ownership-handoff).
@@ -600,7 +600,7 @@ For the selected `--debug` command, receipt admission accepts Cargo's `dev` and
 identity remain in the evidence root.
 
 The manually triggered **Cargo installation qualification** workflow runs this
-assessment on Linux and both macOS architectures with GitHub Actions' default
+assessment on Linux x86-64 and Apple Silicon with GitHub Actions' default
 duration limits and failure evidence collection. It does not add registry builds
 to the default portable gate. Native results, consumer-specific versions and an actual shared
 installer's path/receipt/lock refusal still need qualification before extraction

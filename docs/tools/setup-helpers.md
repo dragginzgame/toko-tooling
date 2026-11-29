@@ -36,7 +36,7 @@ or change any consumer's explicit pins. The command declares its checksum
 verifier, catalog reader and default catalog as snapshot companions.
 
 `host-platform.sh` in `scripts/dev/` observes `uname -s` and `uname -m` and emits
-one normalized `Linux|Darwin:x86_64|arm64` identity. It accepts no arguments and
+one normalized `Linux:x86_64`, `Linux:arm64` or `Darwin:arm64` identity. It accepts no arguments and
 performs no setup. OS and architecture aliases share this owner; a failed
 observer propagates its status without publishing an identity. Each installer
 still owns its supported asset matrix, including IC's Linux ARM64 refusal.

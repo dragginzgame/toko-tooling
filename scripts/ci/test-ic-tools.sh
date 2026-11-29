@@ -103,7 +103,7 @@ pins="$fixture/pins.tsv"
 for tool in quill icp didc ic-wasm wasm-opt; do
     case "$tool" in
         quill) version=0.5.4; report="quill $version" ;;
-        icp) version=1.7.0; report="icp $version" ;;
+        icp) version=1.9.0; report="icp $version" ;;
         didc) version=0.6.2; report="didc $version" ;;
         ic-wasm) version=0.11.1; report="ic-wasm $version" ;;
         wasm-opt) version=132; report="wasm-opt version $version (version_$version)" ;;
@@ -111,10 +111,9 @@ for tool in quill icp didc ic-wasm wasm-opt; do
     # shellcheck disable=SC2016 # The generated executable reads its runtime fixture.
     printf '#!/usr/bin/env bash\necho executed >> "$IC_TOOLS_TEST_FIXTURE/executions"\necho "%s"\n' "$report" > "$fixture/payload/$tool"
     chmod +x "$fixture/payload/$tool"
-    for host in linux-x86_64 darwin-x86_64 darwin-arm64; do
+    for host in linux-x86_64 darwin-arm64; do
         case "$host" in
             linux-x86_64) target=x86_64-unknown-linux-gnu; os=linux; arch=x86_64 ;;
-            darwin-x86_64) target=x86_64-apple-darwin; os=macos; arch=x86_64 ;;
             darwin-arm64) target=aarch64-apple-darwin; os=macos; arch=arm64 ;;
         esac
         case "$tool" in
@@ -155,15 +154,23 @@ for invalid in missing unknown empty; do
     [[ "$status" == 2 && ! -e "$fixture/not-created" ]] || exit 1
 done
 
+tool_args=(--tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt)
 install() {
     export TOKO_TOOLING_STORE="${IC_SHARED_STORE:-$consumer/store}"
-    bash "$ROOT/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins "$selected_pins" --tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt "$@"
+    bash "$ROOT/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins "$selected_pins" "${tool_args[@]}" "$@"
 }
 expect_failure() {
     if "$@" > "$fixture/refusal.log" 2>&1; then echo 'IC tool rejection failed' >&2; exit 1; fi
 }
 selected_pins="$pins"
 consumer="$fixture/observer"; mkdir "$consumer"
+# An older signer selection must fail before installation.
+awk -F '\t' 'BEGIN { OFS="\t" } $1 == "icp" {
+    $2="1.8.0"
+} {print}' "$pins" > "$fixture/older.tsv"
+expect_failure bash "$ROOT/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins "$fixture/older.tsv" --tool icp --preflight
+grep -Fq '1.9.0 or newer' "$fixture/refusal.log"
+bash "$ROOT/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins "$fixture/older.tsv" --tool quill --preflight
 for observer in -s -m; do
     status=0
     IC_TOOLS_TEST_UNAME_FAILURE="$observer" install > "$fixture/observer.log" 2>&1 || status=$?
@@ -177,7 +184,7 @@ snapshot="$fixture/snapshot"
 mkdir "$snapshot"
 bash "$ROOT/scripts/ci/prepare-script-fixture.sh" "$ROOT" "$snapshot" scripts/dev/install-ic-tools.sh
 cp "$pins" "$snapshot/ci/ic-tools.tsv"
-for host in Linux:x86_64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:x86_64 Darwin:arm64; do
     export IC_TOOLS_TEST_OS="${host%:*}" IC_TOOLS_TEST_ARCH="${host#*:}"
     consumer="$fixture/consumer $host"
     mkdir "$consumer"
@@ -189,15 +196,15 @@ for host in Linux:x86_64 Darwin:x86_64 Darwin:arm64; do
     install --check > /dev/null 2>&1
     mkdir "$consumer/ci"
     printf 'obsolete consumer pins\n' > "$consumer/ci/ic-tools.tsv"
-    bash "$snapshot/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt --check > /dev/null
+    bash "$snapshot/scripts/dev/install-ic-tools.sh" --consumer "$consumer" "${tool_args[@]}" --check > /dev/null
     mv "$snapshot/ci/ic-tools.tsv" "$snapshot/ci/exception.tsv"
-    expect_failure bash "$snapshot/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt --check
-    bash "$snapshot/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins "$pins" --tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt --check > /dev/null
+    expect_failure bash "$snapshot/scripts/dev/install-ic-tools.sh" --consumer "$consumer" "${tool_args[@]}" --check
+    bash "$snapshot/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins "$pins" "${tool_args[@]}" --check > /dev/null
     mv "$snapshot/ci/exception.tsv" "$snapshot/ci/ic-tools.tsv"
     install > /dev/null 2>&1
     [[ "$(wc -l < "$fixture/downloads")" == "$before" ]] || exit 1
     (cd "$fixture"; CDPATH="$fixture" bash "$ROOT/scripts/dev/install-ic-tools.sh" \
-        --consumer "${consumer#"$fixture/"}" --pins pins.tsv --tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt --check) > /dev/null 2>&1
+        --consumer "${consumer#"$fixture/"}" --pins pins.tsv "${tool_args[@]}" --check) > /dev/null 2>&1
     # Comments and record order do not change selection or rewrite provenance.
     original="$(readlink "$consumer/.tools/ic")"
     cp "$consumer/.tools/ic/files.sha256" "$fixture/original-receipt"
@@ -253,11 +260,11 @@ for host in Linux:x86_64 Darwin:x86_64 Darwin:arm64; do
 done
 (
     cd "$fixture"
-    bash "$ROOT/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins pins.tsv --tool quill --tool icp --tool didc --tool ic-wasm --tool wasm-opt --check > /dev/null 2>&1
+    bash "$ROOT/scripts/dev/install-ic-tools.sh" --consumer "$consumer" --pins pins.tsv "${tool_args[@]}" --check > /dev/null 2>&1
 )
 # A subset has its own immutable selection and authenticates only its payloads.
 # Keep the complete catalog admitted, including pins for unselected executables.
-for host in Linux:x86_64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:x86_64 Darwin:arm64; do
     export IC_TOOLS_TEST_OS="${host%:*}" IC_TOOLS_TEST_ARCH="${host#*:}"
     subset="$fixture/optimizer $host"; mkdir "$subset"
     export TOKO_TOOLING_STORE="$subset/store"
@@ -312,11 +319,10 @@ done
 # A text file's final record remains a selected tool without a final newline.
 # Put this host's wasm-opt last so both installation and offline admission must
 # consume it, rather than merely accepting the same complete matrix in awk.
-for host in Linux:x86_64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:x86_64 Darwin:arm64; do
     export IC_TOOLS_TEST_OS="${host%:*}" IC_TOOLS_TEST_ARCH="${host#*:}"
     case "$host" in
         Linux:*) pin_host=linux-x86_64 ;;
-        Darwin:x86_64) pin_host=darwin-x86_64 ;;
         Darwin:arm64) pin_host=darwin-arm64 ;;
     esac
     selected_pins="$fixture/no-final-newline-$pin_host.tsv"
@@ -456,7 +462,7 @@ rg -F 'Failed ic tool installation retained:' "$fixture/refusal.log" >/dev/null
 
 # Invalid/incomplete matrices and unknown hosts fail without downloading.
 before="$(wc -l < "$fixture/downloads")"
-head -n 14 "$pins" > "$selected_pins"
+sed '$d' "$pins" > "$selected_pins"
 expect_failure install
 selected_pins="$pins"
 IC_TOOLS_TEST_ARCH=aarch64 expect_failure install

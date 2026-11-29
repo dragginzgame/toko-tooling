@@ -47,5 +47,5 @@ because those headers control exported payloads. New paths still require explici
 review; embedded/build inputs remain outside the list. Documentation-only
 changes select one Linux matrix entry instead of three identical Linux jobs,
 checking local documentation links and whitespace. Normal changes retain native
-Linux and both macOS jobs. The lint/security job still runs, including the
+Linux x86-64 and Apple Silicon jobs. The lint/security job still runs, including the
 repository secret scan. A docs-only pass does not claim native qualification.

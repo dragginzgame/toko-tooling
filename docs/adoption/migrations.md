@@ -1,5 +1,16 @@
 # Consumer migration history
 
+## ICP CLI host support in 0.47.0
+
+Adopt the updated installer, catalog parser and IC pins together through the
+snapshot exporter. On Linux x86-64 and Apple Silicon, run the consumer’s
+`make install-ic-tools` and `make ic-tools-check` for its declared selection.
+Callers accepting an external signer must check for stable ICP CLI 1.9.0 or newer.
+
+The fleet’s supported macOS host is Apple Silicon. Remove Intel macOS runner
+entries and asset pins when adopting the new catalogs. Existing Linux host
+selections continue to apply.
+
 ## Perl evidence verification in 0.44.0
 
 The Python `failure_evidence.py` import API is removed. Consumers using it must

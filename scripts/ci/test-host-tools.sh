@@ -52,11 +52,10 @@ for tool in jq yq; do
     # shellcheck disable=SC2016 # Read fixture location at execution time.
     printf '#!/usr/bin/env bash\necho executed >> "$HOST_TOOLS_FIXTURE/executions"\necho "%s"\n[[ "${TEST_VERSION_WARNING:-0}" != 1 ]] || echo "version warning" >&2\nexit "${TEST_VERSION_STATUS:-0}"\n' "$report" > "$fixture/$tool"
     digest="$(shasum -a 256 "$fixture/$tool")"
-    for host in LINUX_AMD64 LINUX_ARM64 DARWIN_AMD64 DARWIN_ARM64; do
+    for host in LINUX_AMD64 LINUX_ARM64 DARWIN_ARM64; do
         case "$host" in
             LINUX_AMD64) jq_asset=jq-linux-amd64; yq_asset=yq_linux_amd64 ;;
             LINUX_ARM64) jq_asset=jq-linux-arm64; yq_asset=yq_linux_arm64 ;;
-            DARWIN_AMD64) jq_asset=jq-macos-amd64; yq_asset=yq_darwin_amd64 ;;
             DARWIN_ARM64) jq_asset=jq-macos-arm64; yq_asset=yq_darwin_arm64 ;;
         esac
         if [[ "$tool" == jq ]]; then key=JQ; asset="$jq_asset"; else key=YQ; asset="$yq_asset"; fi
@@ -74,11 +73,10 @@ case "$1" in
     *) exit 2 ;;
 esac
 SCRIPT
-for host in LINUX_AMD64 LINUX_ARM64 DARWIN_AMD64 DARWIN_ARM64; do
+for host in LINUX_AMD64 LINUX_ARM64 DARWIN_ARM64; do
     case "$host" in
         LINUX_AMD64) target=x86_64-unknown-linux-musl ;;
         LINUX_ARM64) target=aarch64-unknown-linux-musl ;;
-        DARWIN_AMD64) target=x86_64-apple-darwin ;;
         DARWIN_ARM64) target=aarch64-apple-darwin ;;
     esac
     directory="ripgrep-15.2.0-$target"
@@ -150,7 +148,7 @@ if [[ "$path_context" == true ]]; then
     echo 'Host path-context install, reuse, check and retained failure passed'
     exit 0
 fi
-for host in Linux:x86_64 Linux:arm64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:x86_64 Linux:arm64 Darwin:arm64; do
     export TEST_OS="${host%:*}" TEST_ARCH="${host#*:}"
     consumer="$fixture/$host"; mkdir "$consumer"
     install > /dev/null 2>&1
@@ -250,7 +248,7 @@ install > /dev/null 2>&1
 [[ "$(readlink "$consumer/.tools/host")" != "$original" ]] || exit 1
 
 # Incomplete prior sets are replaced explicitly, never repaired by a check.
-for host in Linux:x86_64 Linux:arm64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:x86_64 Linux:arm64 Darwin:arm64; do
     export TEST_OS="${host%:*}" TEST_ARCH="${host#*:}"
     consumer="$fixture/cloc-$host"; mkdir "$consumer"
     # Model an incomplete retained installation without a second install mode.

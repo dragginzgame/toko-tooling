@@ -129,7 +129,7 @@ sub verify_compact_tools {
     return unless exists $pins->{ic};
     pin_records($read->('tool-evidence/ic/pins.tsv')) eq pin_records($pins->{ic})
         or die "compact IC receipt uses different caller pins\n";
-    my %hosts = ('Linux/X64'=>"linux-x86_64\n", 'macOS/X64'=>"darwin-x86_64\n", 'macOS/ARM64'=>"darwin-arm64\n");
+    my %hosts = ('Linux/X64'=>"linux-x86_64\n", 'macOS/ARM64'=>"darwin-arm64\n");
     exists($hosts{$native_host}) && $read->('tool-evidence/ic/host') eq $hosts{$native_host}
         or die "compact IC receipt identifies a different native host\n";
     length($read->('tool-evidence/ic/files.sha256')) or die "compact IC checksum receipt is empty\n";

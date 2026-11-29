@@ -41,21 +41,19 @@ Each row specifies executable, exact
 version, native host and archive SHA-256. The digests were read from the official
 GitHub release asset metadata on 2026-10-06; the Binaryen 133 archive digests
 were checked against downloaded bytes for all three host mappings on 2026-10-10.
-ICP CLI 1.7.0 digests were reviewed against official release-asset metadata on
-2026-10-17; all other selections are unchanged. Native installer/check results
-remain source-bound qualification, separate from asset availability
-([#268 — Adopt ICP CLI 1.7.0](https://github.com/dragginzgame/toko-tooling/issues/268)).
+ICP CLI requires version 1.9.0 or newer. Managed installs use the exact version and
+archive digests in the catalog. The Linux x86-64 and Apple Silicon archives were
+verified on 2026-11-29. Upstream discontinued Intel macOS builds in 1.9.0.
 
 | Executable | Default version | Official release |
 | --- | --- | --- |
 | `quill` | 0.5.4 | [Quill](https://github.com/dfinity/quill/releases/tag/v0.5.4) |
-| `icp` | 1.7.0 | [ICP CLI](https://github.com/dfinity/icp-cli/releases/tag/v1.7.0) |
+| `icp` | 1.9.0 | [ICP CLI](https://github.com/dfinity/icp-cli/releases/tag/v1.9.0) |
 | `didc` | 0.6.2 | [Candid tools](https://github.com/dfinity/candid/releases/tag/didc-v0.6.2) |
 | `ic-wasm` | 0.11.1 | [ic-wasm](https://github.com/dfinity/ic-wasm/releases/tag/0.11.1) |
 | `wasm-opt` | 133 | [Binaryen](https://github.com/WebAssembly/binaryen/releases/tag/version_133) |
 
-The complete set has native assets for Linux x86-64, macOS Intel and macOS
-Apple Silicon. Unsupported hosts fail before downloading; Linux ARM64 is not
+Linux x86-64 and Apple Silicon support all five tools. Unsupported hosts fail before downloading; Linux ARM64 is not
 silently given Quill's ARM32 asset or an emulated executable. dfx is excluded
 from the standard toolset. Availability of an asset does not prove native qualification.
 

@@ -6,7 +6,7 @@ contract. Code and tooling changes retain the required native host coverage belo
 
 ## Required macOS support
 
-Every `dragginzgame` package must work on macOS under the
+Every `dragginzgame` package must work on Apple Silicon macOS under the
 [engineering baseline](../../TOKO-TOOLING.md#host-support). This covers dependency setup,
 native tools and the applicable build, test and deployment workflows. Canister
 and frontend packages retain their product runtime targets while supporting
@@ -70,7 +70,6 @@ Repository CI exercises the offline regression set on:
 | --- | --- |
 | Ubuntu 24.04 GitHub-hosted runner | Portable scripts, ShellCheck, workflow lint, installer downloads, and secret scan |
 | macOS 15 Apple Silicon GitHub-hosted runner | Portable offline regression set, including release recovery fixtures, with Apple's Bash 3.2 |
-| macOS 15 Intel GitHub-hosted runner | Same portable offline regression set with Apple's Bash 3.2 |
 
 The table describes the intended CI contract. Passing qualification for a
 revision requires its matching workflow run; adding a matrix entry does not
@@ -114,7 +113,7 @@ builds to finish without a shorter regression-step deadline. Ordinary failures
 still run the evidence collector; reaching the platform job limit can prevent
 collection. Lint/security retains its 10-minute limit.
 
-All three jobs also run real Prettier/Rust hook qualification and a native
+Both jobs also run real Prettier/Rust hook qualification and a native
 installer failure-artifact round trip, described below. These are separate
 from the offline portable suite.
 
@@ -179,7 +178,7 @@ restore/save interface; a cache hit is not native qualification.
 
 The portable suite prints a per-fixture duration/exit-status table on success
 and failure. Failed runs retain `timings.tsv` with their ordinary temporary
-evidence. All fixtures remain sequential and all three hosts run the complete
+evidence. All fixtures remain sequential and both hosts run the complete
 suite. Compare cold/warm setup and fixture timings on matching hosted inputs;
 local timings and cache fixtures do not establish a hosted speed-up or explain
 runner queue capacity.
@@ -233,14 +232,14 @@ standalone Perl payload across the supported hosts. Its host substitutions are
 covered by fixtures; native CI qualifies the real script on each declared host.
 Standard setup also always includes ripgrep in both installation
 and offline checks. Its archive verification also requires tar/gzip and
-cmp. The selected native binary must report PCRE2 support. All four Linux/macOS
+cmp. The selected native binary must report PCRE2 support. All three Linux/macOS
 architecture mappings have substitute fixtures; only native execution qualifies
 the corresponding official binary. See [local setup](../adoption/local-setup.md).
 
 The complete setup/check aggregates include the pinned Cargo formatter tools on
 every repository. A prepared Rust/Cargo toolchain and native build prerequisites
 are therefore required even for non-Rust consumers. The native regression jobs
-run the complete aggregate on Linux x86-64 and both macOS architectures; narrower
+run the complete aggregate on Linux x86-64 and Apple Silicon. Narrower
 CI jobs may prepare only their own declared prerequisites without claiming a
 complete developer installation. Linux ARM64 remains host-set-only because the
 IC set lacks a matching Quill asset.
@@ -289,7 +288,7 @@ selected fixtures, offline prerequisites and outstanding extraction boundaries.
 ## Installer-capable platforms
 
 The CI actionlint, Gitleaks and ShellCheck installers, and the host-tool yq installer, contain asset mappings for
-Linux and Darwin on x86-64 and ARM64. Branches not exercised by the repository's
+Linux on x86-64 and ARM64, and macOS on Apple Silicon. Branches not exercised by the repository's
 installer-download CI are install-capable, not support claims.
 
 Consumers own the exact tool versions and platform digests they admit.
@@ -376,7 +375,7 @@ hidden candidate files, failed uploads, early fixture failures and corrupted
 downloads fail the job. Source hashes, commit, host and run identity stay with
 the artifact. Ordinary failures still reach the final collector. A local fixture
 pass is not hosted upload evidence: qualification requires the matching run's
-successful download/verification on Linux and both macOS hosts.
+successful download/verification on Linux x86-64 and Apple Silicon.
 The full IC set currently excludes Linux ARM64 because its Quill release has
 no matching ARM64 asset. No translation or source build is substituted silently.
 

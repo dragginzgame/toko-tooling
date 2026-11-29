@@ -905,8 +905,8 @@ fails the suite even if a negative case consumes its immediate failure status.
 
 `scripts/ci/test-release-tracking.sh` separately owns real-Git tracking and lock
 races in disposable repositories, including commits, tags and local bare pushes.
-The complete Toko Tooling portable suite runs both entrypoints on Linux and
-both macOS hosts. Consumers whose fixture authority excludes those effects can
+The complete Toko Tooling portable suite runs both entrypoints on Linux x86-64 and
+Apple Silicon. Consumers whose fixture authority excludes those effects can
 select the simulation suite without vendoring or invoking the native suite.
 The PR and metadata owner fixtures also use real disposable Git histories; this
 split does not make the entire portable suite simulation-only.

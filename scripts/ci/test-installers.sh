@@ -74,7 +74,9 @@ chmod +x "$FIXTURE/bin/uname"
 
 # Alias normalization is shared; asset scope remains with each installer.
 for os in Linux Darwin; do
-    for architecture in x86_64 amd64 arm64 aarch64; do
+    architectures=(arm64 aarch64)
+    if [[ "$os" == Linux ]]; then architectures+=(x86_64 amd64); fi
+    for architecture in "${architectures[@]}"; do
         expected_architecture=x86_64
         case "$architecture" in arm64|aarch64) expected_architecture=arm64 ;; esac
         observed="$(PATH="$FIXTURE/bin:$PATH" INSTALLER_TEST_OS="$os" INSTALLER_TEST_ARCH="$architecture" \
@@ -177,7 +179,7 @@ for invalid in missing malformed duplicate executable conflict; do
     [[ "$status" != 0 && ! -e "$FIXTURE/refused-$invalid" ]] || exit 1
 done
 
-for host in Linux:arm64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:arm64 Darwin:arm64; do
     status=0
     : > "$FIXTURE/catalog-host-probes"
     INSTALLER_TEST_OS="${host%:*}" INSTALLER_TEST_ARCH="${host#*:}" \
@@ -361,7 +363,7 @@ for attempt in "$FIXTURE/installed/.sccache-install."*; do
 done
 # Only the reviewed Linux x86-64 asset is selected; reject other hosts before
 # creating an installation destination or attempting a download.
-for host in Linux:aarch64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:aarch64 Darwin:arm64; do
     if PATH="$FIXTURE/bin:$PATH" INSTALLER_TEST_ARCHIVES="$archives" \
         INSTALLER_TEST_OS="${host%:*}" INSTALLER_TEST_ARCH="${host#*:}" \
         bash "$ROOT/scripts/ci/install-ci-tool.sh" sccache --version 0.17.0 --sha256 "$sccache_checksum" \
@@ -370,10 +372,9 @@ for host in Linux:aarch64 Darwin:x86_64 Darwin:arm64; do
 done
 
 # Exercise each native asset spelling using substitutes, not native binaries.
-for host in Linux:aarch64 Darwin:x86_64 Darwin:arm64; do
+for host in Linux:aarch64 Darwin:arm64; do
     case "$host" in
         Linux:aarch64) action_platform=linux_arm64; leaks_platform=linux_arm64; shell_platform=linux.aarch64 ;;
-        Darwin:x86_64) action_platform=darwin_amd64; leaks_platform=darwin_x64; shell_platform=darwin.x86_64 ;;
         Darwin:arm64) action_platform=darwin_arm64; leaks_platform=darwin_arm64; shell_platform=darwin.aarch64 ;;
     esac
     cp "$archives/actionlint_1.7.12_linux_amd64.tar.gz" "$archives/actionlint_1.7.12_$action_platform.tar.gz"
