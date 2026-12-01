@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.1] - Unreleased
+
+### 🥾 Governance
+
+- Place the managed `timestamps` argument immediately below `fields(...)` in IC DB entity declarations.
+- Explain how to choose Rust collections for a caller's access pattern and measure their cost in the consuming Wasm module ([Toko Tooling #408](https://github.com/dragginzgame/toko-tooling/issues/408)).
+
 ## [0.47.0] - 2026-11-29
 
 ### 🛠️ Tooling

@@ -15,9 +15,11 @@ For a requested sibling tooling audit, run [snapshot-drift](tasks/snapshot-drift
 for integrity and applicable updates, then [tooling-duplication](tasks/tooling-duplication.md)
 for actual caller wiring and missed shared capabilities. Keep these audits outside release gates.
 
-By maintainer direction on 2026-11-09, exclude `ic-replica-watch` and
-`ic-profiler` from sibling audits for now unless the user explicitly includes
-them. This is in addition to the baseline's existing exclusions.
+In addition to the baseline's exclusions, skip `ic-crates`, `toko-classic`,
+`toko-feed` and the `dragginzgame/dragginz` repository in fleet checks, including dependency
+checks and sibling audits, unless the user explicitly includes them.
+Continue to exclude `ic-replica-watch` and `ic-profiler` from sibling audits
+unless explicitly included.
 
 ## Validation in Toko Tooling
 
