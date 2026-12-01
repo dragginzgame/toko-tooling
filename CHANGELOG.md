@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.47.1] - Unreleased
+## [0.47.1] - 2026-12-01
 
 ### 🥾 Governance
 
