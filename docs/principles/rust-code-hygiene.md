@@ -125,6 +125,34 @@ architecture on another.
   implementation blocks. Preserve method bodies and the order of methods
   within each block.
 
+## Choosing collections
+
+- Start with the data the caller already owns. For a small bounded input, a
+  slice with `contains` or `iter().find()` can avoid allocating an index. For
+  repeated lookups, use `binary_search_by_key` when the producer guarantees the
+  same key order. If equal keys are possible and the caller needs the first
+  match, preserve that tie-breaking rule.
+- When the whole batch is available, sorting a `Vec` once puts equal keys
+  together for grouping, duplicate detection or deduplication. Preserve the
+  caller's duplicate policy. If input order determines the result or the order
+  of effects, sort a separate index and keep the original sequence intact.
+- Use `BTreeMap` or `BTreeSet` when updates must maintain key order or the
+  caller needs ordered ranges or set differences. A `HashMap` or `HashSet`
+  suits frequent unordered lookups. Define an explicit iteration order for
+  serialized output, hashes or pagination whenever the contract requires one.
+- Use a `Vec` for appending and iterating, a `VecDeque` for a queue consumed
+  from the front, and a `BinaryHeap` for repeatedly taking the highest-priority
+  item. Choose persistent indexes against the storage system's query and
+  upgrade contracts.
+
+For a size-sensitive Wasm change, build the consuming module before and after
+with the same compiler, lockfile, features, profile and post-link settings.
+Record uncompressed module bytes and code-section bytes. Measure substitutions
+individually and together. Different key and value types can generate distinct
+code, while multiple callers can share one specialization. If lookup or
+allocation costs change, exercise the maximum supported workload, including
+duplicate-heavy or retry-heavy inputs where applicable.
+
 ## CLI applications
 
 Follow the mandatory [Clap CLI rule](../../TOKO-TOOLING.md#cli-applications).
