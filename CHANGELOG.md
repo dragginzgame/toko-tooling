@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.47.3] - Unreleased
+
+### 🛠️ Tooling
+
+- Give Cargo publication verification hooks the mode and exact selection and attempt directories so consumers can match qualification receipts to completed uploads ([Toko Tooling #409](https://github.com/dragginzgame/toko-tooling/issues/409)).
+
 ## [0.47.2] - 2026-12-02
 
 ### 🥾 Governance

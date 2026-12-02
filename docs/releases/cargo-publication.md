@@ -72,6 +72,33 @@ lock; a new selection never creates an independent lock namespace. Completed and
 failed evidence stays retained. The source commit is captured before validation
 and rechecked by the runner before dispatch; upload still requires clean source.
 
+### Correlating a validation receipt with an upload
+
+Each verification target receives three adapter-owned Make variables, also
+available in its recipe environment. All hooks in one invocation receive the
+same values, including when release timing is enabled.
+
+| Variable | Value |
+| --- | --- |
+| `CARGO_PUBLISH_SELECTION_DIR` | Absolute directory unique to this invocation. It already contains `source` (Git commit) and `packages.nul` (exact NUL-separated `name@version` selections). |
+| `CARGO_PUBLISH_MODE` | `check` for a dry run or `publish` for an upload. |
+| `CARGO_PUBLISH_ATTEMPT_DIR` | Absolute path the runner will use after validation. Only the runner creates this directory. |
+
+A hook can write its own receipt under the selection directory and record the
+mode and attempt path alongside its qualification evidence. In a Make recipe,
+quote shell environment references such as `"$$CARGO_PUBLISH_SELECTION_DIR"`.
+Multiple invocations can validate the same commit and package selection at once.
+
+When evaluating a receipt later, open its exact attempt path. Require mode
+`publish` and compare the runner's `intent` lines with the expected mode,
+commit, registry and ordered package selections. A final `status` containing
+`0` records successful Cargo and log capture for that attempt. A dry run can
+also have status zero. Failed validation can leave a selection without an
+attempt, a failed command records a nonzero status, and an interruption can
+leave `dispatch` without a final status. Keep uncertain uploads under the
+existing recovery procedure. The consumer owns receipt reuse and any registry
+visibility checks its release requires.
+
 Select `make/cargo-publication.mk` or `make/consumer.mk` through the exporter;
 their closure supplies the selection projector, adapter and attempt runner.
 The Make recipe owns no registry credentials or consumer tag/provenance policy.

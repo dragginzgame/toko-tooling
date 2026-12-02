@@ -38,6 +38,7 @@ case "$1" in
         printf '%s\0' "$@" > "$PUBLICATION_FIXTURE/arguments"
         printf 'publish\n' >> "$PUBLICATION_FIXTURE/events"
         echo publication-output
+        if [[ "${PUB_INTERRUPT:-0}" == 1 ]]; then kill -TERM "$PPID"; fi
         exit "${PUB_UPLOAD_STATUS:-0}" ;;
     *) exit 99 ;;
 esac
@@ -60,10 +61,17 @@ prepare:
 	@if [ "$${PUB_WAIT_PREPARE:-0}" = 1 ]; then sleep 1; fi
 	@echo prepare >> "$$PUBLICATION_FIXTURE/events"
 	@touch "$$PUBLICATION_FIXTURE/prepared"
+	@if [ -n "$$HOOK_CASE" ]; then printf '%s\n' "$$CARGO_PUBLISH_SELECTION_DIR" > "$$PUBLICATION_FIXTURE/$$HOOK_CASE.selection"; fi
 verify:
 	@test -f "$$PUBLICATION_FIXTURE/prepared"
 	@echo verify >> "$$PUBLICATION_FIXTURE/events"
 	@touch "$$PUBLICATION_FIXTURE/verified"
+	@if [ -n "$$HOOK_CASE" ]; then \
+	    test "$$(cat "$$PUBLICATION_FIXTURE/$$HOOK_CASE.selection")" = "$$CARGO_PUBLISH_SELECTION_DIR" && \
+	    test ! -e "$$CARGO_PUBLISH_ATTEMPT_DIR" && \
+	    printf '%s\n' "$$CARGO_PUBLISH_MODE" "$$CARGO_PUBLISH_ATTEMPT_DIR" > "$$CARGO_PUBLISH_SELECTION_DIR/hook.receipt"; \
+	fi
+	@if [ "$$HOOK_CASE" = overlapping ]; then HOOK_CASE=successful PUB_VERIFY_STATUS=0 $(MAKE) --no-print-directory publish; fi
 	@exit $${PUB_VERIFY_STATUS:-0}
 MAKE
 cat > "$fixture/metadata-original.json" <<'JSON'
@@ -193,6 +201,47 @@ for mode in -i -n -t -q; do
     reset_case
     refuse "$mode" publish
     [[ ! -s "$fixture/events" ]]
+done
+
+# Run a second upload during the first invocation's validation. Both resolve
+# the same source and packages. Only the nested invocation reaches dispatch.
+reset_case
+context_parent="$PWD/hook evidence \$literal"
+mkdir "$context_parent"
+ln -s "$context_parent" hook-evidence
+context_args=(CARGO_PUBLISH_EVIDENCE_ROOT=hook-evidence CARGO_PUBLISH_SELECTION_DIR=caller \
+    CARGO_PUBLISH_ATTEMPT_DIR=caller CARGO_PUBLISH_MODE=caller)
+if HOOK_CASE=overlapping PUB_VERIFY_STATUS=19 run publish "${context_args[@]}"; then exit 1; fi
+HOOK_CASE=dry RELEASE_TIMING_JOURNAL="$fixture/hook-timing.jsonl" RELEASE_TIMING_ATTEMPT=dry \
+    run publish-check "${context_args[@]}"
+if HOOK_CASE=failed PUB_UPLOAD_STATUS=37 run publish "${context_args[@]}"; then exit 1; fi
+if HOOK_CASE=interrupted PUB_INTERRUPT=1 run publish "${context_args[@]}"; then exit 1; fi
+
+for receipt_case in overlapping successful dry failed interrupted; do
+    selection_dir="$(cat "$fixture/$receipt_case.selection")"
+    [[ "${selection_dir%/*}" == "$context_parent" ]]
+    receipt="$selection_dir/hook.receipt"
+    mode="$(sed -n '1p' "$receipt")"
+    attempt="$(sed -n '2p' "$receipt")"
+    expected_mode=publish
+    [[ "$receipt_case" != dry ]] || expected_mode=check
+    [[ "$mode" == "$expected_mode" && "$attempt" == "$context_parent/$mode.${selection_dir##*/}" ]]
+    if [[ "$receipt_case" == overlapping ]]; then
+        [[ ! -e "$attempt" ]]
+        continue
+    fi
+    {
+        printf '%s\n' "$mode"
+        cat "$selection_dir/source"
+        printf '%s\n' crates-io
+        tr '\0' '\n' < "$selection_dir/packages.nul"
+    } > "$fixture/expected-intent"
+    cmp "$fixture/expected-intent" "$attempt/intent"
+    case "$receipt_case" in
+        successful|dry) [[ "$(cat "$attempt/status")" == 0 ]] ;;
+        failed) [[ "$(cat "$attempt/status")" == 37 ]] ;;
+        interrupted) [[ -f "$attempt/dispatch" && ! -e "$attempt/status" && -f "$context_parent/.cargo-publication.lock/owner" ]] ;;
+    esac
 done
 echo 'Publication Make selection, metadata admission, validation ordering and retained dispatch passed (effects substituted)'
 fixture_complete=true
