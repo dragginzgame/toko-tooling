@@ -339,6 +339,8 @@ The default `RELEASE_DELIVERY=direct` workflow is:
    lockfile selection. Authorized dependency changes must already have
    [prepared every affected independent lockfile](../../rules/cargo-dependencies.md#preparing-authorized-dependency-changes);
    cache fetching stays locked and does not repair stale dependency graphs.
+   Apply the baseline's [pre-deployment qualification review](../../TOKO-TOOLING.md#review-qualification-before-deployment)
+   to the selected gate and any migration in the release.
    Never infer a deployment destination or credentials.
 2. **Validate.** Run the repository's documented complete release gate against
    the selected source and dependencies. Patch, minor and major use the same

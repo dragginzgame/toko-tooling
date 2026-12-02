@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.47.2] - Unreleased
+
+### 🥾 Governance
+
+- Require release preflight to trace qualification to its actual consumer and resolve stale migration paths used by required gates before delivery.
+
 ## [0.47.1] - 2026-12-01
 
 ### 🥾 Governance
