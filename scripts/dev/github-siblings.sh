@@ -18,7 +18,7 @@ export LC_ALL=C
 
 usage() {
     cat <<'EOF'
-Usage: github-siblings.sh [--once] [--interval SECONDS] [parent-directory]
+Usage: github-siblings.sh [--once] [--assigned-to LOGIN] [--interval SECONDS] [parent-directory]
 
 Show GitHub issue and pull-request totals for Git checkouts with AGENTS.md and a
 github.com origin. Defaults to the parent of this script's checkout. Symlink
@@ -26,6 +26,8 @@ aliases are skipped; duplicate GitHub repositories are counted once.
 
 In a terminal, refresh every 60 seconds: q quits, r refreshes, Ctrl-C exits.
 --once prints one report (also the default when input/output is not a terminal).
+--assigned-to selects a login or @me. ISSUES TODAY CLOSED counts issues closed by
+that login regardless of assignment. Other columns use current assignment.
 --interval selects 1..86400 seconds between completed refreshes.
 ISSUES and PRS each have OVERALL | TODAY groups separated by vertical bars.
 Repository labels include dragginzgame/ only when the complete table fits the
@@ -50,16 +52,24 @@ A partial/failed --once report exits nonzero. Watch mode retries next refresh.
 
 Requires Bash 3.2+, Git, jq, Perl core, system timezone data, and an authenticated
 GitHub CLI (gh auth login). Uses a batched read-only GraphQL request per refresh,
-plus pagination for recently updated issues and PRs. Restart to rescan siblings.
+plus pagination for recently updated issues and PRs. Assigned reports fetch
+filtered issue lists in parallel (four repositories at a time). Restart to rescan siblings.
 EOF
 }
 
 once=false
 interval=60
+viewer=''
+assignee=''
 parent=''
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --once) once=true; shift ;;
+        --assigned-to)
+            [[ $# -ge 2 && ( "$2" == @me || "$2" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ) ]] || {
+                echo 'error: --assigned-to requires a GitHub login or @me' >&2; exit 2;
+            }
+            assignee="$2"; shift 2 ;;
         --interval)
             [[ $# -ge 2 ]] || { usage >&2; exit 2; }
             interval="$2"
@@ -197,6 +207,77 @@ day_cutoff() {
     ' "$(date +%s)"
 }
 
+# The repository issues endpoint includes pull requests and filters both by assignee.
+fetch_assigned() {
+    local index="$1" login="$2"
+    : > "$scratch/counts-$index"
+    gh api --hostname github.com --paginate --method GET "repos/${repos[$index]}/issues" \
+        -f "assignee=$login" -f state=all -F per_page=100 > "$scratch/items-$index" || return 1
+    local repo="${repos[$index]}" closed_by
+    # shellcheck disable=SC2016
+    gh api graphql --hostname github.com --paginate -f owner="${repo%/*}" -f name="${repo#*/}" -f since="$cutoff" -f query='
+        query($owner:String!, $name:String!, $since:DateTime!, $endCursor:String) {
+            repository(owner:$owner,name:$name) {
+                issues(first:100,after:$endCursor,states:CLOSED,filterBy:{since:$since}) {
+                    nodes { closedAt timelineItems(last:1,itemTypes:[CLOSED_EVENT]) {
+                        nodes { ... on ClosedEvent { actor { login } } }
+                    } }
+                    pageInfo { hasNextPage endCursor }
+                }
+            }
+        }' > "$scratch/closures-$index" || return 1
+    closed_by="$(jq -ner --arg cutoff "$cutoff" --arg login "$login" '
+        reduce inputs as $page (null;
+            (. // 0) + ([$page.data.repository.issues.nodes[] |
+                select(.closedAt >= $cutoff and
+                    ((.timelineItems.nodes[0].actor.login // "") | ascii_downcase) == ($login | ascii_downcase))
+            ] | length)) | numbers
+    ' "$scratch/closures-$index" 2>/dev/null)" || { echo "Invalid issue closure response" >&2; return 1; }
+    jq -ner --arg cutoff "$cutoff" --argjson closed_by "$closed_by" '
+        reduce inputs as $page (null;
+            if ($page | type) != "array" then error("expected an issue list") else
+                reduce $page[] as $item (. // [0,0,0,0,0,0,0,0];
+                    (if $item.pull_request then 2 else 0 end) as $offset |
+                    if ($item.created_at | type) != "string" then error("missing creation time")
+                    elif $item.state == "open" then .[$offset] += 1
+                    elif $item.state == "closed" and ($item.closed_at | type) == "string" then
+                        .[$offset+1] += 1 |
+                        if $item.closed_at >= $cutoff then .[4+$offset] += 1 else . end
+                    else error("invalid issue state") end |
+                    if $item.created_at >= $cutoff then .[5+$offset] += 1 else . end)
+            end) | select(. != null) | .[4] = $closed_by | @tsv
+    ' "$scratch/items-$index" > "$scratch/counts-$index" 2>/dev/null || {
+        echo "GitHub returned an invalid issue list" >&2
+        return 1
+    }
+}
+
+assigned_refresh() {
+    local i pid login="$assignee" failed=0
+    local -a workers=()
+    if [[ "$login" == @me ]]; then
+        if [[ -z "$viewer" ]]; then
+            viewer="$(gh api --hostname github.com user --jq .login)" || return 1
+            [[ "$viewer" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { echo "Invalid GitHub login" >&2; return 1; }
+        fi
+        login="$viewer"
+    fi
+    for ((i=0; i<repo_count; i++)); do
+        (
+            fetch_assigned "$i" "$login" 2> "$scratch/error-$i" || {
+                printf '%s: %s\n' "${repos[$i]}" "$(cat "$scratch/error-$i")" >&2
+                exit 1
+            }
+        ) &
+        workers+=("$!")
+        if [[ ${#workers[@]} == 4 || $((i+1)) == "$repo_count" ]]; then
+            for pid in "${workers[@]}"; do wait "$pid" || failed=1; done
+            workers=()
+        fi
+    done
+    return "$failed"
+}
+
 count_today() {
     local index="$1" page counts fixed added total_fixed=0 total_added=0 cursor='' next
     page="$(jq -c --arg key "r$index" '.data[$key].recent' "$scratch/response")" || return 1
@@ -315,30 +396,41 @@ print_error() {
     print_row "$1" ERROR ERROR ERROR ERROR ERROR ERROR ERROR ERROR
 }
 
-render() {
-    local width="$short_width" show_owner=false expanded_width="$full_width" table_width
-    local i counts name open closed pr_open pr_closed today added day_counts total_open=0 total_closed=0
-    local pr_today_closed pr_today_added pr_day_counts total_pr_today_closed=0 total_pr_today_added=0
-    local total_added=0 total_today=0 total_pr_open=0 total_pr_closed=0 successful=0 label=TOTAL
-    local pr_today_width
-    local number_width=4 issues_width prs_width closed_width open_width added_width today_group_width
-    printf 'Sibling GitHub issues and pull requests | %s\n' "$(date '+%Y-%m-%d %H:%M:%S %Z')"
-    printf 'OVERALL: OPEN, CLOSED. TODAY: ADDED, CLOSED. Closed PRs include merges.\n'
-    printf 'TODAY since %s (06:00 Paris time).\n' "$cutoff"
-    printf 'Sort: open issues, then open PRs (descending). Refresh: %ss | q quit | r refresh\n\n' "$interval"
-    : > "$scratch/rows"
-    for ((i=0; i<repo_count; i++)); do
-        if counts="$(jq -er --arg key "r$i" '
+repo_counts() {
+    local index="$1" overall day_counts pr_day_counts
+    if [[ -n "$assignee" ]]; then
+        [[ -s "$scratch/counts-$index" ]] || return 1
+        cat "$scratch/counts-$index"
+        return
+    fi
+    overall="$(jq -er --arg key "r$index" '
             def count: type == "number" and . >= 0 and . == floor;
             .data[$key] |
             [.open.totalCount, .closed.totalCount,
              .prOpen.totalCount, .prMerged.totalCount, .prClosed.totalCount] |
             select(all(.[]; count)) | [.[0], .[1], .[2], (.[3] + .[4])] | @tsv
-        ' "$scratch/response" 2>/dev/null)" && day_counts="$(count_today "$i" 2>> "$scratch/errors")" &&
-            pr_day_counts="$(count_pr_today "$i" 2>> "$scratch/errors")"; then
-            read -r open closed pr_open pr_closed <<< "$counts"
-            read -r today added <<< "$day_counts"
-            read -r pr_today_closed pr_today_added <<< "$pr_day_counts"
+        ' "$scratch/response" 2>/dev/null)" || return 1
+    day_counts="$(count_today "$index" 2>> "$scratch/errors")" || return 1
+    pr_day_counts="$(count_pr_today "$index" 2>> "$scratch/errors")" || return 1
+    printf '%s\t%s\t%s\n' "$overall" "$day_counts" "$pr_day_counts"
+}
+
+render() {
+    local width="$short_width" show_owner=false expanded_width="$full_width" table_width
+    local i counts name open closed pr_open pr_closed today added total_open=0 total_closed=0
+    local pr_today_closed pr_today_added total_pr_today_closed=0 total_pr_today_added=0
+    local total_added=0 total_today=0 total_pr_open=0 total_pr_closed=0 successful=0 label=TOTAL
+    local pr_today_width
+    local number_width=4 issues_width prs_width closed_width open_width added_width today_group_width
+    printf 'Sibling GitHub issues and pull requests | %s\n' "$(date '+%Y-%m-%d %H:%M:%S %Z')"
+    if [[ -n "$assignee" ]]; then printf 'Assigned to %s (ISSUES TODAY CLOSED counts closures by this login)\n' "$assignee"; fi
+    printf 'OVERALL: OPEN, CLOSED. TODAY: ADDED, CLOSED. Closed PRs include merges.\n'
+    printf 'TODAY since %s (06:00 Paris time).\n' "$cutoff"
+    printf 'Sort: open issues, then open PRs (descending). Refresh: %ss | q quit | r refresh\n\n' "$interval"
+    : > "$scratch/rows"
+    for ((i=0; i<repo_count; i++)); do
+        if counts="$(repo_counts "$i" 2>> "$scratch/errors")"; then
+            read -r open closed pr_open pr_closed today added pr_today_closed pr_today_added <<< "$counts"
             measure_counts "$open" "$closed" "$pr_open" "$pr_closed" "$today" "$added" "$pr_today_closed" "$pr_today_added"
             printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$open" "${repos[$i]}" "$closed" "$pr_open" "$pr_closed" "$today" "$added" "$pr_today_closed" "$pr_today_added" >> "$scratch/rows"
             total_pr_today_closed=$((total_pr_today_closed + pr_today_closed))
@@ -414,8 +506,11 @@ while :; do
     status=0
     cutoff="$(day_cutoff)"
     # Read-only query, explicitly bound to github.com regardless of GH_HOST/GH_REPO.
-    gh api graphql --hostname github.com -f "query=$query" -f "since=$cutoff" \
-        > "$scratch/response" 2> "$scratch/errors" || status=1
+    if [[ -n "$assignee" ]]; then
+        assigned_refresh
+    else
+        gh api graphql --hostname github.com -f "query=$query" -f "since=$cutoff"
+    fi > "$scratch/response" 2> "$scratch/errors" || status=1
     # Probe before redirecting render output; remeasure on every refresh.
     terminal_columns="${COLUMNS:-0}"
     if [[ -t 1 ]]; then

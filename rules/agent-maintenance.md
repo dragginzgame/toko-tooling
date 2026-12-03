@@ -15,7 +15,7 @@ Recognize these requests and equivalent natural-language instructions:
 | User instruction | Action |
 | --- | --- |
 | `check CI` | Inspect relevant GitHub Actions runs and diagnose current failures. |
-| `check issues` | Review open issues and recommend actionable work. |
+| `check issues` | Review open issues within the assignee scope below and recommend actionable work. |
 | `check for work` | Finish the accepted task, check CI, then review issues and recommend the next useful work. |
 | `run task TASK for REPOSITORIES` | Read the [task catalog](../tasks/README.md) and selected definition, then perform that scoped check and report its evidence. |
 | `run the maintenance pass for REPOSITORIES` | Run the catalog's routine checks and one bounded audit, coordinating findings through owning issues. |
@@ -101,7 +101,15 @@ skipped run; do not treat missing failure logs as a completed diagnosis.
 
 ## Issue review and repair
 
-- Review open issues in the selected repository, including relevant discussion
+- For a general request to show, recommend or fix issues, resolve the user's
+  GitHub login from the local session (for example, `gh api user --jq .login`
+  when the active account is theirs). Filter by current assignee before listing,
+  ranking or selecting work, for example with `gh issue list --assignee LOGIN`.
+  An empty result means the user has no assigned issues in the selected scope.
+  Follow explicit requests for all issues, unassigned issues, another assignee
+  or a specific issue. If the identity is ambiguous, say so before attributing
+  issues to the user.
+- Review the selected issues, including relevant discussion
   and linked PRs. Prefer confirmed current CI defects, maintainer priorities and
   reproducible bugs with a clear local owner. Check whether another contributor
   or an open PR already covers the work before recommending or starting it.

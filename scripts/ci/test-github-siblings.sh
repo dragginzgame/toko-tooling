@@ -23,6 +23,10 @@ cat > "$fixture/bin/gh" <<'SCRIPT'
 set -euo pipefail
 printf '%s' "$*" | tr '\n' ' ' >> "$GITHUB_SIBLINGS_TEST_CALLS"
 printf '\n' >> "$GITHUB_SIBLINGS_TEST_CALLS"
+if [[ "$*" == *CLOSED_EVENT* ]]; then
+    printf '%s\n' '{"data":{"repository":{"issues":{"nodes":[{"closedAt":"2099","timelineItems":{"nodes":[{"actor":{"login":"Octocat"}}]}},{"closedAt":"2099","timelineItems":{"nodes":[{"actor":{"login":"other"}}]}}]}}}}'
+    exit 0
+fi
 for arg in "$@"; do
     if [[ "$arg" == after=* ]]; then
         if [[ "$*" == *prRecent* ]]; then
@@ -471,5 +475,15 @@ mkdir "$fixture/empty"
 status=0
 run --once "$fixture/empty" || status=$?
 [[ "$status" == 1 && ! -s "$GITHUB_SIBLINGS_TEST_CALLS" ]] || exit 1
+printf '%s\n' '[{"state":"closed","created_at":"2000","closed_at":"2000"}, {"pull_request":{},"state":"open","created_at":"2099"}]' > "$GITHUB_SIBLINGS_TEST_RESPONSE"
+run --once --assigned-to octocat
+grep -F 'assignee=octocat' "$GITHUB_SIBLINGS_TEST_CALLS" >/dev/null
+grep -E '^TOTAL +0 +3 +\| +0 +3 +\| +3 +0 +\| +3 +0$' "$fixture/output" >/dev/null
+printf 'Bad Gateway' > "$GITHUB_SIBLINGS_TEST_RESPONSE"
+if run --once --assigned-to octocat; then exit 1; fi
+grep -F 'TOTAL (partial)' "$fixture/output" >/dev/null
+if grep -F 'jq: parse error' "$fixture/output"; then exit 1; fi
+if run --assigned-to --once; then exit 1; fi
+[[ ! -s "$GITHUB_SIBLINGS_TEST_CALLS" ]]
 echo 'Sibling GitHub dashboard tests passed'
 fixture_complete=true

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.47.5] - Unreleased
+
+### 🛠️ Tooling
+
+- Filter sibling issue and pull-request counts by current assignee with `github-siblings.sh --assigned-to LOGIN`, including `@me`. The daily closed-issue column counts issues the user closed across assignments.
+
+### 🥾 Governance
+
+- Default issue listings, recommendations and repairs to the requesting user’s assigned issues when their GitHub login can be identified locally.
+
 ## [0.47.4] - 2026-12-03
 
 ### 🛠️ Tooling

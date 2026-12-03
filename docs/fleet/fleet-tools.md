@@ -220,6 +220,7 @@ enable background monitoring or add deployment gates.
 
 ```bash
 bash scripts/dev/github-siblings.sh
+bash scripts/dev/github-siblings.sh --assigned-to @me
 bash scripts/dev/github-siblings.sh --interval 120
 bash scripts/dev/github-siblings.sh --once /path/to/projects
 ```
@@ -234,6 +235,9 @@ Both **ISSUES** and **PRS** have **OVERALL** (`OPEN`, `CLOSED`) and **TODAY**
 (`ADDED`, `CLOSED`) groups. Closed PRs include merges; open PRs include drafts.
 Closed issues include duplicates and issues closed as not planned. These are
 GitHub state counts, not proof of substantive fixes.
+
+With `--assigned-to LOGIN`, ISSUES TODAY CLOSED counts current closures by that
+GitHub user, including unassigned issues. Other columns use current assignment.
 
 TODAY starts at **06:00 Europe/Paris**, including daylight-saving changes; before
 06:00 it uses the previous day's cutoff. Added counts include creations in any
