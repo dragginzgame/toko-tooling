@@ -80,6 +80,12 @@ total; no synthetic root/self rows are printed, so visible children need not
 sum to their parent. These are
 breakdowns of the existing category counts, not additional LOC. JSON retains
 the complete file report and crate roots regardless of display depth.
+The sibling table’s `docs` column counts nonblank lines in tracked Markdown
+working-tree files once per repository, including checkouts without Rust.
+Run `toko-cloc --docs <repo>` to list those files largest first. The count
+skips snapshot-managed files, vendor, third-party, generated, dependency and
+build directories, licenses and changelogs. Rust totals keep their existing units.
+
 A crate name selects that Cargo workspace member: `cloc.sh -d 1 ic-platform-macros`.
 Use `crate::module::child` to select a branch of the displayed source tree; `-d`
 then expands levels below that selection. Matching source files and directories

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.47.4] - Unreleased
+
+### 🛠️ Tooling
+
+- Show documentation line counts in sibling LOC reports and rank tracked Markdown files with `toko-cloc --docs <repo>`.
+
 ## [0.47.3] - 2026-12-02
 
 ### 🛠️ Tooling

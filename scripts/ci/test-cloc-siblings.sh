@@ -29,6 +29,13 @@ $(error consumer Makefiles must never execute for LOC reporting)
 MAKE
 done
 report() { bash "$ROOT/scripts/dev/cloc.sh" "$@"; }
+printf 'first\n  \nsecond' > "$parent/.notes/README.md"
+mkdir "$parent/.notes/generated"
+touch "$parent/.notes/LICENSE.md" "$parent/.notes/generated/output.md"
+ln -s README.md "$parent/.notes/link.md"
+git -C "$parent/.notes" add .
+report --docs "$parent/.notes" > "$FIXTURE/ranked"
+printf 'lines\tpath\n2\tREADME.md\n' | cmp - "$FIXTURE/ranked"
 report "$parent" > "$FIXTURE/summary" 2> "$FIXTURE/progress"
 [[ "$(wc -l < "$FIXTURE/progress" | tr -d ' ')" == 0 ]]
 perl -0777 -e 'local $/; $_=<>; /\r +\r\z/ or exit 1' "$FIXTURE/progress"
@@ -36,7 +43,7 @@ tr '\r' '\n' < "$FIXTURE/progress" > "$FIXTURE/progress-lines"
 grep -F 'cloc: scanning 1/3 .notes' "$FIXTURE/progress-lines" >/dev/null
 grep -F 'cloc: scanning 3/3 zeta' "$FIXTURE/progress-lines" >/dev/null
 if [[ "${1:-}" == --summary-only ]]; then
-    grep -E '^TOTAL +2 +4 +0 +0 +0 +0 +6$' "$FIXTURE/summary" >/dev/null
+    grep -E '^TOTAL +2 +4 +0 +0 +0 +0 +6 +2$' "$FIXTURE/summary" >/dev/null
     fixture_complete=true
     exit 0
 fi
@@ -62,10 +69,10 @@ if grep -Eq '\(root\)|\(self\)' "$FIXTURE/modules"; then exit 1; fi
 [[ "$(awk 'END {print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/modules")" == '2 4 0 0 0 0 6' ]]
 [[ "$(awk 'END {print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/summary")" == '2 4 0 0 0 0 6' ]]
 [[ "$(awk 'END {print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/expanded")" == '2 4 0 0 0 0 6' ]]
-awk -v width="$((${#long_name}+2))" 'NR==1 {n=length($0)} length($0)!=n {exit 1} END {if(n!=width+57)exit 1}' "$FIXTURE/expanded"
+awk -v width="$((${#long_name}+2))" 'NR==1 {n=length($0)} length($0)!=n {exit 1} END {if(n!=width+63)exit 1}' "$FIXTURE/expanded"
 [[ "$(wc -l < "$FIXTURE/summary" | tr -d ' ')" == 7 ]]
 [[ "$(wc -l < "$FIXTURE/expanded" | tr -d ' ')" == 9 ]]
-[[ "$(head -1 "$FIXTURE/summary" | xargs)" == 'workspace/crate app/lib tests examples bench tooling ??? total' ]]
+[[ "$(head -1 "$FIXTURE/summary" | xargs)" == 'workspace/crate app/lib tests examples bench tooling ??? total docs' ]]
 [[ "$(grep -Ec '^[- ]+$' "$FIXTURE/summary")" == 2 ]]
 (cd "$parent" && report) > "$FIXTURE/default"
 cmp "$FIXTURE/summary" "$FIXTURE/default"
