@@ -24,21 +24,6 @@ versions and missing ledgers before updating either document. The
 private fixtures outside the diagram's package selection. Repositories without a
 policy retain workspace boxes without an invented release-group assignment.
 
-The current local Platform split is `platform`, `types` and `runtime`; Tooling
-uses `foundation`, `build`, `text`, `tools`, and `testkit`. Wire's endpoint
-group includes `ic-wire-endpoint-macros`; its schema derive stays in core.
-These are source-declared groups, not
-proof of published releases. Proposed issue-only boundaries are not substituted
-for the policies. Refresh after their implementation to reflect the actual graph.
-
-Tooling has nine public packages and two private qualification packages across
-five active groups. Native was retired in
-[the integrated source change](https://github.com/dragginzgame/ic-tooling/commit/8fbf3a94);
-its final published 0.80.0 release and
-[historical ledger](https://github.com/dragginzgame/ic-tooling/blob/main/releases/native/CHANGELOG.md)
-remain history, outside the active inventory. The catalog already discovers
-active workspace members; no retired package override is needed.
-
 ## Compact overview
 
 The catalog's `overview` crate list selects the library entry points worth showing

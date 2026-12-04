@@ -37,21 +37,8 @@ controlled messages. IC Wire's generated codecs do not replace Candid IDL tools
 where an external interface requires them.
 
 The reviewed default pins live only in [ci/ic-tools.tsv](../../ci/ic-tools.tsv).
-Each row specifies executable, exact
-version, native host and archive SHA-256. The digests were read from the official
-GitHub release asset metadata on 2026-10-06; the Binaryen 133 archive digests
-were checked against downloaded bytes for all three host mappings on 2026-10-10.
-ICP CLI requires version 1.9.0 or newer. Managed installs use the exact version and
-archive digests in the catalog. The Linux x86-64 and Apple Silicon archives were
-verified on 2026-11-29. Upstream discontinued Intel macOS builds in 1.9.0.
-
-| Executable | Default version | Official release |
-| --- | --- | --- |
-| `quill` | 0.5.4 | [Quill](https://github.com/dfinity/quill/releases/tag/v0.5.4) |
-| `icp` | 1.9.0 | [ICP CLI](https://github.com/dfinity/icp-cli/releases/tag/v1.9.0) |
-| `didc` | 0.6.2 | [Candid tools](https://github.com/dfinity/candid/releases/tag/didc-v0.6.2) |
-| `ic-wasm` | 0.11.1 | [ic-wasm](https://github.com/dfinity/ic-wasm/releases/tag/0.11.1) |
-| `wasm-opt` | 133 | [Binaryen](https://github.com/WebAssembly/binaryen/releases/tag/version_133) |
+Each row gives the executable, exact version, host and archive SHA-256.
+Managed installations verify the selected archive against that row.
 
 Linux x86-64 and Apple Silicon support all five tools. Unsupported hosts fail before downloading; Linux ARM64 is not
 silently given Quill's ARM32 asset or an emulated executable. dfx is excluded
@@ -115,7 +102,7 @@ The installed hash receipt detects accidental byte changes; it is not a signed
 attestation against an attacker who can rewrite the checkout and receipts.
 The reviewed archive hashes and snapshot provenance establish admitted inputs.
 The native CI matrix exercises installation, archive integrity, version execution
-and offline reuse on the three declared hosts. Semantic optimizer qualification
+and offline reuse on Linux x86-64 and Apple Silicon. Semantic optimizer qualification
 is owned by [IC Build](https://github.com/dragginzgame/ic-build/pull/62): its native
 matrix runs real `-O3`, `-Os` and `-Oz` transforms through retained artifact
 transactions, checks repaired cache reuse and executes the transferred Wasm oracle.
@@ -127,43 +114,11 @@ PocketIC compatibility and server admission belong to Testkit.
 
 ## Consumer adoption
 
-### PocketIC ownership handoff
+### PocketIC setup
 
-IC Testkit owns PocketIC-specific release selection, asset checksums, explicit
-provisioning, offline admission and server lifecycle in the
-[IC Tooling workspace](https://github.com/dragginzgame/ic-tooling/tree/main/crates/ic-testkit).
-File current capability/adoption work in IC Tooling. The earlier published 0.25.4 CLI
-setup/check and managed-launch contract passed all three native hosts in
-[owner CI](https://github.com/dragginzgame/ic-testkit/actions/runs/37901828971).
-The historical [Testkit #38](https://github.com/dragginzgame/ic-testkit/issues/38) and
-[Shared #76](https://github.com/dragginzgame/toko-tooling/issues/76) retain the
-original handoff evidence. Consumers select a qualified
-Testkit package; they do not duplicate its server catalog or version policy.
-
-Toko Tooling 0.2.0 removes PocketIC from the required IC matrix and removes
-`check-pocketic-alignment.sh`, `check-pocketic-binary.sh` and their dedicated
-fixture. The shared Make targets retain their names and now prepare/check the
-five-tool bundle only. This is a breaking adoption boundary:
-
-1. Select a published, qualified Testkit CLI with setup/check support, using the
-   consumer's reviewed dependency and executable selection. Add explicit Testkit
-   setup to developer/CI preparation; offline validation uses its check command.
-2. Update Make/CI/test/release callers that select `.tools/ic/bin/pocket-ic` or
-   compare client and server versions. Obtain the admitted absolute server path
-   from Testkit, or use its managed run contract. Keep product test topology,
-   credentials, endpoints and evidence destinations with the consumer.
-3. Remove PocketIC rows from consumer-owned IC matrices and remove the retired
-   checkers/fixture from snapshot selections and callers. Refresh the installer,
-   matrix validator, guides and canonical pins together from a reviewed release.
-   Snapshot refresh does not prune retired selections automatically; do not patch
-   vendored implementations or introduce a second server installer.
-4. Run explicit `make install-ic-tools`, then `make ic-tools-check`. An old
-   six-tool bundle fails the new offline check; only explicit setup activates
-   a new five-tool bundle. Old bundles, pins, receipts and failed candidates
-   remain unchanged. No automatic cleanup or conversion occurs.
-5. Qualify consumer setup, offline check and actual product startup on Linux and
-   both supported macOS hosts before retiring its former route. Until adoption
-   is ready, the consumer keeps its existing complete reviewed snapshot.
+IC Testkit owns PocketIC server selection, installation and offline admission.
+Select the Testkit executable through the consumer's tool setup. Product tests
+use the admitted absolute server path or Testkit's managed run interface.
 
 For an already prepared, consumer-selected `ic-testkit-server` executable:
 
@@ -209,7 +164,7 @@ Follow [snapshot adoption](../adoption/consuming-snapshots.md#local-ic-tool-adop
 authoritative pin matrix for this set; remove duplicate version/checksum selections
 from old setup files after their callers move. The offline IC check prints the
 verified absolute bin directory for these five tools. PocketIC callers follow
-the Testkit handoff above.
+the [Testkit setup](#pocketic-setup) above.
 
 Consumers can select an explicitly reviewed local matrix when an existing
 qualification requires different versions. Keep the common executable names

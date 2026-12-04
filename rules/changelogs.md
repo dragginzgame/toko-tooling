@@ -263,7 +263,7 @@ releases/
 
 Ledger organization does not authorize package moves, version resets, commits,
 tags or publication. Preserve already-published identities and unfinished release
-recovery. The [release mechanism](../docs/releases/releases.md#explicit-cargo-release-groups)
+recovery. The [release mechanism](../docs/releases/release-adapters.md#explicit-cargo-release-groups)
 selects the group's own ledger; it does not finalize a shared historical file.
 
 ## Automatic next-version selection

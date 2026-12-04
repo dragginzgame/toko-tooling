@@ -190,7 +190,7 @@ still governs the independent qualification graph.
   selected boundary or versioning-policy change. Carry an existing approval
   forward; do not request it again for implementing that agreed boundary.
   Approved product release groups share the product workspace and lockfile using the existing
-  [explicit release-group contract](../docs/releases/releases.md#explicit-cargo-release-groups).
+  [explicit release-group contract](../docs/releases/release-adapters.md#explicit-cargo-release-groups).
   Its admitted member versions are the scoped exception to workspace-version
   inheritance; root dependency inheritance and repository-wide CI remain.
   Release qualification defaults to the full gate until the consumer qualifies
@@ -212,7 +212,7 @@ still governs the independent qualification graph.
   `releases/<group>/CHANGELOG.md`, and root `CHANGELOG.md` is an index. Release,
   resume and publication commands require an explicit `RELEASE_GROUP`; never
   silently default to the former root-version group or the whole public roster.
-  Follow the [selection contract](../docs/releases/releases.md#explicit-cargo-release-groups)
+  Follow the [selection contract](../docs/releases/release-adapters.md#explicit-cargo-release-groups)
   and [history migration rules](changelogs.md#release-group-changelogs-and-shared-history).
 - Leave unaffected groups' versions and changelogs unchanged. Cross-group
   requirements change only when needed for the selected dependency contract;
@@ -440,9 +440,7 @@ separately scoped consumer task.
 Adopt the reviewed [baseline snapshot](../docs/adoption/consuming-snapshots.md)
 and read this rule at the same upstream revision; do not vendor the reference guide.
 Coordinate consumer work through issues and preserve unrelated working changes.
-The product/qualification standard was introduced in 0.38.0; atomic multi-lock
-release preparation is available from 0.38.1 under the
-[qualification release contract](../docs/releases/releases.md).
+For coordinated lockfile updates, use the [qualification release contract](../docs/releases/release-adapters.md#qualification-release-preparation).
 Consumers must verify the supplying release is actually published, then adopt
 its exact selection and authenticated snapshot before claiming adoption. A pending
 version or this document does not establish publication. Do not patch consumer

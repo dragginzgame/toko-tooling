@@ -27,7 +27,7 @@ working directory and arguments and selects that checkout's prepared tools.
 It refuses missing tooling or invocation outside a Git checkout; from a checkout,
 pass `..` to report siblings. No global reporter version or shell alias is used.
 
-`make cloc` and its `CLOC_*` variables are removed in 0.43.0. Use:
+Run the line counter directly:
 
 ```bash
 toko-cloc

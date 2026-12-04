@@ -8,18 +8,18 @@ may download the selected archive, tools and locked dependencies.
 ## Start here
 
 For a Rust consumer, use this sequence. Select a published, reviewed release;
-the `0.42.1` examples below are a concrete selection, not a latest-version alias.
+the `0.47.6` examples below are a concrete selection, not a latest-version alias.
 
 1. Add the root pin and each member's inherited dev-dependency and cargo-machete
-   exemption under [Cargo selection](#cargo-selection-and-installation). Update
-   each maintained workspace's lock with `cargo update -p toko-tooling`.
+   exemption under [Cargo selection](#cargo-selection-and-installation). From each maintained workspace root, run
+   `cargo metadata --format-version 1 > /dev/null` to resolve the new dependency
+   and review the lockfile diff.
 2. For first installation, prepare the [prerequisites](local-setup.md) and use
    `scripts/dev/toko-tooling.sh` from a reviewed producer checkout or authenticated
    crate extraction. Run `install --consumer "$PWD" --preview` with the complete
    selection: `--entrypoint TOKO-TOOLING.md --entrypoint make/consumer.mk`, plus
-   `--entrypoint .githooks/pre-commit` if using the hook. Read the preview before
-   repeating without `--preview`, using `--snapshot-only` to separate installation
-   from tool setup. See [initial snapshot](#initial-snapshot) for archive admission.
+   `--entrypoint .githooks/pre-commit` if using the hook. Apply the same selection with `--snapshot-only` in place of
+   `--preview`; prepare tools after wiring the Makefile. See [initial snapshot](#initial-snapshot) for Git-based exports.
 3. Include `vendor/toko-tooling/make/consumer.mk` in the consumer Makefile with its explicit local
    inputs, following the [Make interface](make-interface.md). Run
    `make install-tools`, `make tools-check` and `make toko-tooling-check`.
@@ -83,12 +83,11 @@ do not claim a newer policy is adopted merely because its files are packaged.
 
 ## Cargo selection and installation
 
-Starting with 0.36, Cargo owns tooling selection so `cargo update -v` reports
-newer available releases. Declare the exact version once in root `Cargo.toml`:
+Declare the exact version once in root `Cargo.toml`:
 
 ```toml
 [workspace.dependencies]
-toko-tooling = "=0.42.1"
+toko-tooling = "=0.47.6"
 ```
 
 Every real workspace package, including a root package and private/test packages,
@@ -113,17 +112,14 @@ keep the ordinary dev-dependency.
 Merge the cargo-machete exemption with existing entries: the dependency supplies
 installed source tooling, not imported Rust APIs. Do not add an artificial Rust
 import. Do not create a package to hold this dependency. A standalone package
-without `[workspace]` declares `toko-tooling = "=0.42.1"` directly in its root
+without `[workspace]` declares `toko-tooling = "=0.47.6"` directly in its root
 `[dev-dependencies]`, with the same exemption. The producer `toko-tooling` itself
 is exempt from consuming its own package; it validates the packaged payload.
 
 "Every manifest" means maintained workspace packages, not vendored dependencies,
 build output or intentionally isolated fixture manifests. Independent maintained
-workspaces apply the same rule at their own root. Non-Cargo repositories do not
-create synthetic packages for notifications; they can use the authenticated
-snapshot exporter directly, but have no `cargo update` visibility or Cargo-based
-admission. The standard `toko-tooling-*` selection commands require a real
-Cargo workspace/package.
+workspaces apply the same rule at their own root. Repositories without Cargo metadata use the
+[Git export and CI example](#initial-snapshot).
 
 An exact pin allows `cargo update -v` to show a newer available version without
 silently adopting it. After editing the pins, consumers with the shared
@@ -155,47 +151,6 @@ files must agree. Deleting a member cannot remove the dependency from remaining
 members; deleting the last declaration fails admission. A changed Cargo selection
 never silently installs tools. Common CI/release entrypoints require admission;
 custom deployment adapters must invoke it before effects when bypassing them.
-
-### Migration from Cargo dependencies
-
-This migration replaces both the 0.34–0.35 metadata/lock scheme and the earlier
-selection-only package approach:
-
-1. Add the root exact dependency and inherited dev-dependency to every maintained
-   workspace package, with the cargo-machete exemption above. Remove old
-   `workspace.metadata.toko-tooling` / `package.metadata.toko-tooling` tables and
-   `toko-tooling.lock`. Remove renamed, normal, build or independently versioned
-   tooling dependencies; retain one inherited dev-dependency per package.
-2. Remove packages created solely to hold tooling selection and their workspace,
-   default-member, release-group, CI and documentation references. Preserve
-   packages with real tools, tests or qualification code. No new helper package,
-   `crates/Cargo.toml` or Rust import is needed.
-3. Update Cargo.lock with Cargo. Bootstrap with the 0.36 installer from a reviewed
-   producer checkout or an authenticated published 0.36+ crate extraction, since
-   the old installer still expects metadata and a separate lock:
-
-   ```bash
-   bash /home/adam/projects/toko-tooling/scripts/dev/toko-tooling.sh update \
-     --consumer "$PWD"
-   ```
-
-   The selected version must already be published. Payload bytes still come from
-   crates.io. Historical Git receipts also need `--source` pointing at the old
-   checkout for ownership proof; registry receipts use their prior authenticated
-   archive. For first adoption, pass `--entrypoint make/consumer.mk
-   --entrypoint TOKO-TOOLING.md` and other required roots, and include
-   `make/consumer.mk` from the consumer Makefile before setup.
-4. Run `make toko-tooling-check`, focused caller checks and existing membership/
-   release-group validation. Replace obsolete metadata/lock and helper-package
-   instructions in consumer-owned guides. Never hand-edit snapshot-owned files
-   or receipts. Do not migrate consumers to an unpublished producer release.
-
-Prepare the project's compiler/native prerequisites and host parsers first.
-Installation requires Cargo, jq, Mike Farah yq, Perl Archive::Tar and
-IO::Uncompress::Gunzip, then runs `make install-tools` and `make tools-check`.
-Failure leaves evidence and reports incomplete adoption. Cargo builds themselves
-never install tooling. Source review lives at
-`https://github.com/dragginzgame/toko-tooling`.
 
 ## Upgrade impact
 
@@ -280,13 +235,29 @@ transactional release or a tool-store cleanup mechanism.
 
 ## Initial snapshot
 
-Run the refresh helper from a clean Toko Tooling checkout:
+For a repository without Cargo metadata, run the exporter from a clean, reviewed Toko
+Tooling checkout. Select the baseline and the Make module for common tools:
 
 ```bash
 /path/to/toko-tooling/scripts/distribution/refresh-consumer.sh \
   --consumer /path/to/consumer \
-  --entrypoint make/consumer.mk
+  --entrypoint TOKO-TOOLING.md --entrypoint make/tools.mk
 ```
+
+In the consumer Makefile, attach snapshot verification to the existing CI target:
+
+```make
+override TOKO_TOOLING_ROOT := $(CURDIR)/vendor/toko-tooling
+include vendor/toko-tooling/make/tools.mk
+
+.PHONY: ci check-tooling-snapshot
+ci: check-tooling-snapshot
+check-tooling-snapshot:
+	@bash "$(TOKO_TOOLING_ROOT)/scripts/ci/verify-toko-tooling-snapshot.sh" --consumer "$(CURDIR)"
+```
+
+Use the exporter for subsequent refreshes. Cargo-selected repositories follow
+the [Cargo quick start](#start-here) and use `consumer.mk` for lockfile admission.
 
 The helper validates every source path, exports regular files and their
 executable modes from the selected Git revision at the same relative paths,
@@ -299,9 +270,6 @@ Records use exact tab-separated fields: extra, empty or trailing fields are
 malformed. Refresh, verification and the tooling inventory reject them; literal
 spaces within a valid relative filename remain significant and supported.
 
-As of 0.9.0, those commands share the verifier's manifest reader. Refresh the
-reporter and verifier together from the same reviewed revision; the verifier is
-already included in every snapshot. Existing v1 manifests need no conversion.
 For metadata inspection without payload verification, use:
 
 ```bash
@@ -454,8 +422,7 @@ the actual source and consumer.
 
 ### Retiring obsolete payloads
 
-As of 0.8.0, refresh retires unchanged obsolete payloads automatically; the
-`--retire-file` option is removed. Update refresh commands to omit it. When a
+Refresh retires unchanged obsolete payloads automatically. When a
 selected root no longer needs a companion, or roots are deliberately replaced,
 preview lists previous payloads outside the new closure. Applying removes those
 files without a separate approval step. Files still required by any root remain;
@@ -479,109 +446,6 @@ to reconcile. Concurrent editors are not locked out: stop other modifications
 and validation during refresh, and verify before resuming. Repeating a completed
 refresh is harmless: removed paths are no longer in its ownership roster.
 No retirement journal or cleanup daemon is added.
-
-The optional `scripts/ci/test-installers.sh` fixture exercises all five CI
-tools through `install-ci-tool.sh`. Selecting the fixture requires that command
-and the checksum verifier, even if production CI uses only some of the tools. The
-exporter includes that closure; omit the optional fixture and its callers if unwanted.
-Selecting the production installer does not require the fixture.
-
-Reusable Cargo, formatter, evidence, registry, release-PR and tool-command tests
-also declare their required helpers. Review fixture dependencies when selecting
-tests, not only production entrypoints. The PR fixture requires the PR helper
-even though direct release delivery does not. Caller-owned pin files and optional
-production modes stay explicit inputs rather than unconditional companions.
-Fixtures using `scripts/ci/fixture-lifecycle.sh` include it through their companion
-declarations. It removes successful fixture directories and preserves failures,
-including premature exits; production entrypoints do not acquire this test helper.
-Callers resolve the created fixture directory to an absolute physical path before
-registering their trap or changing working directory; clear `CDPATH` for that
-resolution. They own the directory, completion assertion and diagnostic label.
-The helper reports cleanup failure even when invoked from a conditional, and
-retains the original nonzero status if reporting fails. Sourcing it has no effects.
-The release runner also includes `scripts/ci/check-release-tag.sh` so direct and
-PR release paths use the same annotated-tag and exact-commit checks.
-
-Run `test-snapshot-distribution.sh` from Toko Tooling for upstream exporter and
-governance qualification. Consumers should normally omit that integration fixture
-and its invocation, retaining actual snapshot verification and local adoption
-checks rather than importing its growing upstream test roster.
-If a consumer retains it, the optional companion-pair catalog checks only
-entrypoints present in that checkout; omitted fleet reporters do not become
-dependencies. Present entries still undergo derived-companion checks.
-The remaining exporter, focused-fixture and governance integration inputs must
-be available. Toko Tooling runs the complete catalog; a reduced consumer run
-reports omissions and does not qualify the omitted upstream cases.
-
-The validation-runner fixture is different: `test-validation-target-runner.sh`
-invokes `scripts/ci/test-release-metadata.sh` in nested Make/release contexts.
-Consumers retaining this fixture own that metadata-test entrypoint. Keep an
-existing qualified adapter to the consumer's own release tests, as IC Backup
-does. Do not import Toko Tooling's release metadata adapter or root Makefile
-to satisfy it; without a local metadata-test adapter, run this integration check
-upstream and retain focused local validation-runner checks.
-
-The release runner requires `scripts/ci/validate-release-inputs.pl` and its
-`StableVersion.pm` companion for admission and exact increment calculation. The runner,
-validation logger and formatting hook also require
-`scripts/ci/check-make-execution.sh`. The exporter derives these companions when
-adding or refreshing those entrypoints; review the additions in the preview.
-In 0.46, replace the retired `bash next-release-version.sh VERSION KIND` call with
-`perl validate-release-inputs.pl next-version VERSION KIND` from the same
-directory. Select the Perl entrypoint in place of the shell wrapper when refreshing.
-Invalid increments still exit 2 and produce no candidate.
-
-PR release delivery additionally requires `scripts/ci/release-pr.sh` beside
-`run-release.sh`, the updated `docs/releases/releases.md` and explicit
-`RELEASE_DELIVERY=pr` selection. Add `release-merged-preflight` and qualify the
-complete gate and receipt bindings in the retained merged checkout before
-selecting it. Vendor `scripts/ci/test-release-pr.sh` when adopting the PR fixture
-or the complete portable suite. Direct delivery remains the default; refreshing
-the runner alone does not adopt PR delivery. See the
-[PR release contract](../releases/releases.md#pr-delivery).
-
-The catalog reader now derives `scripts/ci/StableVersion.pm` for canonical version
-grammar. Refresh its complete declared closure, including manually copied fixture
-payloads; IC callers carry that module too.
-
-The IC installer shares matrix admission through `scripts/ci/ic-tool-pins.awk`.
-Selecting `scripts/dev/install-ic-tools.sh` derives that companion automatically;
-pin catalogs and product callers remain consumer-owned. The AWK backend now always
-emits complete validated records; replace direct version-only or validation-only
-uses with `tool-catalog-records.pl ic CATALOG [TOOL]` and explicitly discard stdout
-when only admission is needed. Its former `tool` and `records` output selectors
-are retired. Changelog preflight now derives `validate-release-inputs.pl` and its
-companions and shares the runner's u64 version and Gregorian date admission.
-Adopting 0.2.0 also
-requires the [PocketIC ownership handoff](../tools/ic-tools.md#pocketic-ownership-handoff):
-remove retired helper selections and update consumer pins and callers together.
-
-Logger adoption can replace local batch concatenation with the runner's announced
-unique combined failure file and `latest-combined.log`. Its existing `latest.log`
-still names only the last failed target. Move consumer readers to the combined
-path before removing a local aggregator; preserve target selection, storage-root
-selection and any product-owned presentation in the caller.
-
-Tooling adoption is reviewed through the [snapshot-drift task](../../tasks/snapshot-drift.md),
-using the maintained snapshot verifier. The retired tooling LOC reporter and its
-two dedicated fixtures are no longer selectable entrypoints. Remove their local
-callers and selections during an authorized refresh; retain the verifier and
-checksum helpers required by other entrypoints.
-`scripts/ci/tests/loc-contexts.sh` is the upstream admission check for the reusable
-LOC fixtures under enclosing Git/Cargo configuration, including sibling-report
-checks with trailing-slash and aliased temporary roots. Refresh
-`test-cloc-siblings.sh` to receive its physical-path correction; counts, partial
-totals, error handling and retained failures keep their existing contracts.
-
-Select `scripts/ci/install-ci-tool.sh` as the production entrypoint; the exporter
-derives `scripts/ci/verify-file-checksum.sh`. Pins and installation arguments
-remain consumer-owned. See the 0.11 adoption instructions below.
-
-Cargo inheritance adoption selects `check-dependency-pins.sh`, whose declared
-companions include `dependency-pins.jq`, then adds `--cargo-inheritance` to the
-consumer's CI/release invocation. The workspace-version reader is independently available as
-`scripts/ci/read-cargo-workspace-version.sh`. Include
-`docs/validation/verification-helpers.md` for their dependencies and boundary contracts.
 
 ## Drift verification
 
@@ -646,134 +510,8 @@ Do not impose a line quota or erase approved layout, validation, release or asse
 exceptions merely to make overlays look identical. Check local entry points and
 their linked governance for contradictory authority before declaring alignment.
 
-For a new consumer snapshot, select the baseline and the executable interfaces
-actually used by the repository. For example:
-
-```bash
-toko_tooling=/path/to/toko-tooling
-bash "$toko_tooling/scripts/distribution/refresh-consumer.sh" \
-  --consumer /path/to/consumer --entrypoint TOKO-TOOLING.md \
-  --entrypoint make/consumer.mk --entrypoint .githooks/pre-commit
-```
-
-Add other directly called executable helpers explicitly. The producer's
-[governance catalog](../../scripts/distribution/governance-files.txt) and its
-export-link fixture still exercise document integrity; that test coverage is not
-an instruction for consumers to copy the documentation library.
-
-For an existing snapshot, use a complete retained `--entrypoint` selection to
-remove reference-doc roots; `--add-entrypoint` cannot retire an old root. Select
-the release runner and its operational helpers when adopting release commands,
-and link to their upstream guide. The local `AGENTS.md` must direct contributors to
-`TOKO-TOOLING.md`, identify `.toko-tooling.snapshot` as its source record, and
-state local product contracts, commands and approved exceptions. Resolve local
-conflicts before claiming adoption. Do not edit a vendored shared document in
-place or attribute dirty upstream bytes to a committed revision.
-
-When adopting PR contribution authority, read the baseline's pinned contribution,
-changelog/maintenance and release references online. Remove blanket agent-commit prohibitions from
-the consumer's `AGENTS.md`, `CLAUDE.md` and other active overlays so an authorized
-PR can include commits and a topic-branch push. Retain required reviews/checks,
-branch protections and separate merge/release authority. Historical audit reports
-remain evidence of their reviewed revision. Test the instruction interpretation
-against a scoped fix, an explicit PR request and a release request; reading or
-adopting these rules does not itself authorize Git writes or a release. Policy
-adoption requires no native builds. Existing pinned snapshots do not update
-automatically; preserve their bytes until a reviewed refresh is authorized.
-
-When adopting asynchronous hosted CI, refresh `TOKO-TOOLING.md`,
-`rules/contributions.md`, `docs/tools/supported-hosts.md` and
-`docs/principles/reviewable-changes.md` from the reviewed commit.
-Remove local instructions that require waiting for every integration/native job
-before ordinary PR delivery or an otherwise authorized merge. Preserve focused
-checks, review, enforced branch requirements, test coverage and separate
-release/publication/deployment acceptance. Pending evidence must retain its
-source/run links and be reported as pending; known failures need review and an
-owning follow-up. Do not add a polling service or change branch protections as
-part of this policy adoption.
-
-Consumers pinned to an older snapshot keep those reviewed bytes intact. Adopt
-a reviewed revision containing this rule, or record a maintainer-approved scoped
-cadence exception until that refresh; a moving producer checkout is not adopted
-policy. An explicit synchronous qualification request still applies. This rule
-does not supply merge authority or relax an issue's stated acceptance criteria.
-
-When adopting the local-repair and owning-repository issue workflow, refresh
-`TOKO-TOOLING.md` and `rules/agent-maintenance.md` together from the reviewed
-commit. Remove equivalent local instructions after checking their obligations;
-retain approved scoped exceptions and consumer release boundaries. Walk through
-an authorized local repair (apply in the working tree and run focused checks)
-and an upstream finding (search, confirm issue authority for the GitHub owner,
-report evidence in the authorized owning issue, then adopt the committed
-correction). Standing issue permission covers only `dragginzgame/*`; other
-GitHub destinations require explicit authorization. Remove broader local issue
-permissions when adopting this rule, and refresh scheduled prompts that repeat
-them. Reporting an issue neither applies the upstream fix nor verifies consumer
-adoption; broad validation authority stays unchanged.
-After delivering the adoption, apply that rule's issue reconciliation: record
-the exact consumer commit, Toko Tooling revision and required validation evidence in
-the consumer's owning issue and close it when its criteria are met. Update a
-linked Toko Tooling issue only for its own remaining work; completed producer issues
-stay closed while adoption proceeds in consumer issues. Retire redundant
-coordination trackers through the maintenance procedure, preserving owner links.
-Consumers still awaiting required CI remain open. This is
-part of the agent's adoption/maintenance pass, not a GitHub auto-close-on-push
-workflow or authorization to dispatch CI or start a schedule.
-
-Consumers using the maintenance rule's exact-commit CI inspection command also
-refresh `scripts/dev/gh-ci.sh` from that reviewed revision. It remains a read-only
-interactive helper using the consumer checkout and authenticated GitHub CLI.
-When adopting repeatable tasks, read the catalog, definitions and schedule
-guidance at their pinned upstream revision. Toko
-Tooling coordinates central runs; consumers retain their focused commands and
-product scope. The operational runner and systemd units are optional: their
-selection roots are listed in
-[`scripts/distribution/maintenance-files.txt`](../../scripts/distribution/maintenance-files.txt).
-A host that needs copied operational files may add those roots explicitly with
-`--add-entrypoint`; their normal owner is the selected Toko Tooling checkout.
-Existing snapshots retain recorded roots on ordinary refresh. To stop carrying
-these files, pass the complete retained `--entrypoint` selection without the
-optional roots. Canonical retirement refuses modified payloads; preserve local
-work and resolve it before retrying. Never hand-edit a snapshot or delete its
-owned files to bypass that check. Catalog/guidance adoption does not select
-operational files, install a timer, activate an agent, grant sibling edit authority
-or require Codex/systemd on every consumer host. Enable one local scheduler
-separately when requested.
-The portable-suite prerequisite check is Toko Tooling's own test setup, not a
-required consumer gate. If vendoring the complete portable suite, include its
-new `scripts/ci/check-portable-prerequisites.sh`, `scripts/ci/test-portable-prerequisites.sh`
-and `scripts/ci/test-gh-ci.sh` dependencies along with the existing suite inputs.
-
-A revision-bound baseline reference remains an allowed alternative under the
-baseline. It must identify the exact source revision and document; a branch URL
-or moving sibling path does not establish which rules were reviewed. Snapshot
-integrity checks detect changes to declared files; they do not prove that a
-consumer has adopted the newest policy or resolved its local instruction conflicts.
-Rust consumers also add `.githooks/pre-commit`,
-`scripts/dev/install-git-hooks.sh` and `scripts/ci/check-make-execution.sh` to the
-declared file set, align their formatting targets with the
-[hook contract](../../rules/git-hooks.md), and enable the hook through
-`make install-hooks`. Refresh preserves executable modes but does not activate
-hooks or replace Git configuration. Review existing local hooks before declaring
-their paths for replacement; preserve and reconcile their obligations.
-Release adoption also requires aligning the consumer's entry points, adapters,
-instructions and checks with the [release contract](../releases/releases.md), including
-artifact retention and the exact atomic branch/tag push. A passing snapshot
-check alone does not verify those behaviors. Explicit PR adopters instead qualify
-the exact branch push, review boundary, merged-source validation and tag-only push.
-The owner regression fixture, `scripts/ci/test-release-runner.sh`, simulates Git
-effects. Consumers retain their actual integration checks and tool/snapshot
-admission rather than routinely rerunning Toko Tooling's implementation regressions. Real-Git tracking qualification is independently selected
-as `scripts/ci/test-release-tracking.sh`; the owner portable suite always runs it.
-Select fixtures according to their documented effects and local authority rather
-than editing vendored tests or invoking an unauthorized broader suite.
-Pinning adoption also requires the checker and its jq module, prepared Git/jq/yq
-tools (and Cargo for Rust workspaces), a CI/release invocation, and consumer-owned
-qualification for locked builds and external inputs. Prepare YQ through the
-common host bundle with `make install-host-tools` and `make host-tools-check`;
-its reviewed version and platform digests live in the selected tool catalog.
-Resolve existing exceptions under the
-[pinning policy](../../rules/dependency-pinning.md) before claiming adoption.
+Keep the overlay focused on the commands and constraints specific to the consumer.
+Qualify the actual callers when their installed tooling changes.
 
 ## Consumer qualification selection
 
@@ -867,52 +605,10 @@ documentation adoption alone does not call for full CI or native builds.
 
 ## Local IC tool adoption
 
-After the new files are committed and reviewed, add `ci/ic-tools.tsv`,
-`scripts/dev/install-ic-tools.sh`, `scripts/ci/ic-tool-pins.awk`,
-`scripts/dev/tool-store.sh`, `scripts/ci/verify-evidence-checksums.sh` and
-`scripts/ci/verify-file-checksum.sh` to the snapshot, with `docs/tools/ic-tools.md`.
-Also include `make/tools.mk`, `make/execution.mk`,
-`scripts/ci/check-make-execution.sh`, `scripts/dev/install-host-tools.sh`,
-`scripts/dev/install-rust-tools.sh`, `scripts/dev/cargo-tool-build.sh`,
-`scripts/dev/cloc.sh`, `ci/tool-versions.env`
-and `docs/adoption/local-setup.md` for the
-common commands and pinned host setup. Adopt the complete
-[required tool inventory](../tools/tool-inventory.md#required-tool-inventory), including
-ripgrep and cloc pins, and add `/.tools/` to the consumer's ignore rules. Remove
-the consumer's duplicate setup/check/LOC recipes and include the shared commands
-once in its root Makefile:
-
-```makefile
-include vendor/toko-tooling/make/tools.mk
-```
-
-That include supplies `install-tools`, `tools-check`, `install-host-tools`,
-`host-tools-check`, `install-ic-tools`, `ic-tools-check`, `install-rust-tools`,
-`rust-tools-check` and `cloc`, plus the
-checkout-local PATH. It preserves the consumer's default Make goal; including it
-does not trigger installation. Future changes to these recipes and tool
-selections arrive with the reviewed snapshot rather than another copied recipe.
-Existing checkouts need an explicit snapshot refresh and installation to receive
-new files and executables; they never execute a mutable sibling checkout.
-
-For the required shared Cargo-installed set, include
-`TOKO_TOOLING_CARGO_SORT_VERSION` and `TOKO_TOOLING_CARGO_SORT_DERIVES_VERSION`
-in the selected versions file. Candid extraction callers own an explicit selected
-Cargo-tool pin, install/check target and executable PATH; qualify those before
-adopting this snapshot. The common set no longer selects the extractor.
-Canic's [explicit setup contribution](https://github.com/dragginzgame/canic/pull/597)
-must be integrated before that consumer adopts the narrower common set.
-The aggregates always include Rust tools, even in non-Rust repositories;
-prepare a declared Rust/Cargo toolchain first as described in
-[Rust setup](../tools/tool-inventory.md#rust-development-tools). Retire duplicate
-Cargo-tool install recipes and version constants after qualified adoption.
-Consumer-selected registry binaries/examples use this same installer and its
-derived companions, with prepared host tools and an
-explicit local selection; see [Cargo tool setup](../tools/tool-inventory.md#consumer-selected-cargo-tools).
-Retire synthetic Cargo resolvers only after qualifying the selected package and
-profile. Source-checkout builds and application executable overrides stay local.
-
-For the current tool roster, setup sequence and prerequisites, see [local setup](local-setup.md) and the [tool inventory](../tools/tool-inventory.md).
+Select the [IC tools](../tools/ic-tools.md) used by the consumer. Declare the
+install/check targets before including `make/consumer.mk`, prepare the selected
+tools explicitly, and qualify the product workflows that call them. The exporter
+resolves executable companions. Reference guides stay upstream.
 
 ## Cargo dependency boundaries
 

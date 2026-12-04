@@ -523,7 +523,4 @@ editing that pin, update Cargo.lock with `cargo update -p toko-tooling` and run
 and installed snapshot before common CI/release effects. Custom deployment
 adapters must also admit tooling. No Cargo build or ordinary check installs it.
 
-Remove obsolete tooling metadata tables, `toko-tooling.lock` and selection-only
-packages while preserving real tools/tests. Follow
-[the migration procedure](../docs/adoption/consuming-snapshots.md#migration-from-cargo-dependencies)
-for source-archive bootstrap, independent workspaces and non-Cargo repositories.
+For first installation, follow the [consumer adoption guide](../docs/adoption/consuming-snapshots.md#start-here).

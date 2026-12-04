@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.47.7] - Unreleased
+
+### 🥾 Governance
+
+- Deploy the current prepared version to GitHub, then publish eligible crates at that version to crates.io. Start the next version with the next batch.
+
+### 📚 Documentation
+
+- Distinguish first installation from updates, shorten release and policy guidance, and retire historical setup recipes and benchmark narratives.
+- Remove retired fixture, tool-installation and IC Jobs adoption instructions. Update fleet audit and LOC references.
+- Document standard and batch recovery, Git-export CI for non-Cargo consumers, and the supported tool reporting and publication commands.
+- Exclude retained audit reports from the published source bundle.
+
 ## [0.47.6] - 2026-12-04
 
 ### 🥾 Governance
@@ -2810,7 +2823,7 @@ perl scripts/ci/check-public-docs.pl diagnostics.jsonl public-docs-baseline.json
   input byte allowance to the renderer. The standalone Perl editors
   `render-cargo-workspace-version.pl` and `rewrite-local-lock-versions.pl` are
   removed; direct callers must adopt the owner command. See
-  [Cargo candidate rendering](docs/releases/releases.md#cargo-release-candidate-rendering)
+  [Cargo candidate rendering](docs/releases/release-adapters.md#cargo-release-candidate-rendering)
   and [#273 — Adopt released IC Build Cargo editor and retire Perl renderers](https://github.com/dragginzgame/toko-tooling/issues/273).
 
 ### Added

@@ -41,7 +41,7 @@ without choosing retries or authorizing release effects.
 replacement, admitting the whole set before copying. Absent entries are allowed;
 links, non-regular entries and duplicate basenames refuse. Failed copies retain
 the active evidence and any partial archive. See
-[metadata preparation and evidence custody](releases.md#reusing-metadata-preparation-and-evidence-custody)
+[metadata preparation and evidence custody](release-adapters.md#reusing-metadata-preparation-and-evidence-custody)
 for selected-file preparation, restoration and the callback contract.
 
 The caller must hold exclusive custody of the selected source and trusted state
@@ -100,10 +100,6 @@ The optional [publication Make adapter](cargo-publication.md#opt-in-make-adapter
 interprets a consumer-declared roster and `PACKAGE=` subset without moving those
 policy choices into Shared or duplicating Cargo dispatch in each consumer.
 
-IC Jobs owns its complete preflight under `scripts/release/`
-([PR #67 — Own publication admission locally](https://github.com/dragginzgame/ic-jobs/pull/67)).
-Integrate that caller before adopting the command removal, and retire its former
-snapshot entry through a reviewed export with the complete new entrypoint set.
 The shared publication-attempt runner separately retains dispatch and recovery
 evidence; a preflight observation is not a lock or an upload receipt.
 

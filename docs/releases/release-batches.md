@@ -11,20 +11,8 @@ be published.
 
 ## Consumer adoption
 
-Toko Tooling 0.31 is a hard cut: rename `RELEASE_FROZEN_GROUPS` to `RELEASE_GROUPS`,
-`RELEASE_FROZEN_PUBLISH_TARGET` to `RELEASE_PUBLISH_TARGET`,
-`RELEASE_FROZEN_SETUP_TARGET` to `RELEASE_SETUP_TARGET`,
-`RELEASE_FROZEN_SETUP_MODE` to `RELEASE_SETUP_MODE`, and `FROZEN_RELEASE_ACTIVE`
-to `RELEASE_BATCH_ACTIVE`. The executable is `scripts/ci/run-release-batch.pl`;
-there are no old-name aliases. Retired settings fail explicitly rather than
-silently changing the selected roster or publication behavior.
-
-Batch intents now use schema 2 and require a recorded commit before publication.
-Finish, reconcile and retire active pre-0.31 batches with their original reviewed
-tooling before adopting this interface. Do not relabel old journals or infer their
-publication identity from current HEAD. Existing `release-frozen`/`frozen` disk
-paths and source pins remain stable storage identifiers; they are not an optional
-execution mode and must not be renamed underneath active batches.
+Keep the original tooling, journal and managed checkout for an active batch.
+Use its recorded commit and batch ID for recovery.
 
 Grouped releases capture automatically through the shared `release-patch`,
 `release-minor` and `release-major` targets. No extra flag is needed:

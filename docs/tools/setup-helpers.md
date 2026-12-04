@@ -2,11 +2,8 @@
 
 ## PocketIC provisioning and admission
 
-IC Testkit owns server selection, provisioning, offline admission and
-compatibility. Toko Tooling 0.2.0 removes its former alignment and binary checkers;
-consumer callers and snapshot selections move together under the
-[PocketIC ownership handoff](ic-tools.md#pocketic-ownership-handoff).
-Generic checksum and evidence helpers remain available for their other callers.
+Use [IC Testkit setup](ic-tools.md#pocketic-setup) to provision the selected
+PocketIC server and obtain its verified executable path offline.
 
 ## CI binary installers
 
@@ -18,9 +15,7 @@ Alternatively supply both `--version` and `--sha256` for an explicit tool/platfo
 exception; these cannot be combined with `--catalog`. Sccache requires explicit
 pins. A missing, malformed or unsupported catalog selection refuses before setup.
 Prepare YQ through `make install-host-tools` and admit it with
-`make host-tools-check`; standalone YQ installation is retired.
-Since 0.16.0, installation requires an explicit destination; add the flag before
-refreshing callers that used `TOOL_INSTALL_DIR` or the home-directory default.
+`make host-tools-check`.
 Missing or empty destinations refuse before host probes, downloads or filesystem
 setup. The implementation shares host selection,
 HTTPS download, checksum admission, extraction, exact version admission and

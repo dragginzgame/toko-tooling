@@ -274,16 +274,10 @@ native execution qualifies that host.
 
 ## Cargo installation assessment
 
-The separate manually triggered `cargo-install-qualification.yml` workflow
-qualifies Cargo's common registry binary mechanics on the same three native
-hosts. Blob owns the frozen published-example case through
-[its native assessment](https://github.com/dragginzgame/ic-blob-storage/pull/80).
-It records the prepared Cargo/Rust compiler identity and retains failed-build
-evidence. The workflow leaves build duration to the GitHub Actions defaults.
-It does not extend the default portable gate or establish a new consumer installer
-contract. See the
-[assessment procedure](tool-inventory.md#cargo-installation-assessment) for its
-selected fixtures, offline prerequisites and outstanding extraction boundaries.
+The [Cargo installation workflow matrix](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/.github/workflows/cargo-install-qualification.yml)
+selects the native runners. The manual workflow records the prepared compiler
+and retains failed builds. See the [assessment procedure](tool-inventory.md#cargo-installation-assessment)
+for the command and prerequisites.
 
 ## Installer-capable platforms
 
@@ -298,8 +292,7 @@ consumer-supplied pin selects the official musl archive. Other hosts continue
 to use consumer-owned explicit setup (such as a pinned Cargo install); this
 entry point does not claim a macOS or Linux ARM64 binary installation path.
 
-The IC toolset additionally provisions and checks native executables on all
-three CI hosts above. Offline fixtures exercise digest/version refusals, retained
+The IC toolset additionally provisions and checks native executables on Linux x86-64 and Apple Silicon. Offline fixtures exercise digest/version refusals, retained
 failed and interrupted setup, and atomic activation using substituted payloads;
 only the separate native installation step qualifies actual upstream binaries.
 Semantic optimizer qualification lives in
@@ -378,53 +371,3 @@ pass is not hosted upload evidence: qualification requires the matching run's
 successful download/verification on Linux x86-64 and Apple Silicon.
 The full IC set currently excludes Linux ARM64 because its Quill release has
 no matching ARM64 asset. No translation or source build is substituted silently.
-
-## Snapshot export measurements
-
-Toko Tooling's manual [Snapshot refresh comparison workflow](https://github.com/dragginzgame/toko-tooling/blob/main/.github/workflows/snapshot-performance.yml)
-supplies comparable repeated native observations for
-[#219 — Reduce repeated snapshot work](https://github.com/dragginzgame/toko-tooling/issues/219).
-Select full lowercase commit SHAs for the before exporter, after exporter and
-one payload shared by both. Both exporter revisions must support the three fixed
-entrypoints: snapshot refresh, Rust-tool installation and release runner. The
-workflow needs those commits in the fetched repository history; it installs no
-tools and runs no release or full portable gate.
-The two runner-local integrity helpers are frozen with the common payload, so
-only the exporter blob varies. Both exporters must support those helper inputs.
-
-On each host, one warmup pair precedes six measurement pairs with alternating
-execution order. Each export starts with a fresh consumer and the same selected
-Bash/Git/checksum tools. Monotonic timings exclude checkout, consumer setup and
-verification. Every consumer passes snapshot verification, and paired receipts
-and payloads must match. `identities.txt` records commit/blob and host/tool
-identities; `samples.tsv` keeps raw ordered observations. Failed attempts retain
-logs and inputs and cannot produce `complete.txt`.
-
-`cpu.tsv` records child user/system CPU seconds for the same ordered exports,
-including descendants waited for by the exporter. Each sample also retains its
-raw `.cpu` observation. The clock uses Perl's portable `times`, with the host's
-CPU accounting resolution; zero is valid. CPU reads stay outside the unchanged
-monotonic interval, and `samples.tsv` retains its existing four-column format.
-Use the paired CPU and elapsed observations to investigate CPU work versus
-waiting or scheduling noise; neither alone identifies a syscall bottleneck or
-establishes a whole-suite speedup. Exporter, payload and harness identities stay
-explicit, so new instrumented comparisons do not relabel historical samples.
-
-The workflow packages selected observations, runner files and consumer trees
-through the canonical archiver before upload. Hidden snapshot receipts survive
-the archive round trip; source clones and Git stores are excluded. Successful
-packaging retains the archive, SHA-256 and packaging/command logs for both
-complete and incomplete measurement attempts.
-A packaging failure remains a job failure and retains any partial archive;
-it does not reconstruct a missing measurement completion receipt.
-
-From a Toko Tooling checkout, the same comparison can run locally through
-`bash scripts/distribution/measure-snapshot-refresh.sh BEFORE AFTER PAYLOAD NEW-DIRECTORY`.
-The payload supplies both runners' integrity helpers and, when present, their
-shared companion reader; its blob is recorded with the other frozen helpers.
-Select a payload containing that reader when measuring exporters that require
-it. Historical payloads remain suitable for their self-contained exporters.
-Use an absent evidence directory beneath an existing parent, with no CR/LF in
-either path. Evidence is retained on success and failure. The bounded export
-workload does not establish a whole-suite speedup; compare repeated samples
-within each host and retain the distinct Linux/macOS observations.

@@ -1,6 +1,6 @@
 # Consumer Make interface
 
-Use one reviewed snapshot entrypoint for common contributor commands:
+For repositories that select Toko Tooling through Cargo, include:
 
 ```make
 .DEFAULT_GOAL := help
@@ -11,17 +11,19 @@ include vendor/toko-tooling/make/consumer.mk
 The vendor directory is the standard installed location; `consumer.mk` also
 derives `TOKO_TOOLING_ROOT` from its own location when no override is supplied.
 Select `make/release.mk` and `make/cargo-publication.mk` explicitly during export
-when using those optional features. Never include a moving sibling checkout. A non-Rust repository
+when using those optional features. Never include a moving sibling checkout. A non-Rust product with a Cargo tooling selection
 sets `TOKO_TOOLING_RUST := 0` before the include; it still prepares the complete
 common toolset, but does not expose Rust formatting or hook installation.
 The include preserves the consumer's default goal, even when declared later.
 Parsing it never installs tools, activates hooks or starts a release.
 
+For a repository without Cargo metadata, use the [Git export and CI example](consuming-snapshots.md#initial-snapshot).
+Its CI verifies the installed files directly.
+
 Toko Tooling releases are opt-in: set `TOKO_TOOLING_RELEASE := 1` before including
-`consumer.mk` only after providing the [release adapters](../releases/releases.md).
+`consumer.mk` only after providing the [release adapters](../releases/release-adapters.md#consumer-make-wiring).
 The default `0` supplies no shared release or empty-directory cleanup targets
-and leaves consumer-owned release recipes alone. Existing users of the shared
-release runner must add this setting when adopting 0.39.0. A focused include of
+and leaves consumer-owned release recipes alone. A focused include of
 `make/release.mk` itself remains an explicit opt-in. `ci` is always phony;
 consumers supply their product gate alongside shared snapshot admission.
 
@@ -55,7 +57,6 @@ reports require explicit selection.
 | `toko-tooling-status`, `toko-tooling-update`, `toko-tooling-install` | Report installed/locked registry identities; install the existing Cargo.lock selection, then install/check tools | Optional `TOKO_TOOLING_VERSION` assertion matching the lock, `TOKO_TOOLING_MANIFEST`; `TOKO_TOOLING_SOURCE` only for one-time Git migration proof |
 | `toko-tooling-check` | Offline snapshot integrity and Cargo selection agreement | `TOKO_TOOLING_MANIFEST`, default `.toko-tooling.snapshot` |
 | `toko-tooling-preview` | Preview the selected crate refresh without changing consumer files or tools | `TOKO_TOOLING_MANIFEST`, optional `TOKO_TOOLING_SOURCE` |
-| `cloc` | Workspace report | Optional report/manifest selection |
 | `release-patch`, `release-minor`, `release-major`, `release-resume` | Opt-in admission and exact-version recovery runner | `TOKO_TOOLING_RELEASE := 1`, metadata, validation, delivery policy, branch and remote |
 | `release-batch-timings` | Read retained [phase timing observations](../releases/release-batches.md#phase-timings) as JSON without rerunning delivery | `BATCH=batch-XXXXXXXX` |
 
@@ -78,12 +79,12 @@ Make expansions retain GNU Make's normal behavior and must be reviewed separatel
 Consumer-owned effectful targets can add `| toko-execution-check` to their
 prerequisites; opting into preview does not suppress their own `+` recipes.
 Set `TOKO_TOOLING_INSTALL_TOOLS=0` for snapshot-only install/update; normal updates
-still prepare and check tools. See the [adoption guide](consuming-snapshots.md#initial-snapshot)
+still prepare and check tools. See the [Cargo quick start](consuming-snapshots.md#start-here)
 for bootstrap and prerequisites.
 
-Tooling adoption uses the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/08cd17240fd60dfd309e35eb131e73323e883e6f/docs/fleet-tools.md#tooling-adoption-audit),
+Tooling adoption uses the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#tooling-adoption-audit),
 not a consumer LOC target or deployment gate. Rust LOC uses the separate
-[`toko-cloc` command](https://github.com/dragginzgame/toko-tooling/blob/ac420bfb0082909e850c1a38e9ff24134a3f8782/docs/fleet/fleet-tools.md#cargo-workspace-loc-report), with
+[`toko-cloc` command](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report), with
 ordinary command-line options; there is no Make target or alias.
 
 ## Keep product policy local

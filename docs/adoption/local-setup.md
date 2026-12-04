@@ -135,7 +135,7 @@ editor. Prefer `make test-portable`, which supplies the offline-admitted values.
 
 This editor is a Shared-local requirement, not an addition to every consumer's
 common Cargo tools. Consumer release adapters retain the explicit selections in
-[Cargo candidate rendering](../releases/releases.md#cargo-release-candidate-rendering).
+[Cargo candidate rendering](../releases/release-adapters.md#cargo-release-candidate-rendering).
 
 Toko Tooling's standard release commands prepare and check these tools after fresh
 source/changelog admission, before validation. Reconciliation of saved preparation
@@ -217,7 +217,7 @@ must work without this manual export. If the local executable is absent, run
 setup still omits cloc, adopt the reviewed shared installer, pins and complete
 Make/CI selection first. A PATH change cannot supply an uninstalled executable.
 For the classified Rust LOC report, install the separate `toko-cloc` PATH launcher
-as described in [LOC setup](https://github.com/dragginzgame/toko-tooling/blob/ac420bfb0082909e850c1a38e9ff24134a3f8782/docs/fleet/fleet-tools.md#cargo-workspace-loc-report).
+as described in [LOC setup](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report).
 It selects the current checkout's reporter and prepared host tools. There is no
 `make cloc` target.
 

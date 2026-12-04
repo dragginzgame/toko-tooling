@@ -77,6 +77,10 @@ Keep shared reference documentation upstream and link consumers to reviewed
 immutable revisions. Do not add reference guides as executable companions;
 declare Markdown only when it is an actual runtime input or producer fixture input.
 
+When a linked rule changes, compare the linked section at the pinned commit
+with the intended policy before release. Pin a reviewed commit containing the
+new rule and verify the heading resolves at that commit.
+
 A shared principle should state:
 
 - the problem and maintained invariant;

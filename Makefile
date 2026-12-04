@@ -57,7 +57,7 @@ help:
 	@echo "Basic local release gate: release-basic (metadata, shell lint, pins, links, source package)"
 	@echo "Long-tail CI/explicit local checks: ci, test-portable"
 	@echo "Maintainer releases: release-patch, release-minor, release-major"
-	@echo "Tooling source bundle publication: publish-check, then publish after the Git release"
+	@echo "Tooling source bundle publication: publish-check for standalone readiness; publish after the Git release"
 	@echo "Delivery: direct by default; RELEASE_DELIVERY=pr selects review then merged validation/tag"
 	@echo "Normal releases start fresh; recover a specific saved attempt with release-resume VERSION=X.Y.Z"
 

@@ -85,13 +85,13 @@ installation authority to an inspection command or change the setup order.
 
 The installed `cloc` executable counts source; the separate `toko-cloc` PATH
 launcher selects the current checkout's classified Rust reporter. See
-[LOC setup](https://github.com/dragginzgame/toko-tooling/blob/ac420bfb0082909e850c1a38e9ff24134a3f8782/docs/fleet/fleet-tools.md#cargo-workspace-loc-report). Tooling adoption is reviewed through
-the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/08cd17240fd60dfd309e35eb131e73323e883e6f/docs/fleet-tools.md#tooling-adoption-audit); consumers need no
+[LOC setup](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report). Tooling adoption is reviewed through
+the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#tooling-adoption-audit); consumers need no
 fleet reporter or its regression suites.
 
 ## Catalog selection
 
-Since 0.10.0, the executing reviewed snapshot owns the defaults:
+The reviewed snapshot supplies the default catalogs:
 `ci/tool-versions.env` for host/Cargo tools and `ci/ic-tools.tsv` for IC tools.
 Make resolves both relative to `TOKO_TOOLING_ROOT`; standalone installers and
 the Cargo freshness checker resolve them relative to their own snapshot.
@@ -182,8 +182,7 @@ final failure status and preserves the failed candidate and previous selection.
 Cleanup remains explicit. The `--versions` option
 selects reviewed literal assignment data. Host/Rust installers, freshness checks
 and cache identities use the same parser. Shell commands, substitutions, duplicate
-keys and nonliteral values refuse before installation or cache output. Replace
-computed catalogs with complete literal selections before adopting this cut.
+keys and nonliteral values refuse before installation or cache output.
 
 Setup and offline checks admit the literal `.tools/host` link target. Malformed
 managed names, including trailing newlines, are refused before tool execution
@@ -211,7 +210,7 @@ set lacks a matching Quill asset. Native CI qualifies both sets on Linux x86-64
 and Apple Silicon; mapping Linux ARM64 is not native qualification.
 PocketIC consumers additionally use their selected IC Testkit CLI's explicit
 `setup` and offline `check`; follow the
-[ownership handoff](ic-tools.md#pocketic-ownership-handoff).
+[setup](ic-tools.md#pocketic-setup).
 
 ## Rust development tools
 
@@ -238,8 +237,7 @@ generation does not require a Candid extractor.
 Candid extraction is a product-selected tool. Consumers that extract declarations
 own its pin, explicit installation/check target and PATH selection through the
 [selected Cargo tool interface](#consumer-selected-cargo-tools). Common setup does
-not install it. Qualify that selection before adopting the narrower common set;
-retained installation slots are not deleted.
+not install it. Qualify the selected extractor in the consuming workflow.
 
 The complete common aggregate includes this set in every repository, including
 non-Rust repositories. The narrow commands remain useful for explicit retries
@@ -265,11 +263,11 @@ Cargo receipt and observed byte-digest admission described below. Common tools
 add a successful exact-version probe after byte admission. Shared host tools
 (including jq) and the selected Rust toolchain must be prepared first.
 
-The common setup holds `.tools/rust/common.lock`, prepares all three selections, then
+The common setup holds `.tools/rust/common.lock`, prepares the selected tools, then
 atomically selects a retained `common-set.*` directory through the `common` link.
 The catalog reader owns the common roster and stable-version admission; setup
 projects those admitted records directly into executable selections.
-Its `bin` contains only the three selected slot links. A partial failure leaves
+Its `bin` contains only the selected slot links. A partial failure leaves
 the previous complete set active; rerunning setup reuses completed slots. Offline
 checks refuse missing selections, locks, changed receipts/bytes and redirected
 paths without installing or repairing them. The only permitted projection links
@@ -278,9 +276,6 @@ Shared generations and their executables, builds and receipts must be physical. 
 remain supported. Path admission does not sandbox Cargo or defend against an
 unrelated process replacing admitted paths concurrently.
 
-The 0.6 hard cut requires explicit setup of shared Cargo selections; previous
-local installations are retained but never used as a fallback. Refresh the
-installers and evidence selector together, then run setup and offline checks.
 The evidence action retains the local `.tools/rust` tree without following its
 links and separately archives only its admitted shared generations, including
 selected output and retained failed attempts. Already discarded successful
@@ -535,7 +530,7 @@ An ambiguous cache still requires inspecting the named archives; rerunning setup
 does not choose between them. Successful selection prints only the executable path.
 Dependency updates that change the selected CLI must prepare and check it before
 preparation is complete. Authorized releases use the existing setup/check targets
-in [preflight](../releases/releases.md#selected-executable-tools-before-validation); fetching
+in [preflight](../releases/release-adapters.md#selected-executable-tools-before-validation); fetching
 Cargo sources alone is insufficient. Complete gates and standalone qualification
 check tools offline before builds, without implicit installation.
 
@@ -559,8 +554,7 @@ dependencies; `CARGO_NET_OFFLINE=true` remains authoritative.
 Consumers adopt this mode from a reviewed snapshot, qualify their selected
 package/profile on their native hosts, then remove superseded resolver/build
 helpers. Local Canic source snapshots and application evidence remain outside
-this registry installer. The three-host assessment below exercises the shared
-production mode; its earlier Cargo-only results do not qualify this extension.
+this registry installer. The assessment below exercises the shared production installer.
 
 ## Cargo installation assessment
 
@@ -583,13 +577,9 @@ profile for direct Cargo assessment and release for the shared production
 installer, including cache reuse and changed-byte refusal. Product compiler
 floors and application CLI selections remain consumer-owned.
 
-The frozen published Blob example assessment moves to
-[IC Blob Storage PR #80 — Own frozen published-example installation qualification](https://github.com/dragginzgame/ic-blob-storage/pull/80).
-Integrate that owner before adopting this snapshot. Its Linux and both native
-macOS jobs retain the former example-installation proof
-([#280 — Retire frozen Blob example assessment after native owner qualification](https://github.com/dragginzgame/toko-tooling/issues/280)).
+IC Blob Storage owns qualification of its published example.
 
-It checks Cargo receipt package/registry/version/target/profile identity, cache
+The shared assessment checks Cargo receipt package/registry/version/target/profile identity, cache
 reuse, missing-target refusal, concurrent installation and preservation
 of the executable and receipts after an injected compiler failure. It records
 local executable digests and rejects changed bytes using the shared checksum
@@ -609,29 +599,27 @@ shared Rust installer remains the supported setup contract.
 
 ## Observed common tool versions
 
-After explicit preparation, run `bash scripts/ci/report-tool-versions.sh "$PWD"`
-from an adopted snapshot. The reporter checks host and Rust sets through their
+Select `scripts/ci/report-tool-versions.sh` as a snapshot entrypoint. After
+preparing the tools, run `bash vendor/toko-tooling/scripts/ci/report-tool-versions.sh "$PWD"`
+from the consumer root. The reporter checks host and Rust sets through their
 installers' read-only `--check` interfaces, then records
 catalog-selected command paths, SHA-256 identities and live version output.
-An optional `VERSIONS` argument selects the host/Rust catalog. Supplying a
-third `IC_PINS` argument explicitly includes IC admission and observations. It never
-installs tools; use the same `TOKO_TOOLING_STORE` setting as setup and checks.
+An optional `VERSIONS` argument selects the host/Rust catalog. For IC reporting,
+also supply the pin catalog and the space-separated tool selection as shown below.
+Use the same `TOKO_TOOLING_STORE` setting as setup and checks.
 Redirect stdout and stderr together when retaining evidence. Failure keeps prior
 observations and the failing command's status. Compiler and product-specific CLI
 selection/evidence remain consumer-owned.
 
 ### Optional IC bundle adoption
 
-This is a breaking setup contract. Consumers needing the IC bundle must register
-both ordered targets in [common setup](../adoption/local-setup.md#common-setup)
-and publish its PATH explicitly before adopting
-the new snapshot. IC-free libraries keep the default common setup. Existing tool
-bundles are retained; adoption never deletes installations or changes product pins.
-Version reporting defaults to host/Cargo selections. To include an explicitly
-selected IC bundle, pass both catalogs:
+Register the selected IC tools in [common setup](../adoption/local-setup.md#common-setup).
+From the consumer root, use its reviewed catalogs and configured tool selection:
 
 ```bash
-bash scripts/ci/report-tool-versions.sh "$PWD" ci/tool-versions.env ci/ic-tools.tsv 'ic-wasm wasm-opt'
+tooling=vendor/toko-tooling
+bash "$tooling/scripts/ci/report-tool-versions.sh" "$PWD" \
+  "$tooling/ci/tool-versions.env" "$tooling/ci/ic-tools.tsv" 'ic-wasm wasm-opt'
 ```
 
 IC setup/check requires the product's explicit `IC_TOOLS` selection and verifies

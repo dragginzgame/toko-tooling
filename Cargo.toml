@@ -1,6 +1,6 @@
 [package]
 name = "toko-tooling"
-version = "0.47.6"
+version = "0.47.7"
 edition = "2024"
 rust-version = "1.100.0"
 license-file = "LICENSE.md"
@@ -14,7 +14,7 @@ include = [
     "/.github/**", "/.githooks/**", "/Makefile", "/rust-toolchain.toml",
     "/AGENTS.md", "/TOKO-TOOLING.md", "/CONTRIBUTING.md", "/README.md",
     "/CHANGELOG.md", "!/ci/frontend/node_modules/**",
-    "!/docs/code-review/**",
+    "!/docs/code-review/**", "!/docs/reports/**",
 ]
 
 # Consumer dev-dependencies and Cargo.lock select this source bundle.

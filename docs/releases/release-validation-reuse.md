@@ -394,67 +394,6 @@ primary closure as above; missing/damaged local evidence requires ordinary lint.
 This does not create a new generic exact-input admission, change the original
 qualification host or cache archive/registry checks.
 
-### Local performance qualification — 2026-11-17
-
-For [Toko Tooling #390](https://github.com/dragginzgame/toko-tooling/issues/390)
-and [Toko Tooling #391](https://github.com/dragginzgame/toko-tooling/issues/391),
-Linux comparisons used Query's retained four-group profiling fixture, prepared
-tools/cached dependencies and fresh candidate/proof namespaces. Only the probe's
-supplier route selected the before/after implementations; consumer source and
-delivered evidence stayed untouched. The final candidate's bytes, modes and
-versions matched identity
-`7b40a0d9812caa0668925884ca3ef31682d98422ba59bfa32798416a037e3b8f`.
-
-| Operation | Before (seconds) | After (seconds) |
-| --- | ---: | ---: |
-| Four-group candidate preparation | 9.65 | 5.35 |
-| Initial no-op admission over the native closure | 25.46 | 22.98 |
-| Reused admission of that original proof | 20.20 | 18.92 |
-
-All 26,359 observed paths, resolved routes, file digests and configuration matched
-across implementations. Each implementation reused its own original execution
-proof; changing verifier bytes does not admit old proofs. An earlier comparison
-also improved, but ran alongside regression checks and is not the table's sample.
-These sequential warm Linux observations are not cold-build, product-validation
-or end-to-end release savings. Most admission cost remains required observation
-and hashing; the no-op command proves no product behavior.
-
-Focused group/qualification regressions, actual native candidate execution/reuse,
-interrupted-editor diagnostics, original-source custody, parser failure/collision,
-proof/log corruption, input/route drift and interruption cases passed. ShellCheck,
-Perl syntax, links and version checks passed; native macOS execution remains
-CI-owned and was not run here. Compact timing journals and raw probe evidence
-remain under `target/delivery-contract-profile/`; regression logs are under
-`target/delivery-contract-before/`. The narrow candidate preparation fixture is
-`bash scripts/ci/test-cargo-stage-source.sh --case preparation`, with the same
-explicit prepared editor prerequisite as the full fixture.
-
-### Query four-group qualification — 2026-11-18
-
-[Toko Tooling #394](https://github.com/dragginzgame/toko-tooling/issues/394)
-was qualified on Linux with Query at `65b7c8a`. Its four-group fixture ran real
-product validation and simulated the group metadata deliveries. Both runs used
-prepared tools, the same offline dependencies and fresh build and proof directories.
-Only the fixture's runner selection changed. Each run executed topology and
-reused that proof for SNS, Query and CLI. The candidate identity and all 26,361
-listed paths, resolved routes and digests matched after accounting for the two
-fixture roots.
-
-| Observed interval | Installed 0.45.0 | Updated runner |
-| --- | ---: | ---: |
-| Entire fixture, directory creation through completion message | 295.7s | 283.6s |
-| Product admission across four groups, including first execution | 134.58s | 121.70s |
-| Three reused product admissions | 54.13s | 42.91s |
-| Proof lookup across four groups | 8.95s | 0.09s |
-
-The intervals overlap. Across all nine updated observations, the observer
-commands took 9.02s, listed-file resolution and hashing took 49.14s, and
-inventory JSON handling took 3.60s. The five repeated inventories accounted
-for 0.014s of that JSON time. The historical umbrella observation reported a
-Cargo package-cache lock wait. Neither comparison run reported such a wait.
-This single sequential comparison measures offline qualification with prepared
-dependencies. Registry upload and remote CI time are outside the fixture.
-
 ### Sealing non-Cargo admissions
 
 Use `seal-validation-stage.pl --generic ADMISSION SOURCE GROUP STAGE CONTRACT`

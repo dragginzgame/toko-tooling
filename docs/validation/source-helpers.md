@@ -301,7 +301,7 @@ versions. Its lock renderer changes only selected unsourced package versions and
 exact unqualified local references. Toko Tooling retains originals and runs
 locked Cargo graph validation before completing preparation.
 
-See [Cargo candidate rendering](../releases/releases.md#cargo-release-candidate-rendering) for
+See [Cargo candidate rendering](../releases/release-adapters.md#cargo-release-candidate-rendering) for
 the required executable and byte-allowance selections. Candidate bytes are never
 redirected onto their inputs. Tool preparation, package selection and release
 authorization remain consumer-owned.
@@ -323,7 +323,7 @@ before output and uses no floating-point or shell-integer arithmetic. The releas
 finalizer rejects non-increasing previous/target pairs itself.
 
 Approved independently versioned groups use
-[`cargo-release-group.sh`](../releases/releases.md#explicit-cargo-release-groups).
+[`cargo-release-group.sh`](../releases/release-adapters.md#explicit-cargo-release-groups).
 Its complete locked member/lock admission is also used by `--cargo-inheritance`
 before accepting literal package versions. A group declaration alone never
 suppresses inheritance, dependency pinning or graph failures.

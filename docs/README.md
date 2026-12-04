@@ -14,6 +14,5 @@ provides the short Cargo installation overview.
 | Rules used when editing | [Rust source layout](principles/rust-code-hygiene.md#ownership-and-module-shape), [Cargo dependency roles](../rules/cargo-dependencies.md#dependency-roles-and-deployment-checks), [formatting hooks](../rules/git-hooks.md), [changelog headings](../rules/changelogs.md#root-emoji-sections) |
 | Engineering | [Principles](principles/README.md), [baseline](../TOKO-TOOLING.md), [engineering contribution guide](adoption/contributing.md) |
 
-[Historical audit reports](reports/audits/) and
-[archived changelogs](changelog/) retain historical context.
+See [archived changelogs](changelog/) for release history.
 [Licensing](licenses.md) points to the authoritative documents.

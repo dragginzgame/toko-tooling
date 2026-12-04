@@ -177,8 +177,8 @@ permission for already-authorized steps.
 | Change the repository version to an exact value | Make the named metadata edit and its required consistency updates; no commit, tag, push or release execution. |
 | Run a selected standard release command | Execute its documented release effects under the [release contract](../docs/releases/releases.md); a command-only request retains that command's scope. Release, ship and deploy requests include the full delivery described below. |
 | Release the scoped changes | Select affected approved groups and appropriate semantic-version increments, prepare scoped commits, complete GitHub delivery and publish affected publishable groups to crates.io, without another push/publication approval. |
-| Ship or deploy the scoped crate changes | Complete Git delivery to the established integration branch and registry publication for the affected groups, including validation and verification, without another push/publication approval. |
-| Deploy, without a named repository/group or application target | Deliver only the current repository: push its reviewed changes to `origin/main` (or its established integration branch), and release/publish its affected eligible crate groups to crates.io. Do not discover or include sibling repositories. |
+| Ship or deploy the scoped crate changes | Push the current prepared version to the established GitHub integration branch with its required tag. Then publish that exact version of each selected crate whose effective Cargo setting permits crates.io. Verify delivery before starting the next version. |
+| Deploy without a named target | Apply the preceding row to the current repository. |
 | Deploy an application to an established environment | Complete its documented build/release/deployment workflow for the named or already established target. Resolve an unknown destination before deployment. |
 
 Carry the repository, base branch, destination and scope already established in
@@ -190,34 +190,11 @@ narrows the authorized steps.
 
 ## Delegated delivery
 
-Interpret requests by their outcome and session context. “Ship these changes”
-includes both GitHub delivery and crates.io publication, as do “release” and
-“deploy”; “how do I deploy?” asks for guidance. A request explicitly limited to
-running a particular command retains that command's documented effects.
-Readiness, implementation, policy and PR-only requests are not deployment.
+Apply the [authorization table](#agent-authorization). Inventory the selected
+checkout’s pending changes, unpushed commits and unpublished releases. Verify
+Git and applicable registry delivery. Continue a multi-repository delivery only
+when the request selects that scope.
 
-GitHub push and crates.io upload are separate executable steps of one authorized
-delivery outcome. Do not stop after pushing, ask whether publication is wanted,
-or require the user to name both destinations. Publish affected publishable
-groups and verify both destinations before reporting delivery complete. A
-repository with no publishable crates has only GitHub delivery; report that
-crates.io is not applicable. Explicit limits such as "GitHub only", "do not
-publish" or "do not push" still take precedence.
-
-- **An unqualified “deploy”, “ship” or “release” applies only to the current
-  repository in the active task's checkout.** Inventory that repository's dirty changes, commits
-  awaiting push and committed releases awaiting publication; verify origins and
-  release state. Include reviewed existing changes, required release preparation,
-  direct integration to `origin/main` or the established integration branch,
-  tags and crates.io publication for affected publishable groups. Deliver changed
-  non-publishable changes through Git only.
-- Sibling or fleet delivery requires an explicit user request naming the
-  repositories or selecting a cross-repository scope. Do not scan sibling
-  checkouts, select "qualified" siblings or ask whether an ordinary deploy
-  includes them. Earlier sibling audits, shared dependencies, dirty siblings
-  and other active editor sessions do not expand delivery scope. A previous
-  multi-repository task does not make later unqualified deploys fleet-wide;
-  explicit continuation of an active multi-repository delivery retains its scope.
 - A named repository/group, application environment or explicit limit selects
   scope. `toko`, `toko-miner`, DFINITY and other GitHub owners retain their
   exclusions under the [cross-repository rules](#cross-repository-pull-requests).
@@ -225,8 +202,7 @@ publish" or "do not push" still take precedence.
   does not expand the selected repository set.
 - Announce one plan: repositories/groups, checkout paths and branches, remote
   destinations, versions/tags, publication effects and supplier-first order.
-  This is informational, not another approval gate. Select routine version
-  increments and pass `RELEASE_GROUP` explicitly. Do not bump unaffected groups
+  This is informational, not another approval gate. Use the prepared version for deploy and pass `RELEASE_GROUP` explicitly. Do not bump unaffected groups
   just because a supplier changed or republish an existing version.
 - Coordinate stable inputs with active sessions before staging, switching branches
   or preparing releases. An unfinished or changing batch is not publishable just

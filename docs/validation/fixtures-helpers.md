@@ -127,9 +127,6 @@ for an unreviewed Makefile, script or selected payload.
 Source `scripts/ci/fixture-retention-probes.sh` for
 `fixture_probe_assertion OWNER PROBE_ROOT SOURCE_ROOT NAME
 --selected ASSERTION_SOURCE LITERAL_PREFIX BINDINGS`.
-Since 0.16.0, assertion selection is mandatory. Replace inferred-assertion calls
-with the existing explicit form before refreshing the helper. Consumers retain
-the fixture roster, exact assertion selection and contradictory bindings.
 
 Exactly one source line must match the literal prefix after leading whitespace.
 The child runs only the owner's initialization through its EXIT trap, followed
@@ -170,10 +167,6 @@ owns full native recovery packaging under
 `scripts/ci/package-native-recovery-evidence.sh` in its repository, including
 hidden Git state, inventory replay and archive checksums. Its workflow publishes
 separately selected readable diagnostics through the shared sanitized exporter.
-The former shared `collect-native-evidence.sh` and its fixture are retired;
-remove their snapshot entrypoints when adopting this cut. Full recovery archives
-must retain their original contents and failure-preservation contract.
-
 ## Controlled hosted-scenario verification
 
 `FailureEvidence.pm` also exports
