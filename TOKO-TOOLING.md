@@ -44,7 +44,7 @@ crate or vendoring this file grants no exception and does not activate audits.
 - During adoption, remove redundant or conflicting overlay wording; retain only
   local choices and documented exceptions. Do not turn a general prohibition
   into a new permission prompt when the common rule already authorizes the task.
-  See [adoption details](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#adoption-and-local-authority).
+  See [adoption details](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#adoption-and-local-authority).
 
 ## Documentation ownership boundary
 
@@ -107,7 +107,7 @@ or authorizing unsolicited sibling changes.
 
 ## Scope and authorization
 
-The [contribution rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/contributions.md) own detailed action authority;
+The [contribution rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/contributions.md) own detailed action authority;
 local overlays must not duplicate it or add routine permission gates.
 
 - Prefer direct edits in the normal authorized checkout when a PR is optional.
@@ -130,7 +130,7 @@ local overlays must not duplicate it or add routine permission gates.
   work on the next version. A deploy request authorizes both applicable steps.
   Ship and release requests share the current-repository scope. Sibling delivery
   requires explicit selection. Follow the
-  [delivery rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/contributions.md#delegated-delivery).
+  [delivery rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/contributions.md#delegated-delivery).
 - Named scope, no-push/read-only instructions and exclusions take precedence.
   `toko` and `toko-miner` require explicit inclusion; DFINITY contributions remain
   excluded. A dependency blocker alone does not expand delivery scope.
@@ -142,7 +142,7 @@ local overlays must not duplicate it or add routine permission gates.
   authority does not. Additional checkouts require approval of their location.
   Never leave the only copy of lasting work in `/tmp`, `target/`, caches or a
   disposable patch.
-  Follow the [checkout contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/contributions.md#durable-work-and-checkout-location).
+  Follow the [checkout contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/contributions.md#durable-work-and-checkout-location).
 - Carry authorization forward without repeated approval. Inspection and readiness
   questions alone do not authorize repair or delivery. Ask only for a genuinely
   missing decision; do not create unsolicited PRs or sibling-release waiting issues.
@@ -160,7 +160,7 @@ When a starter or style guide supplies a complete Rust example, use the same
 source for the example people copy and the checks that exercise it. Short
 illustrative snippets can stay inline.
 New modes and abstractions need a demonstrated requirement and simpler-alternative
-check. See [ownership details](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#ownership-and-simplification)
+check. See [ownership details](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#ownership-and-simplification)
 when changing component boundaries.
 
 ## Complete, reviewable changes
@@ -168,15 +168,15 @@ when changing component boundaries.
 Finish the accepted coherent outcome, including directly required callers,
 fixtures, docs and cleanup. Split independent outcomes, not compiler fallout or
 each proof of the same change. Stop at new independent scope or a release boundary.
-Maintain meaningful [changelog notes](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/changelogs.md) once per completed batch;
+Maintain meaningful [changelog notes](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/changelogs.md) once per completed batch;
 governance-only edits need no note unless they change a maintained surface or one
 is requested. Exclude all legal and licensing content from changelogs, including
 adoption notices and notes about this policy or its cleanup. This exclusion overrides
 general changelog coverage and fixed-issue-link requirements.
 Report outcome, relevant evidence and actionable blockers.
 Detailed line metrics and symbol inventories are optional under the
-[reporting rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/change-reporting.md), not a routine completion step.
-See [contract-change details](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#complete-reviewable-changes)
+[reporting rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/change-reporting.md), not a routine completion step.
+See [contract-change details](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#complete-reviewable-changes)
 when changing interfaces, persistence or installation/recovery behavior.
 
 ### Post-push review
@@ -232,7 +232,7 @@ file or separate review framework.
   explicit caller setting, preserve it through child commands and report Cargo’s
   original error on failure. Checks of already installed tools and snapshot
   bytes use local inputs. Complete preparation before sealing reusable evidence.
-  See the [Cargo network policy](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/cargo-dependencies.md#cargo-network-policy).
+  See the [Cargo network policy](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/cargo-dependencies.md#cargo-network-policy).
 
 - Ordinary coding and cleanup end after the relevant focused checks pass. Do not
   turn that handoff into release preparation, fleet adoption or qualification of
@@ -270,7 +270,7 @@ file or separate review framework.
   releases; after changing the pin and Cargo.lock, run `make toko-tooling-update`.
   Offline admission checks every member, Cargo.lock and installed bytes together.
   See the
-  [tooling selection rule](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/cargo-dependencies.md#toko-tooling-during-dependency-updates).
+  [tooling selection rule](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/cargo-dependencies.md#toko-tooling-during-dependency-updates).
 - When adding or widening a release check, record the failure it detects, the
   changes that require it, its existing callers and its observed elapsed cost in
   the owning release plan or review. Use existing timing evidence. If the cost
@@ -278,10 +278,10 @@ file or separate review framework.
 - Give repeated validation one execution owner: selected group scope must reach
   the leaf commands, and aggregate gates must not repeat full lint/setup through
   nested targets. Reuse unchanged release-stage evidence only through the
-  qualified contract; see [validation mechanics](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#validation-and-evidence).
+  qualified contract; see [validation mechanics](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#validation-and-evidence).
 - Run Gitleaks once per repository CI run, outside host/package/release-group
   matrices. Do not repeat it during deployment or publication; follow the
-  [repository secret-scanning contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#repository-secret-scanning).
+  [repository secret-scanning contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#repository-secret-scanning).
 - Reserve local full repository/workspace suites and broad gates for an explicitly
   authorized release or explicit request for those checks. Implementation,
   continuation, PR delivery and readiness wording do not authorize them. Focused
@@ -290,7 +290,7 @@ file or separate review framework.
 - Close ordinary issues after implementation and focused validation; pushing,
   publishing and deployment are separate. State the local/delivery status and
   preserve genuinely issue-specific acceptance under the
-  [issue closure policy](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/agent-maintenance.md#issue-review-and-repair).
+  [issue closure policy](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/agent-maintenance.md#issue-review-and-repair).
 - Hosted integration/native CI runs asynchronously for development, PR delivery,
   separately authorized merges, releases, deployment and registry publication.
   Routine patches proceed after required local checks and publication admission
@@ -309,7 +309,7 @@ file or separate review framework.
 - Toko Tooling owns its general regression matrix. Consumers check snapshot integrity,
   actual caller wiring and their product/native contracts. Do not replay generic
   producer fixtures by default; retain one only for a named missing consumer proof.
-  Use [consumer qualification selection](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/adoption/consuming-snapshots.md#consumer-qualification-selection)
+  Use [consumer qualification selection](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/adoption/consuming-snapshots.md#consumer-qualification-selection)
   before changing existing rosters.
 - Documentation-only changes need link, consistency and diff checks, not code
   suites. Inspection-only work does not activate tests. Test maintained behavior,
@@ -318,7 +318,7 @@ file or separate review framework.
   preserve unrelated artifacts. Bind evidence to actual inputs and commands;
   distinguish review, substitutes, local execution and live observations. Pending,
   cancelled or failed checks are not passes. Report limitations without inventing
-  qualification. Read [validation mechanics](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#validation-and-evidence)
+  qualification. Read [validation mechanics](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#validation-and-evidence)
   for release ordering, Cargo preparation and external-effect recovery.
 
 ### CI setup failure diagnostics
@@ -361,7 +361,7 @@ not by themselves fix the underlying setup failure or authorize blind retries.
 ## DFINITY dependencies: own the solution
 
 Do not submit DFINITY PRs or depend on future DFINITY work. Use available qualified
-dependencies or own the solution under the [maintenance contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#dfinity-dependencies-own-the-solution).
+dependencies or own the solution under the [maintenance contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#dfinity-dependencies-own-the-solution).
 
 ## Independently owned implementations
 
@@ -567,7 +567,7 @@ this review; a release does not trigger a sibling audit.
 ## Repository files: self-contained source and packages
 
 Keep source and distributions self-contained; prefer regular files. Read the
-[file and symlink contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#repository-files-no-symlinks)
+[file and symlink contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#repository-files-no-symlinks)
 for justified internal links, packaging and filesystem security boundaries.
 
 ## CLI applications
@@ -591,7 +591,7 @@ do not rewrite historical entries or add a release gate for presentation.
 Use Clap for as much Rust CLI behavior as its supported APIs can own, including
 typed values, validation, argument relationships, defaults, help and diagnostics.
 Check its built-ins and extension points before writing custom CLI mechanics.
-Read the [CLI contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#cli-applications) when adding,
+Read the [CLI contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#cli-applications) when adding,
 changing or reviewing commands.
 
 ## Metrics and logging
@@ -601,7 +601,7 @@ tree, reported through the shared endpoint owned by Canic's metrics adapter.**
 It is not a general math, statistics or validation library; do not depend on it
 or re-export its helpers for those purposes. Use `ic-logging` for logging.
 Read the
-[observability contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#metrics-and-logging)
+[observability contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#metrics-and-logging)
 when adding, changing or reviewing metrics and logging.
 
 ## IC application encoding
@@ -614,7 +614,7 @@ Wire encoding, bounded types or schema generation alone do not make a dependency
 an endpoint-ownership violation. Keep native domain use independent of mounting
 an endpoint; do not move domain engines into Canic to remove a codec dependency.
 
-Hashing choices follow the [shared algorithm/purpose inventory](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/hashing.md).
+Hashing choices follow the [shared algorithm/purpose inventory](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/hashing.md).
 Review new algorithms and direct hashing packages explicitly; pure hashing may
 use approved direct dependencies without a Platform facade. Preserve existing
 hash bytes and domains when changing dependency ownership.
@@ -624,8 +624,8 @@ for owned RPC; keep unavoidable Candid in dedicated external-protocol boundary
 types, not our domain, state or RPC models. CBOR belongs to Platform's typed
 external-protocol APIs, including browser and test fixtures. Replace owned CBOR
 records and hash inputs with Wire through an explicit format/identity migration.
-Read the [encoding contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#ic-application-encoding)
-and [RPC budgets](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/rpc-budgets.md) for codecs, bindings or protocol changes.
+Read the [encoding contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#ic-application-encoding)
+and [RPC budgets](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/rpc-budgets.md) for codecs, bindings or protocol changes.
 
 For canisters with a supported public Wire API, PR CI must regenerate the
 per-method manifests from the mounted contracts and compare them with the
@@ -634,7 +634,7 @@ the selected release Wasm, accounting explicitly for non-Wire exports.
 An added, removed or changed contract requires explicit baseline review.
 For changes to the byte representation, check representative supported client
 bytes as well. Reuse the existing artifact build and the
-[shared comparison runner](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/validation/source-helpers.md#api-baseline-comparison).
+[shared comparison runner](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/validation/source-helpers.md#api-baseline-comparison).
 
 ## Wasm optimization
 
@@ -645,7 +645,7 @@ budgets. **Measure and report Wasm size on the final uncompressed module.**
 Report total bytes and code-section bytes. Calculate headroom using the bytes
 covered by the limit. Gzip is for upload only. Omit gzip sizes and deltas from
 Wasm audits, benchmarks, release notes, progress updates and final reports,
-even when the build prints them. Read the [Wasm optimization contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#wasm-optimization)
+even when the build prints them. Read the [Wasm optimization contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#wasm-optimization)
 before comparing Wasm sizes or changing deployment profiles, optimizer settings
 or performance matrices.
 
@@ -654,14 +654,14 @@ or performance matrices.
 IC Tooling's `ic-host-artifacts::artifact::encode_gzip` owns gzip encoding.
 Production code, tests, examples and generators reuse it; consumers retain
 compression levels, budgets and artifact admission. Read the
-[gzip contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#gzip-encoding) before changing
+[gzip contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#gzip-encoding) before changing
 encoders or compressed-byte identities.
 
 ## Pre-1.0 contracts
 
 Keep one current repository-owned contract, without compatibility shims or parallel
 versions. Breaking public changes require a minor release; retained data and
-external obligations remain real. Read [the hard-cut contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#pre-10-contracts)
+external obligations remain real. Read [the hard-cut contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#pre-10-contracts)
 before interface or storage changes.
 
 ## Release commands
@@ -706,11 +706,11 @@ successful execution. Keep failed/missing/changed stages explicit and freshly
 check source, final archives and remote/registry state before delivery or retry.
 
 `make release-patch`, `make release-minor` and `make release-major` share the
-[release contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#release-commands). Read it and the
+[release contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#release-commands). Read it and the
 local adapter before authorized release work. Normal releases start fresh;
 specific-attempt recovery uses `release-resume`. Preserve complete qualification
 of the selected release. Independent groups may adopt an explicitly qualified
-[group validation plan](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/releases/release-group-validation.md); until adoption, keep
+[group validation plan](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/releases/release-group-validation.md); until adoption, keep
 the existing full gate. Repository-wide CI coverage remains required; authorised
 reconstruction may replace its orchestration under the flow rules above.
 
@@ -720,7 +720,7 @@ Keep decisions and compact results in Git, not raw experiment archives. Routine
 checks need no new evidence report. Experimental evidence defaults to one current
 summary and at most two small data files per topic, 100 KiB combined, with a 5 MiB
 repository budget; raw output belongs under `target/evidence/`. See the
-[retention contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#changelogs-and-artifact-preservation)
+[retention contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#changelogs-and-artifact-preservation)
 for exceptions, historical cleanup and protected release/recovery records.
 
 Use `### 🎯 Qualification` for results such as cursor behavior across an upgrade
@@ -729,7 +729,7 @@ for changes to test tooling or coverage.
 Use IcyDB-style emoji category sections in the owning release changelog. Keep
 adjacent bullets together without blank lines and leave space around fenced
 examples. Read the
-[changelog rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/changelogs.md) when updating them. Every issue fixed must
+[changelog rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/changelogs.md) when updating them. Every issue fixed must
 have a descriptive link with its number and title in that changelog before handoff, except legal and licensing
 changes, which must not be recorded there: root `CHANGELOG.md` for a
 workspace without independent release groups, or `releases/<group>/CHANGELOG.md`
@@ -739,7 +739,7 @@ deliverables and required provenance/recovery evidence. Regenerable tool-build
 scratch and obsolete cache generations need bounded retention; they are not
 permanent evidence. Consumer release artifacts remain protected from implicit
 cleanup. See
-[artifact preservation](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#changelogs-and-artifact-preservation).
+[artifact preservation](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#changelogs-and-artifact-preservation).
 Keep plain `cargo clean` able to remove the owning workspace's entire `target/`
 directory. Put workspace build/test scratch and generated fixtures beneath
 `target/`; use `.tmp/` or other outside-target scratch only for a documented
@@ -751,7 +751,7 @@ preserving evidence must not silently preserve every compiler output.
 ## IC stable-memory governance
 
 Production stable stores use `ic-storage`-issued checked allocation handles. Read the
-[memory contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#ic-stable-memory-governance) for
+[memory contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#ic-stable-memory-governance) for
 storage allocation, admission, backing access or persistence integrations.
 
 ## Rust workspaces and portable tooling
@@ -832,12 +832,12 @@ These rules apply to handwritten and generated Rust.
   `#[cfg(test)]` on unit-test modules. Apply the [Wasm target guard rule](#wasm-target-guards)
   to any target condition on the declaration. Declare fixture-only package roles explicitly.
 
-For import and test layout examples, see the [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/principles/rust-code-hygiene.md).
+For import and test layout examples, see the [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/principles/rust-code-hygiene.md).
 
 Prefer `#[expect(..., reason = "...")]` over `#[allow(...)]` for Rust lint
 suppressions. Repositories must review every `allow` for conversion and retain
 one only with a concrete reason why an expectation cannot work. Follow the
-[lint suppression rule](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/principles/rust-code-hygiene.md#lint-suppressions).
+[lint suppression rule](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/principles/rust-code-hygiene.md#lint-suppressions).
 
 ### Wasm target guards
 
@@ -1004,7 +1004,7 @@ dependency catalog. Create it only when needed. Keep qualification packages
 private and outside product release groups. Each group selects its required
 qualification checks and updates affected references and locks atomically.
 
-Follow the [package layout and dependency rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/rust-workspaces.md#package-locations)
+Follow the [package layout and dependency rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/rust-workspaces.md#package-locations)
 for package roles, independent locks, product references and scoped exceptions.
 
 Keep related product crates in that development workspace, with coordinated
@@ -1025,7 +1025,7 @@ in that order. Omit empty groups and sort within each. Production includes
 normal and build dependencies across supported targets and features. Use the
 mixed heading for entries also declared for tests or tooling. Keep group ownership
 in the existing JSON policy under the
-[workspace versioning rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/rust-workspaces.md#coordinated-versions-and-workspace-boundaries).
+[workspace versioning rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/rust-workspaces.md#coordinated-versions-and-workspace-boundaries).
 Dependency adoption must distinguish required compatibility/security changes from
 optional refreshes and check the destination graph before planning downstream
 releases. A newer external patch alone does not require republishing consumers.
@@ -1034,15 +1034,15 @@ natural release boundary when requested. Adopt Toko Tooling for a needed fix,
 capability or explicit refresh; an intact older snapshot alone is not work to do.
 Required API, security or compatibility migrations qualify the affected consumer
 boundary, rather than automatically updating the whole fleet.
-Follow the [adoption planning contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/validation/cargo-graph-checks.md#dependency-adoption-planning).
+Follow the [adoption planning contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/validation/cargo-graph-checks.md#dependency-adoption-planning).
 Use root-owned dependency selections, reviewed toko tooling and explicit setup.
 Rust 1.100.0 is the approved minimum and pinned development/release compiler.
-Follow the [compiler support policy](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/cargo-dependencies.md#minimum-supported-rust-version-msrv)
+Follow the [compiler support policy](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/cargo-dependencies.md#minimum-supported-rust-version-msrv)
 when adopting it and consolidating duplicate compiler checks. Preserve product
 host requirements. Select canonical identities
 from `ic-platform-types`, IC0/execution from `ic-platform-runtime`, and crypto or
 external IC adapters from `ic-platform`, following the
-[Platform ownership rules](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/cargo-dependencies.md#platform-package-owners).
+[Platform ownership rules](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/cargo-dependencies.md#platform-package-owners).
 External IC dependencies remain behind that reviewed boundary; Types alone may
 add `ic_principal` for explicit registry conversions. Platform's unpublished
 `qualification/bls-probe` comparison oracle may use unaliased crates.io
@@ -1055,7 +1055,7 @@ not enable those conversions. npm SDK Core uses
 `@tokostudios/ic-platform`. Keep reusable cores independently upgradable;
 adapters own their matching integration stacks and must not impose consumer
 framework dependencies on core development. Follow the
-[core and integration graph boundary](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/rust-workspaces.md#core-and-integration-graph-boundary).
+[core and integration graph boundary](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/rust-workspaces.md#core-and-integration-graph-boundary).
 Each repository chooses its tooling languages under this baseline. Prefer languages
 and tools already used there. Choose another, including Python, when it makes the
 workflow simpler to implement, review or operate. Document new prerequisites
@@ -1063,9 +1063,9 @@ alongside the command that needs them and keep the repository’s usual entry po
 where one exists.
 
 Read the applicable
-[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
+[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
 for manifests, dependencies, hooks, installers or shared snapshots, and the
-[Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/principles/rust-code-hygiene.md) for Rust implementation.
+[Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/principles/rust-code-hygiene.md) for Rust implementation.
 
 ## Host support
 
@@ -1073,7 +1073,7 @@ Workflows that run ICP CLI require a stable `icp` 1.9.0 or newer. Qualify them
 on Linux x86-64 and Apple Silicon. Apple Silicon is the supported macOS
 architecture across the fleet. Managed installations use the exact archive in the selected catalog.
 
-All packages support their applicable workflows on macOS. Read the [host contract](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#host-support)
+All packages support their applicable workflows on macOS. Read the [host contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#host-support)
 when changing platform behavior or CI. Routine CI cancels superseded runs while
 preserving required hosts on the retained run.
 
@@ -1094,7 +1094,7 @@ closing syntax requires it. Verify an uncertain owner rather than guessing.
 Shared dependency defects and advisories have one remediation issue at the
 supplying owner. Do not create a waiting issue in every consumer; separate
 consumer issues need distinct actionable work. Apply the
-[dependency finding rule](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#shared-dependency-findings).
+[dependency finding rule](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#shared-dependency-findings).
 
 When a user asks to see, review or fix issues, default to issues assigned to their
 GitHub login when it can be identified locally. An explicit issue number, assignee
@@ -1104,9 +1104,9 @@ issue to that login. If the login is unknown, leave the issue unassigned.
 Explicit assignment instructions take precedence.
 
 Use owning GitHub issues for follow-up; no parallel local trackers. CI/issue
-maintenance and scheduled work run only when activated. Read [feedback details](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#feedback-and-handoff)
+maintenance and scheduled work run only when activated. Read [feedback details](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#feedback-and-handoff)
 when reporting findings across repositories or maintaining issues.
-Use the [shared audit methods](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/audits/README.md) for selected code/structural
+Use the [shared audit methods](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/audits/README.md) for selected code/structural
 audits; adoption activates neither an audit schedule nor repair authority.
 
 ### Repository handoff files
@@ -1118,5 +1118,5 @@ canonical evidence instead of copying logs, test inventories or final reports.
 Replace the handoff in place as work changes. Remove superseded handoffs from
 maintained docs, including dated and mid-version copies. The owning changelog
 records release changes and Git history preserves earlier committed handoffs.
-Read [handoff retention details](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/rules/engineering-details.md#repository-handoff-files)
+Read [handoff retention details](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#repository-handoff-files)
 when trimming historical content. Do not create a handoff file just for ceremony.
