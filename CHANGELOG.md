@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.48.0] - Unreleased
+
+### 🛠️ Tooling
+
+- Rename the LOC launcher to `tcloc`. Repository and sibling reports display the Rust total between vertical separators, followed by frontend code lines. Human-readable counts use comma thousands separators. Use `--frontend` to rank frontend files.
+
 ## [0.47.7] - 2026-12-04
 
 ### 🥾 Governance

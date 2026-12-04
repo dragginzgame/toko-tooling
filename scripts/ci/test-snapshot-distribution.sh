@@ -886,10 +886,8 @@ for target in host-tools-check ic-tools-check rust-tools-check; do
     grep -F "$diagnostic" "$FIXTURE/minimal-$target.log" >/dev/null
     if grep -F 'No such file or directory' "$FIXTURE/minimal-$target.log"; then exit 1; fi
 done
-status=0
-(cd "$minimal_consumer" && scripts/dev/toko-cloc) > "$FIXTURE/minimal-cloc.log" 2>&1 || status=$?
-[[ "$status" == 1 ]]
-grep -F "Cargo workspace manifest not found: $minimal_consumer/Cargo.toml" "$FIXTURE/minimal-cloc.log" >/dev/null
+(cd "$minimal_consumer" && scripts/dev/tcloc --json) > "$FIXTURE/minimal-cloc.json"
+jq -e '.manifest == null and .totals.frontend == 0' "$FIXTURE/minimal-cloc.json" >/dev/null
 # This Git-export fixture has no Cargo selection. Verify its installed bytes
 # directly and confirm the public Cargo admission refuses the missing manifest.
 bash "$minimal_consumer/$verifier_path" --consumer "$minimal_consumer" >/dev/null

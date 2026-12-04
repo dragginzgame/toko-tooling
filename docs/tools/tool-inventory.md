@@ -83,9 +83,9 @@ question and ignore-errors modes before protected tool recipes execute. Cargo re
 Make's jobserver descriptors for parallel execution; this does not grant
 installation authority to an inspection command or change the setup order.
 
-The installed `cloc` executable counts source; the separate `toko-cloc` PATH
-launcher selects the current checkout's classified Rust reporter. See
-[LOC setup](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report). Tooling adoption is reviewed through
+The installed `cloc` executable counts source; the separate `tcloc` PATH
+launcher selects the current checkout's Rust and frontend reporter. See
+[LOC setup](https://github.com/dragginzgame/toko-tooling/blob/v0.48.0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report). Tooling adoption is reviewed through
 the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#tooling-adoption-audit); consumers need no
 fleet reporter or its regression suites.
 

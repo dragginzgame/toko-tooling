@@ -42,7 +42,7 @@ help:
 	@echo "Current local version: make version"
 	@echo "Prepare/reuse pending notes and Cargo.toml: make prepare-work [WORK_VERSION_KIND=patch|minor|major]"
 	@echo "Repeatable maintenance catalog: make tasks"
-	@echo "Rust LOC reports: toko-cloc [options]; sibling summaries: toko-cloc .."
+	@echo "Rust and frontend LOC reports: tcloc [options]; sibling summaries: tcloc .."
 	@echo "Toko stack README diagram: stack-graph, check-stack-graph [STACK_PARENT=/path/to/projects]"
 	@echo "Focused: affected script fixtures, check-no-symlinks, check-pins, check-doc-links, check-release-commands"
 	@echo "Local IC executables: install-ic-tools; offline verification: ic-tools-check"
@@ -91,7 +91,7 @@ check-tool-catalogs:
 	@perl scripts/ci/check-tool-catalogs.pl --consumer "$(TOOL_CATALOG_CONSUMER)" --bindings "$(TOOL_CATALOG_BINDINGS)"
 
 check-shell:
-	$(SHELLCHECK) scripts/ci/*.sh scripts/ci/tests/*.sh scripts/ci/tests/*/*.sh scripts/dev/*.sh scripts/dev/toko-cloc scripts/distribution/*.sh scripts/release/*.sh .githooks/pre-commit
+	$(SHELLCHECK) scripts/ci/*.sh scripts/ci/tests/*.sh scripts/ci/tests/*/*.sh scripts/dev/*.sh scripts/dev/tcloc scripts/distribution/*.sh scripts/release/*.sh .githooks/pre-commit
 
 test-portable:
 	+@editor="$$($(RELEASE_EDITOR_COMMAND) --check)" || exit $$?; \

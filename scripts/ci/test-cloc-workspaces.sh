@@ -58,7 +58,7 @@ jq -e '.scope == "repository" and (.manifests | length) == 2 and
 bash "$reporter" -d 1 "$repo" > "$FIXTURE/depth"
 grep -q 'qualification/same-name' "$FIXTURE/depth"
 bash "$reporter" "$FIXTURE/repos" > "$FIXTURE/parent"
-awk '$1 == "example" {if ($NF != 3) exit 1; found=1} END {if(!found) exit 1}' "$FIXTURE/parent"
+awk '$1 == "example" {if ($(NF-3) != 3) exit 1; found=1} END {if(!found) exit 1}' "$FIXTURE/parent"
 for manifest in "$repo/Cargo.toml" "$repo/qualification/Cargo.toml"; do
     bash "$reporter" --json --manifest "$manifest" "$repo" > "$FIXTURE/selected.json"
     jq -e '.totals.total == 2 and (.crates | length) == 1 and .scope == null' "$FIXTURE/selected.json" > /dev/null

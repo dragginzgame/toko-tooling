@@ -83,8 +83,8 @@ still prepare and check tools. See the [Cargo quick start](consuming-snapshots.m
 for bootstrap and prerequisites.
 
 Tooling adoption uses the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#tooling-adoption-audit),
-not a consumer LOC target or deployment gate. Rust LOC uses the separate
-[`toko-cloc` command](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report), with
+not a consumer LOC target or deployment gate. Rust and frontend LOC use the separate
+[`tcloc` command](https://github.com/dragginzgame/toko-tooling/blob/v0.48.0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report), with
 ordinary command-line options; there is no Make target or alias.
 
 ## Keep product policy local

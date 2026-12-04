@@ -11,15 +11,15 @@ host tools in this checkout's `.tools/host/bin` take precedence over `PATH`.
 
 ## Cargo workspace LOC report
 
-Install the `toko-cloc` launcher once on your user PATH. From a consumer root:
+Install the `tcloc` launcher once on your user PATH. From a consumer root:
 
 ```bash
 mkdir -p "$HOME/.local/bin"
-install -m 755 vendor/toko-tooling/scripts/dev/toko-cloc "$HOME/.local/bin/toko-cloc"
+install -m 755 vendor/toko-tooling/scripts/dev/tcloc "$HOME/.local/bin/tcloc"
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-In Toko Tooling itself, install from `scripts/dev/toko-cloc` instead. Add the
+In Toko Tooling itself, install from `scripts/dev/tcloc` instead. Add the
 PATH export to your shell profile if needed. This copies only the launcher:
 every invocation finds the current Git checkout and uses its installed reporter
 under `vendor/toko-tooling/` (root scripts in the producer). It preserves the
@@ -30,14 +30,14 @@ pass `..` to report siblings. No global reporter version or shell alias is used.
 Run the line counter directly:
 
 ```bash
-toko-cloc
-toko-cloc ..
-toko-cloc -d 2 ..
-toko-cloc --wide -d 1
-toko-cloc -d 1 my-crate::parser
-toko-cloc --manifest qualification/Cargo.toml
-toko-cloc --json
-toko-cloc --help
+tcloc
+tcloc ..
+tcloc -d 2 ..
+tcloc --wide -d 1
+tcloc -d 1 my-crate::parser
+tcloc --manifest qualification/Cargo.toml
+tcloc --json
+tcloc --help
 ```
 
 The workspace report discovers members through locked Cargo metadata.
@@ -80,9 +80,11 @@ total; no synthetic root/self rows are printed, so visible children need not
 sum to their parent. These are
 breakdowns of the existing category counts, not additional LOC. JSON retains
 the complete file report and crate roots regardless of display depth.
+The `frontend` column counts tracked JavaScript, TypeScript, HTML, CSS, Sass, Less, Vue, Svelte and Astro source with cloc. It excludes comments, blanks, minified files, build configs, server and tooling directories, scripts outside frontend directories, CI, generated output, dependencies and vendored files. Run `tcloc --frontend <repo>` for per-file counts. Frontend counts are repository-wide and separate from the Rust total.
+
 The sibling table’s `docs` column counts nonblank lines in tracked Markdown
 working-tree files once per repository, including checkouts without Rust.
-Run `toko-cloc --docs <repo>` to list those files largest first. The count
+Run `tcloc --docs <repo>` to list those files largest first. The count
 skips snapshot-managed files, vendor, third-party, generated, dependency and
 build directories, licenses and changelogs. Rust totals keep their existing units.
 

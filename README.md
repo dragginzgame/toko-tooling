@@ -97,7 +97,7 @@ consumer behavior. Applicable workflows support macOS under the
 | Check dependency declarations | `make check-pins`; [pinning policy](rules/dependency-pinning.md) and [helper contracts](docs/validation/verification-helpers.md) |
 | Update both Cargo workspaces | `make deps-update`; [options and limits](docs/validation/cargo-graph-checks.md#repository-dependency-maintenance) |
 | List local package versions and release groups | `make deps-list`; [scope](docs/validation/cargo-graph-checks.md#repository-dependency-maintenance) |
-| Report Rust LOC | `toko-cloc`; [setup, workspace and sibling reports](docs/fleet/fleet-tools.md) |
+| Report Rust and frontend LOC | `tcloc`; [setup, workspace and sibling reports](docs/fleet/fleet-tools.md) |
 | Audit sibling tooling adoption | [Snapshot integrity and relevant updates](tasks/snapshot-drift.md), [caller wiring and consolidation](tasks/tooling-duplication.md) |
 | Inspect issues, PRs or CI runs | `scripts/dev/github-siblings.sh`, `scripts/dev/gh-ci.sh`; [usage and limits](docs/fleet/fleet-tools.md) |
 | Run selected Make checks with retained evidence | [Validation target runner](docs/validation/validation-runner.md) |

@@ -35,8 +35,9 @@ perl -CSD -e '
     for my $mode (qw(default narrow wide)) {
         open my $f,"<:encoding(UTF-8)","$base/$mode" or die $!;
         my @lines=<$f>; chomp @lines;
-        my ($column)=($lines[0] =~ /^(.*?)app\/lib/);
-        my $width=length($column)-5;
+        my ($column)=($lines[1] =~ /^(-+)/);
+        my $width=length($column);
+        die "missing thousands separators" unless grep {/1,234,567 +7,714 +865 .*1,243,394$/} @lines;
         die "default cap" if $mode eq "default" && $width != 44;
         die "narrow cap" if $mode eq "narrow" && grep {length($_)>80} @lines;
         die "wide names lost" if $mode eq "wide" && !grep {/qualification\/icydb-testing-audit-default-empty-fixtures/} @lines;

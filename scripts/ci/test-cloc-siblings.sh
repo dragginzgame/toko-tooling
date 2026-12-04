@@ -33,7 +33,12 @@ printf 'first\n  \nsecond' > "$parent/.notes/README.md"
 mkdir "$parent/.notes/generated"
 touch "$parent/.notes/LICENSE.md" "$parent/.notes/generated/output.md"
 ln -s README.md "$parent/.notes/link.md"
+printf '// comment\nconst app = 1;\n' > "$parent/.notes/app.ts"
+printf 'export const bundled = 0;\n' > "$parent/.notes/generated/app.ts"
 git -C "$parent/.notes" add .
+report --frontend "$parent/.notes" > "$FIXTURE/frontend"
+printf 'lines\tpath\n1\tapp.ts\n' | cmp - "$FIXTURE/frontend"
+report --json "$parent/.notes" | jq -e '.totals.frontend == 1' >/dev/null
 report --docs "$parent/.notes" > "$FIXTURE/ranked"
 printf 'lines\tpath\n2\tREADME.md\n' | cmp - "$FIXTURE/ranked"
 report "$parent" > "$FIXTURE/summary" 2> "$FIXTURE/progress"
@@ -43,7 +48,7 @@ tr '\r' '\n' < "$FIXTURE/progress" > "$FIXTURE/progress-lines"
 grep -F 'cloc: scanning 1/3 .notes' "$FIXTURE/progress-lines" >/dev/null
 grep -F 'cloc: scanning 3/3 zeta' "$FIXTURE/progress-lines" >/dev/null
 if [[ "${1:-}" == --summary-only ]]; then
-    grep -E '^TOTAL +2 +4 +0 +0 +0 +0 +6 +2$' "$FIXTURE/summary" >/dev/null
+    grep -E '^TOTAL +2 +4 +0 +0 +0 +0 +[|] +6 +[|] +1 +2$' "$FIXTURE/summary" >/dev/null
     fixture_complete=true
     exit 0
 fi
@@ -66,14 +71,14 @@ grep -E '^zeta ' "$FIXTURE/modules" >/dev/null
 if grep -F '[w]' "$FIXTURE/modules"; then exit 1; fi
 if LC_ALL=C grep -q $'\033' "$FIXTURE/modules"; then exit 1; fi
 if grep -Eq '\(root\)|\(self\)' "$FIXTURE/modules"; then exit 1; fi
-[[ "$(awk 'END {print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/modules")" == '2 4 0 0 0 0 6' ]]
-[[ "$(awk 'END {print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/summary")" == '2 4 0 0 0 0 6' ]]
-[[ "$(awk 'END {print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/expanded")" == '2 4 0 0 0 0 6' ]]
-awk -v width="$((${#long_name}+2))" 'NR==1 {n=length($0)} length($0)!=n {exit 1} END {if(n!=width+63)exit 1}' "$FIXTURE/expanded"
+[[ "$(awk 'END {gsub(/[|]/," "); print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/modules")" == '2 4 0 0 0 0 6' ]]
+[[ "$(awk 'END {gsub(/[|]/," "); print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/summary")" == '2 4 0 0 0 0 6' ]]
+[[ "$(awk 'END {gsub(/[|]/," "); print $2,$3,$4,$5,$6,$7,$8}' "$FIXTURE/expanded")" == '2 4 0 0 0 0 6' ]]
+awk -v width="$((${#long_name}+2))" 'NR==1 {n=length($0)} length($0)!=n {exit 1} END {if(n!=width+74)exit 1}' "$FIXTURE/expanded"
 [[ "$(wc -l < "$FIXTURE/summary" | tr -d ' ')" == 7 ]]
 [[ "$(wc -l < "$FIXTURE/expanded" | tr -d ' ')" == 9 ]]
-[[ "$(head -1 "$FIXTURE/summary" | xargs)" == 'workspace/crate app/lib tests examples bench tooling ??? total docs' ]]
-[[ "$(grep -Ec '^[- ]+$' "$FIXTURE/summary")" == 2 ]]
+[[ "$(head -1 "$FIXTURE/summary" | xargs)" == 'workspace/crate app/lib tests examples bench tooling ??? | rust | frontend docs' ]]
+[[ "$(grep -Ec '^[- |]+$' "$FIXTURE/summary")" == 2 ]]
 (cd "$parent" && report) > "$FIXTURE/default"
 cmp "$FIXTURE/summary" "$FIXTURE/default"
 ln -s "$parent" "$FIXTURE/parent-alias"
@@ -89,7 +94,7 @@ if report -d 0 "$parent" > "$FIXTURE/partial-zero" 2> "$FIXTURE/partial-zero.err
 cmp "$FIXTURE/partial" "$FIXTURE/partial-zero"
 grep -F 'TOTAL (partial)' "$FIXTURE/partial" >/dev/null
 grep -E 'middle-broken +ERROR' "$FIXTURE/partial" >/dev/null
-[[ "$(awk 'END {print $3,$4,$5,$6,$7,$8,$9}' "$FIXTURE/partial")" == '2 4 0 0 0 0 6' ]]
+[[ "$(awk 'END {gsub(/[|]/," "); print $3,$4,$5,$6,$7,$8,$9}' "$FIXTURE/partial")" == '2 4 0 0 0 0 6' ]]
 # Reject ambiguous path bytes even through an alias.
 for suffix in $'\n' $'\r'; do
     mkdir "$FIXTURE/invalid$suffix"

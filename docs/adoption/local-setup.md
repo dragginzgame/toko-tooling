@@ -216,8 +216,8 @@ must work without this manual export. If the local executable is absent, run
 `make install-host-tools` and `make host-tools-check` in that repository. If its
 setup still omits cloc, adopt the reviewed shared installer, pins and complete
 Make/CI selection first. A PATH change cannot supply an uninstalled executable.
-For the classified Rust LOC report, install the separate `toko-cloc` PATH launcher
-as described in [LOC setup](https://github.com/dragginzgame/toko-tooling/blob/d6681c993a565b20946e522dc5a32020f6d2e6f0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report).
+For the classified Rust and frontend LOC report, install the separate `tcloc` PATH launcher
+as described in [LOC setup](https://github.com/dragginzgame/toko-tooling/blob/v0.48.0/docs/fleet/fleet-tools.md#cargo-workspace-loc-report).
 It selects the current checkout's reporter and prepared host tools. There is no
 `make cloc` target.
 
