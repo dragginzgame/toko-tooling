@@ -78,8 +78,8 @@ Make expansions retain GNU Make's normal behavior and must be reviewed separatel
 Consumer-owned effectful targets can add `| toko-execution-check` to their
 prerequisites; opting into preview does not suppress their own `+` recipes.
 Set `TOKO_TOOLING_INSTALL_TOOLS=0` for snapshot-only install/update; normal updates
-still prepare and check tools. See the [adoption guide](migrations.md#baseline-filename-migration-in-0370)
-for bootstrap, prerequisites and the hard-cut migration.
+still prepare and check tools. See the [adoption guide](consuming-snapshots.md#initial-snapshot)
+for bootstrap and prerequisites.
 
 Tooling adoption uses the [agent audit tasks](https://github.com/dragginzgame/toko-tooling/blob/08cd17240fd60dfd309e35eb131e73323e883e6f/docs/fleet-tools.md#tooling-adoption-audit),
 not a consumer LOC target or deployment gate. Rust LOC uses the separate

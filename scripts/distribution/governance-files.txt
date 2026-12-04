@@ -64,7 +64,6 @@ scripts/distribution/governance-files.txt
 scripts/distribution/maintenance-files.txt
 docs/tools/tool-catalog-bindings.md
 docs/releases/cargo-publication.md
-docs/adoption/migrations.md
 docs/tools/tool-inventory.md
 docs/tools/setup-helpers.md
 docs/releases/release-helpers.md

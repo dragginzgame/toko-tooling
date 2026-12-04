@@ -135,9 +135,7 @@ verify_compact_tools($members, $read, {ic => $caller_pin_bytes}, 'Linux/X64');
 The example assumes a caller in `scripts/ci/`; adapt the module path to its actual
 location. Reads return original bytes and optionally check an exact mode. Invalid
 archives, missing/nonregular files and verification failures throw exceptions;
-callers must not turn them into successful verification. See the
-[0.44 migration](../adoption/migrations.md#perl-evidence-verification-in-0440)
-before refreshing a consumer that used the retired Python imports.
+callers must not turn them into successful verification.
 
 `qualify-hosted-failure.sh early|late CONSUMER EVIDENCE_PARENT HOST_CATALOG
 FAILURE_LOG_ROOT` requires explicit workflow dispatch and matching checkout

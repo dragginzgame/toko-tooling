@@ -1099,12 +1099,14 @@ blind retries.
   blockers and next actions, and the latest relevant validation with its limits.
   Link canonical issues, migration guides and detailed evidence instead of
   copying their contents or maintaining another issue-status ledger.
-- Move completed release/PR narratives, superseded qualification and long test
-  inventories out of the required startup read. Preserve still-needed historical
-  evidence at its existing owner or a durable Git revision before removing its
-  narrative; uncommitted content is not preserved by a Git-history link. Keep
-  unresolved uncertainty and the location of recovery evidence visible. Trimming
-  prose does not authorize deleting build artifacts or the only retained evidence.
+- Remove completed progress notes when updating the handoff. Retire archived
+  handoffs and update links that still send readers to them. Record release
+  changes once in the owning changelog. Earlier committed handoffs remain
+  available in Git history, including intermediate states within a release.
+- Before retiring a handoff, carry forward any unresolved safety or recovery
+  fact and its evidence location. Preserve unique evidence with its operational
+  owner, especially when it exists only in the working tree. Routine progress
+  narration needs no replacement document.
 - Do not paste final agent reports, symbol inventories, routine metric blocks or
   command logs into the repository handoff. Keep detailed evidence with its owner;
   link it only when relevant to resuming current work. Reuse existing evidence

@@ -1,5 +1,5 @@
 # Consuming Toko Tooling Snapshots
-<!-- Shared companions: docs/toko-tooling.md docs/tools/rust-toolchains.md scripts/distribution/maintenance-files.txt scripts/distribution/governance-files.txt docs/tools/ic-tools.md docs/validation/verification-helpers.md docs/adoption/local-setup.md docs/adoption/make-interface.md tasks/snapshot-drift.md rules/dependency-pinning.md rules/changelogs.md docs/adoption/migrations.md -->
+<!-- Shared companions: docs/toko-tooling.md docs/tools/rust-toolchains.md scripts/distribution/maintenance-files.txt scripts/distribution/governance-files.txt docs/tools/ic-tools.md docs/validation/verification-helpers.md docs/adoption/local-setup.md docs/adoption/make-interface.md tasks/snapshot-drift.md rules/dependency-pinning.md rules/changelogs.md -->
 
 CI and release callers execute the reviewed tooling installed in the consumer
 checkout. The snapshot records its exact source and file digests. Explicit setup
@@ -39,21 +39,6 @@ the `0.42.1` examples below are a concrete selection, not a latest-version alias
 | Adopt policy and local exceptions | [Baseline and local instructions](#shared-baseline-and-local-instructions) |
 | Select product checks | [Consumer qualification](#consumer-qualification-selection) |
 | Configure optional tools | [IC tool adoption](#local-ic-tool-adoption), [dependency boundaries](#cargo-dependency-boundaries) |
-
-## Related guides
-
-- [Vendor installation in 0.42.1](migrations.md#vendor-installation-in-0420)
-- [Online reference documentation in 0.39.5](migrations.md#online-reference-documentation-in-0395)
-- [Documentation paths in 0.39.0](migrations.md#documentation-paths-in-0390)
-- [Consumer Make changes in 0.39.0](migrations.md#consumer-make-changes-in-0390)
-- [Baseline filename migration in 0.37.0](migrations.md#baseline-filename-migration-in-0370)
-- [Explicit IC tool selection in 0.26.0](migrations.md#explicit-ic-tool-selection-in-0260)
-- [Dependency-role adoption in 0.24.0](migrations.md#dependency-role-adoption-in-0240)
-- [Common catalog ownership in 0.10.0](migrations.md#common-catalog-ownership-in-0100)
-- [Entrypoint selection in 0.7.0](migrations.md#entrypoint-selection-in-070)
-- [Shared host and IC storage adoption in 0.5.0](migrations.md#shared-host-and-ic-storage-adoption-in-050)
-- [CI installer command in 0.11.0](migrations.md#ci-installer-command-in-0110)
-
 
 ## Small baseline snapshots
 
@@ -352,11 +337,10 @@ Use `--manifest <relative-path>` to choose a different manifest location. Its
 parent directories are created before consumer files are replaced. Pass the
 same option to subsequent refreshes and drift verification.
 
-Entrypoints use upstream paths. From 0.42, the exporter places executable payloads
+Entrypoints use upstream paths. The exporter places executable payloads
 at `vendor/toko-tooling/<upstream-path>`; the baseline and the canonical root
 licence/contribution files retain their root paths. The receipt records physical
-paths. Follow the [migration](migrations.md#vendor-installation-in-0420) for local
-callers, explicit optional selections and hook setup. Consumers own adapters
+paths. Use these installed paths for local callers and hooks. Consumers own adapters
 outside the vendor tree rather than patching shared files.
 
 Refresh checks every declared destination before replacing any file. It refuses
@@ -928,228 +912,7 @@ explicit local selection; see [Cargo tool setup](../tools/tool-inventory.md#cons
 Retire synthetic Cargo resolvers only after qualifying the selected package and
 profile. Source-checkout builds and application executable overrides stay local.
 
-### Rust installation adoption in 0.4.0
-
-This is a breaking installation contract for Toko Tooling. Consumer libraries
-whose published contracts remain unchanged should use compatible patch notes
-for adoption, even though contributors must reinstall tools and change PATH.
-Do not mirror Toko Tooling's minor bump. Assess independent product changes under the
-[package-impact rules](../../rules/changelogs.md#classify-the-released-packages-own-impact).
-
-For the 0.4 Rust installation hard cut, also follow the
-[current slot and PATH contract](../tools/tool-inventory.md#rust-development-tools): refresh
-`scripts/dev/install-rust-tools.sh`, `make/tools.mk`, `.githooks/pre-commit`,
-`scripts/ci/check-formatting-hooks.sh` and the retained-evidence action together
-where selected, along with their declared companions and applicable fixtures.
-Change consumer-owned CI, shell exports and documentation from `.tools/rust/bin`
-to `.tools/rust/common/bin`. Run explicit `make install-rust-tools` followed by
-`make rust-tools-check`, then qualify formatting and complete tool setup on the
-supported native hosts. Standalone Rust setup now needs prepared shared host
-tools; `make install-tools` already orders these prerequisites. Retain old
-installations and failed evidence; do not add fallback paths or copy old binaries
-into slots. Selected product CLI paths remain unchanged, and Testkit still owns
-PocketIC. Remove duplicated installation recipes only after their callers use
-the shared owner. Upstream acceptance and consumer adoption remain distinct.
-
-### Shared Cargo storage adoption in 0.6.0
-
-Refresh the Cargo installer, `scripts/dev/cargo-tool-build.sh`, shared store,
-evidence selector/action and their declared companions together. Preserve
-`.tools/rust/common/bin` on PATH. Selected CLI adapters must use the installer’s
-returned path, not reconstruct the old version-only slot name.
-
-Prepare the consumer's selected Rust compiler, then run `make install-rust-tools`
-and `make rust-tools-check`, plus explicit setup/check for selected product CLIs.
-Tool builds now use the [standard environment](../tools/tool-inventory.md#standard-cargo-tool-build-environment)
-instead of inheriting application flags, wrappers or custom Cargo configuration.
-Both offline checks and subsequent setup require the managed source cache.
-Old local slots, common sets, failed attempts and shared generations stay intact;
-adoption never deletes or silently reuses the old physical installations.
-
-Use the same shared-store setting in setup/checks and evidence collection. The
-selector now owns both local Rust evidence and referenced shared generations;
-custom collectors must remove duplicate `.tools/rust` selections when adopting
-that output. The common action uploads safe local evidence if store admission
-fails, records incomplete collection, then fails after upload. Qualify same-host
-two-checkout reuse and failure retention before claiming consumer adoption.
-Library consumers classify this contributor tooling change at their own API
-boundary; it does not itself require a library minor release.
-
-### Complete toolset adoption in 0.3.0
-
-Select `make/tools.mk`, the baseline and setup guidance from a reviewed committed
-revision; the Make entrypoint derives the common installers and their companions.
-Adopt the common snapshot catalogs (or explicit qualified exceptions) and refresh
-selected fixtures and evidence collectors together; the selector calls the complete host check too.
-The current contract has no parser-only host mode or optional ripgrep/cloc flags.
-Remove `--with-ripgrep`/`--with-cloc` from direct callers, including custom CI and
-evidence checks. Retain historical documents as historical evidence.
-
-Every aggregate includes the common Cargo formatter tools after host setup,
-including in non-Rust repositories. Remove redundant Rust aggregate prerequisites.
-Move additional product setup/check prerequisites into `LOCAL_TOOL_INSTALL_TARGETS`
-and `LOCAL_TOOL_CHECK_TARGETS` in matching order, as shown in
-[local setup](../tools/tool-inventory.md#required-tool-inventory). Keep existing owner targets,
-version/profile selections, overrides and admitted release-preflight boundaries.
-Do not make a product extension call the aggregate that invokes it. Ordinary
-offline checks must not invoke setup.
-
-Prepare the declared Rust toolchain first, then explicitly run `make install-tools`
-and `make tools-check` as separate commands. A complete matching host set can be
-reused; an incomplete set needs explicit setup. Preserve every earlier bundle,
-receipt and failed artifact. This cut changes the common roster and invocation
-contract, not the retained Cargo installation layout. Qualify setup reuse,
-missing-tool refusal, failure retention and product extensions under parallel
-Make on supported native hosts before claiming consumer adoption.
-
-The compatible 0.3.1 setup improvement adds read-only `--preflight` calls to the
-existing IC and Rust installers before the aggregate starts any installation.
-Refresh `make/tools.mk`, both installers and the improved host installer together.
-Consumer setup fixtures that substitute installer commands must admit these
-non-mutating calls separately from simulated installation failures. Ordinary
-`tools-check` and narrow setup commands keep their existing offline/setup roles.
-
-The compatible 0.3.2 correction preserves Cargo's jobserver descriptors through
-shared Rust setup/check, LOC metadata and formatting recipes. Refresh
-`make/tools.mk` and `make/rust-format.mk` with `make/execution.mk` and its
-`scripts/ci/check-make-execution.sh` companion, including in isolated Makefile
-exports. The execution guard now applies even when only `make/tools.mk` is
-included: unsafe Make modes must fail before any installer runs. Consumer-owned
-Cargo recipes still need their own descriptor handoff and execution admission;
-this shared correction does not change those recipes automatically.
-
-Producer fixtures remain upstream. Consumer-owned wiring checks preserve failed
-evidence and require explicit completion. Native consumer qualification remains
-separate from upstream source acceptance.
-
-Defaults use scripts and pins from `vendor/toko-tooling/`, derived from the
-installed Make include. Remove obsolete consumer-root overrides. `HOST_TOOL_VERSIONS`,
-`RUST_TOOL_VERSIONS` and `IC_TOOL_PINS` independently select consumer-owned pin
-exceptions; their defaults use the snapshot's `ci/tool-versions.env` and
-`ci/ic-tools.tsv`. Command selections target the
-consumer checkout; host/IC payloads use the [shared per-user store](local-setup.md#shared-executable-storage).
-The [consumer Make interface](make-interface.md) selects setup and Rust formatting
-and supplies hook installation and snapshot checking. Toko Tooling releases require
-`TOKO_TOOLING_RELEASE := 1` before the include and consumer-owned release adapters.
-Select `make/consumer.mk` and review its derived closure, keeping product admission,
-metadata, validation and custom formatter adapters local. Non-Rust consumers explicitly
-set `TOKO_TOOLING_RUST := 0`. Existing focused module includes remain supported;
-do not include them again alongside `consumer.mk`.
-
-Export every parsed include in isolated Make/hook fixtures, including the extra
-roots passed to `check-release-commands.sh`. That checker now copies their complete
-declared closure through `prepare-script-fixture.sh` before replacing the runner;
-refresh partial selections to include that closure and the preparer's companions.
-Keep `make/execution.mk` and its probe so
-unsupported Make modes cannot turn failures into success. The complete
-`test-git-hooks.sh` fixture exercises `make/consumer.mk`; the exporter includes
-that declared dependency automatically. `test-make-consumer.sh` tests common routing
-with substitute format/release commands; native consumer qualification remains separate.
-Refresh the failure collector to retain `formatting.*` logs in CI. Standard Rust
-formatting now uses the declared `run-rust-formatting.pl` companion for visible
-per-pass timings and exact-input reuse; refresh its complete export/fixture closure.
-Replace workspace/derive/order-only adapters with `FORMAT_RUST_ARGS` under the
-[formatting interface](make-interface.md#custom-formatting-without-replacement-recipes),
-retaining the actual root/extra workspace order and manifest policy. Opaque
-frontend/custom commands remain paired and uncached. Replace local
-recipes only after testing their actual callers and hook, following the
-[adoption checklist](make-interface.md#adoption).
-
-`toko-cloc` reports the consumer's Cargo workspaces and requires its prepared
-Rust toolchain and host tools. Install the PATH launcher using the
-[LOC setup](https://github.com/dragginzgame/toko-tooling/blob/ac420bfb0082909e850c1a38e9ff24134a3f8782/docs/fleet/fleet-tools.md#cargo-workspace-loc-report); it selects the
-current checkout's installed reporter. Use `toko-cloc ..` for sibling summaries.
-Use the [tooling audit tasks](https://github.com/dragginzgame/toko-tooling/blob/08cd17240fd60dfd309e35eb131e73323e883e6f/docs/fleet-tools.md#tooling-adoption-audit) for snapshot
-integrity, applicable upstream changes and actual consumer wiring. The former
-`cloc-tooling` command is retired; Rust LOC remains available through `cloc.sh`.
-
-To retire unnecessary fleet copies, review their local callers first, update
-Make/CI/help references, then select the remaining entrypoints and refresh through
-the exporter. Preserve ownership records until
-that refresh completes. Candidates are `cloc-tooling.pl`, the retired
-`cloc-siblings.sh` entrypoint and fleet-only tests; keep the unified `cloc.sh`
-for workspace and parent-directory reports. Preserve
-checksum/verifier helpers used by other selected tools, local integration checks
-and historical evidence. Automatic retirement is limited to verified unchanged
-payloads outside the selected closure.
-This is a consumer-owned selection change, not permission for another repository
-to edit its files. Snapshot verification and its regression coverage remain maintained
-and tested in Toko Tooling.
-
-Review pins against existing qualified versions before activation. A local
-exception uses its own explicitly selected matrix outside the snapshot; remove
-superseded pin ownership rather than maintaining two independent selections.
-Update local setup/CI callers to use `.tools/host/bin` and
-`.tools/rust/common/bin`, plus `.tools/ic/bin` for explicitly selected IC tools; CI
-must invoke the same Make installation/check targets and put these paths on its
-own PATH after explicit setup. Document the shell export for direct interactive commands;
-installation and Make exports do not change the user's terminal PATH. Remove
-separate package-manager jq/yq/ripgrep/cloc selections and preserve one owner
-for each tool pin.
-YQ belongs to the common host bundle; the standalone CI installer no longer
-accepts `yq`.
-Document the [system bootstrap prerequisites](local-setup.md#bootstrap-prerequisites)
-and retain product-specific
-alignment checks. Retire duplicated installer bodies once callers have moved;
-do not patch vendored files. Keep package-manager setup for unrelated tools.
-
-Qualify explicit installation and offline checking on the consumer's declared
-native hosts, plus relevant product checks for changed tool selections. Do not
-claim deployment or PocketIC client/server compatibility from `--version` alone.
-Snapshot integrity and consumer adoption remain separate from upstream fixtures.
-
-The Rust setup action is an independent entrypoint:
-`.github/actions/prepare-rust-toolchains/action.yml`. Its declared companion is
-`scripts/dev/prepare-rust-toolchain.sh`; the canonical exporter includes that
-helper automatically when selecting or refreshing the action.
-Read the [caller contract](../tools/rust-toolchains.md) at the same reviewed upstream revision.
-
-The evidence archiver can be adopted independently as
-`scripts/ci/archive-evidence.sh`; see its
-[selection and retention contract](../validation/source-helpers.md#evidence-archives).
-Vendoring `.github/actions/retain-failure-evidence/action.yml` requires that helper
-at its canonical relative path. Downloaded artifacts from this action contain
-`evidence.tar.gz`; extract it before inspecting the retained files. Consumers
-with their own evidence layouts keep their collector and call the helper directly.
-
-The evidence-manifest helper can also be adopted independently with the existing
-checksum verifier. The nonempty Cargo test helper and exact release-tag checker
-have no shared helper dependencies. Consumers keep test arguments, manifest
-selection and publication/release authority in their adapters.
-
-The read-only runner disk checker has no shared-script dependencies. Add
-`scripts/ci/check-runner-disk-space.sh` to the reviewed executable selection and
-read [verification helpers](../validation/verification-helpers.md) upstream.
-Callers supply an existing filesystem path, minimum MiB,
-label and any diagnostic paths; move local callers before removing their old
-capacity parser. Keep thresholds, diagnostic policy and any separately authorized
-image cleanup local. See the [capacity contract](../validation/evidence-helpers.md#runner-disk-capacity).
-
-Follow the documentation-link, release-command and crates.io observation helpers'
-explicit input and failure contracts in
-[verification helpers](../validation/verification-helpers.md). Include each selected
-executable and its declared companions in the snapshot, read the guide upstream,
-and move callers before
-deleting duplicated code. Keep product-specific checks and publication policy
-local. Adoption must wait for a reviewed committed source revision; local
-upstream tests do not establish that consumers have refreshed their snapshots.
-
-Registry observation accepts `check-crates-io-version.sh CRATE VERSION` for
-HTTP-status-only presence checks. Reconciliation callers select `--metadata
-NEW-DIRECTORY CRATE VERSION`, prepare jq and curl 8.4.0+, and retain each attempt's
-directory. Both contracts require handling all three statuses before removing
-local transport/parsing. The consumer still owns
-payload verification, yanked-version acceptance and publication reconciliation.
-
-File-digest generation uses the checksum verifier's additive `--print` interface,
-so its existing snapshot file set is sufficient. Refresh that verifier before
-changing local hash callers. Advisory database preparation is independently
-available as `scripts/ci/prepare-rustsec-db.sh` with no shared-script dependencies;
-include the script when adopting it and read
-[verification helpers](../validation/verification-helpers.md) upstream. Replace only
-database acquisition/isolation, retain consumer audit policy and failure evidence,
-and pass `--no-fetch` when auditing the prepared database so its identity stays
-bound to the recorded commit.
+For the current tool roster, setup sequence and prerequisites, see [local setup](local-setup.md) and the [tool inventory](../tools/tool-inventory.md).
 
 ## Cargo dependency boundaries
 

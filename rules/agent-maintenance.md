@@ -109,6 +109,12 @@ skipped run; do not treat missing failure logs as a completed diagnosis.
   Follow explicit requests for all issues, unassigned issues, another assignee
   or a specific issue. If the identity is ambiguous, say so before attributing
   issues to the user.
+- When asked to file an issue in any repository, resolve the current login with
+  `gh api --hostname HOST user --jq .login` on the target repository’s host.
+  Pass that login to `gh issue create` with `--assignee LOGIN`. Honor
+  explicit assignment instructions, including leaving the issue unassigned. If
+  the login is unknown, leave the assignee unset. If GitHub declines the
+  assignment, report the issue URL and its actual assignment.
 - Review the selected issues, including relevant discussion
   and linked PRs. Prefer confirmed current CI defects, maintainer priorities and
   reproducible bugs with a clear local owner. Check whether another contributor

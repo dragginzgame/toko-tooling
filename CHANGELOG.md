@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.47.6] - Unreleased
+
+### 🥾 Governance
+
+- Retire version-by-version snapshot migration instructions. Use the current adoption guide for installation and refresh.
+- Default issue creation in any repository to the current GitHub CLI user. Leave the issue unassigned when the login is unknown.
+- Keep handoffs current and retire archived mid-version copies. Retire superseded recipes and completed migration plans. Release changes belong in the owning changelog.
+
 ## [0.47.5] - 2026-12-03
 
 ### 🛠️ Tooling
@@ -485,7 +493,7 @@ now print the same crate-level report. This also applies to `toko-cloc ..` and
 
 - Replace the Python evidence-verifier import API with `FailureEvidence.pm`.
   Migrate consumer imports and snapshot selections using the
-  [Perl evidence guide](docs/adoption/migrations.md#perl-evidence-verification-in-0440).
+  [Perl evidence guide](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#perl-evidence-verification-in-0440).
   [#385 — Resolve existing Python evidence verifier against the no-Python tooling policy](https://github.com/dragginzgame/toko-tooling/issues/385).
 
 ### ▶️ Try it
@@ -578,7 +586,7 @@ or the registry. Older batches without timing observations return `[]`.
 
 - Replace `make cloc` and its `CLOC_*` settings with the `toko-cloc` PATH launcher.
   Arguments pass directly to the current repository's installed LOC reporter;
-  use `toko-cloc ..` for siblings. See the [migration guide](docs/adoption/migrations.md#loc-command-in-0430).
+  use `toko-cloc ..` for siblings. See the [migration guide](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#loc-command-in-0430).
 
 ## [0.42.8] - 2026-11-13
 
@@ -648,7 +656,7 @@ or the registry. Older batches without timing observations return `[]`.
 
 - Install executable snapshots under `vendor/toko-tooling/`, leaving consumer
   scripts, workflows and configuration outside the managed tree. Migrate local
-  callers and hooks using the [0.42 guide](docs/adoption/migrations.md#vendor-installation-in-0420).
+  callers and hooks using the [0.42 guide](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#vendor-installation-in-0420).
 - Select release and publication entrypoints explicitly. Exclude reference
   documents and producer regression scripts from new consumer payloads.
 
@@ -673,7 +681,7 @@ or the registry. Older batches without timing observations return `[]`.
 - Admit the exact `cfg(any())` source-only tooling dev-dependency form to unblock
   binary-only Cargo 1.100 tests. Preserve inherited pins, Cargo.lock and snapshot
   admission without dummy imports or unused-dependency allowances. See the
-  [migration](docs/adoption/migrations.md#bootstrap-and-binary-test-fixes-in-0411).
+  [migration](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#bootstrap-and-binary-test-fixes-in-0411).
 
 ## [0.41.0] - 2026-11-13
 
@@ -681,7 +689,7 @@ or the registry. Older batches without timing observations return `[]`.
 
 - Extend the common Cargo lint minimum to reject unused dependencies/workspace
   metadata, missing lint inheritance and unknown Cargo lints. Deny Rustdoc tables
-  that discard extra cells; see the [migration](docs/adoption/migrations.md#rust-1100-capabilities-in-0410).
+  that discard extra cells; see the [migration](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#rust-1100-capabilities-in-0410).
 
 ### 🔧 Tooling
 
@@ -736,7 +744,7 @@ or the registry. Older batches without timing observations return `[]`.
 - Raise the minimum Rust version and pinned development/release compiler to
   1.100.0, including the runtime scanner qualification graph. Consumers must
   update their workspace declarations and compiler selections before adoption;
-  see the [migration guide](docs/adoption/migrations.md#rust-11000-minimum-in-0400).
+  see the [migration guide](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#rust-11000-minimum-in-0400).
 
 ## [0.39.19] - 2026-11-12
 
@@ -1068,7 +1076,7 @@ perl scripts/ci/check-public-docs.pl diagnostics.jsonl public-docs-baseline.json
   `TOKO-TOOLING.md`. Replace the old snapshot entrypoint and update consumer
   instruction links when adopting this release; unchanged old payloads retire
   through the exporter. No compatibility alias is retained. See the
-  [migration guide](docs/adoption/migrations.md#baseline-filename-migration-in-0370).
+  [migration guide](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#baseline-filename-migration-in-0370).
 
 ### ➕ Added
 
@@ -3802,7 +3810,7 @@ These notes are pending PR integration; the changes below are not yet on `main`.
   catalogs implicitly; host overrides no longer change Rust selections. Adopt
   the catalog companions and explicitly select any qualified exceptions before
   running setup. Tool versions and shared binary storage are unchanged.
-  [Adoption guide](docs/adoption/migrations.md#common-catalog-ownership-in-0100).
+  [Adoption guide](https://github.com/dragginzgame/toko-tooling/blob/d7a8a006fe42cac7a38a65724d550affb909b93d/docs/adoption/migrations.md#common-catalog-ownership-in-0100).
   ([#153](https://github.com/dragginzgame/toko-tooling/issues/153))
 
 ## [0.9.16]
