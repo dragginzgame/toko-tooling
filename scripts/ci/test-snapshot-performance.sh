@@ -56,7 +56,9 @@ RUNNER
             "$MEASUREMENT_REAL_GIT" "$@"
             cat <<'APPEND'
 if [[ "$MEASUREMENT_MODE" == verify-failure ]]; then
-    printf corrupt >> "$CONSUMER_ROOT/scripts/ci/verify-toko-tooling-snapshot.sh"
+    payload="$CONSUMER_ROOT/vendor/toko-tooling/scripts/ci/run-release.sh"
+    [[ -f "$payload" ]] || exit 1
+    printf corrupt >> "$payload"
 elif [[ "$MEASUREMENT_MODE" == cpu-write-failure ]]; then
     mkdir "${CONSUMER_ROOT%/*}/warmup-0-before.cpu"
 elif [[ "${BASH_SOURCE[0]}" == */after/* ]]; then

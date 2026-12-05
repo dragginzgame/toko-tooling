@@ -55,7 +55,8 @@ check() {
 release_metadata_prepare "$PWD/evidence.XXXXXX" render check Cargo.toml 'nested/selected file'
 DRIVER
 for mode in success render omitted candidate-link copy signal check restore mutate source-link parent-link; do
-    selected="$fixture/$mode"
+    # Exercise literal shell metacharacters in the retained recovery path.
+    selected="$fixture/$mode's \$metadata"
     mkdir -p "$selected/nested"
     printf 'old manifest\n' > "$selected/Cargo.toml"
     printf 'old notes\n' > "$selected/nested/selected file"

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.48.4] - Unreleased
+
+### 🐛 Fixed
+
+- Restore release metadata when validation fails under macOS Bash 3.2 so the same preparation can be retried.
+
+### 🛠️ Tooling
+
+- Fix the snapshot performance regression test to exercise checksum failure against an installed vendored entrypoint.
+
 ## [0.48.3] - 2026-12-05
 
 ### 🛠️ Tooling
