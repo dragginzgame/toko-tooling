@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.48.1] - Unreleased
+
+### 🥾 Governance
+
+- Review production canister call paths for subnet placement, authority, traffic and recovery. Leave routing and traffic limits with the product owner.
+
 ## [0.48.0] - 2026-12-04
 
 ### 🛠️ Tooling

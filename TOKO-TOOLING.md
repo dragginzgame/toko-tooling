@@ -604,6 +604,27 @@ Read the
 [observability contract](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#metrics-and-logging)
 when adding, changing or reviewing metrics and logging.
 
+## Canister communication and subnet placement
+
+Review canister calls against intended production placement. Identify the caller,
+receiver, trigger and whether the route is same-subnet, cross-subnet or unknown.
+A single-subnet development fleet cannot establish production locality. For each
+production cross-subnet dependency, explain its purpose, expected call frequency
+including retries, and recovery after interruption or a lost reply. Count the
+underlying calls made by timers, batches and relays.
+
+Prefer browser orchestration when each receiver can authorize the user and
+independently verify the facts it relies on, and the operation can safely stop
+or resume if the tab closes between steps. Treat client input as untrusted.
+For example, a browser may suggest where to look for a holding; the ledger
+remains authoritative for ownership.
+
+Keep work on a canister when it requires that canister's identity, cycles or
+durable execution. Explain what depends on an immediate reply when choosing a
+synchronous exchange. Consider IC Relay when the workflow needs durable,
+ordered delivery with acknowledgement. Product owners choose placement, routes
+and traffic limits within these constraints.
+
 ## IC application encoding
 
 Reusable libraries own domain operations, data contracts and retained-data codecs.

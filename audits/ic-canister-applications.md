@@ -30,6 +30,21 @@ removal. An unknown consumer is a proof gap. Retirement needs an explicit owner
 decision, service/deployment scope and disposition for stored data and external
 obligations; an optional package or pre-1.0 version does not erase them.
 
+## Production call paths
+
+Apply the [canister communication rule](../TOKO-TOOLING.md#canister-communication-and-subnet-placement)
+to the affected workflow. Trace direct calls and background retries to their
+production destinations. Count browser requests separately from calls between
+canisters. For browser-mediated steps, check what a modified
+client can claim and what happens if it disappears after the first effect.
+For canister-mediated steps, identify who must authorize or finish the work
+and how the receiver handles replay after a lost reply.
+
+For example, when a registry creates a project, a browser can initiate the
+request while the local root chooses placement and attaches cycles. When a
+roster changes, distributing configuration across subnets can let ordinary
+reads use cached membership. Check the freshness each reader needs.
+
 ## Wasm size and installation evidence
 
 Record the final uncompressed module size in bytes, its code-section size in
