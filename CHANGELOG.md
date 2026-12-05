@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.48.2] - Unreleased
+
+### 🥾 Governance
+
+- Allow 5% drift around configured cycle balance targets while retaining exact transfer amounts for safe recovery.
+
 ## [0.48.1] - 2026-12-05
 
 ### 🥾 Governance

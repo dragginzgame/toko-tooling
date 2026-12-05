@@ -625,6 +625,16 @@ synchronous exchange. Consider IC Relay when the workflow needs durable,
 ordered delivery with acknowledgement. Product owners choose placement, routes
 and traffic limits within these constraints.
 
+## Canister cycle funding
+
+Treat a configured cycle balance as a funding target. Accept ordinary drift of
+up to 5% in either direction wherever a target is used. For a 1T target,
+0.95T through 1.05T is acceptable. Fees and use change the balance continuously.
+Avoid extra reads, corrective transfers or reconciliation loops solely to prove
+the final balance. When funding is needed, record the exact transfer amount
+durably before sending it so recovery can identify the original payment after
+a lost reply. A balance change alone is insufficient evidence to pay again.
+
 ## IC application encoding
 
 Reusable libraries own domain operations, data contracts and retained-data codecs.
