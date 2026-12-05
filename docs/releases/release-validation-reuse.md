@@ -27,8 +27,10 @@ The source identifier is a caller-admitted 40- or 64-digit hexadecimal content
 identity, such as a Git commit or a retained source-projection digest. This tool
 does not authenticate or admit that identity on the caller's behalf.
 
+In this consumer example, the repository supplies the observer, shell check and environment file. Select the shared stage runner in the snapshot.
+
 ```bash
-perl scripts/ci/run-validation-stage.pl \
+perl vendor/toko-tooling/scripts/ci/run-validation-stage.pl \
   --state target/validation-stages --stage shellcheck \
   --contract consumer-shellcheck/1 --source "$(git rev-parse HEAD)" \
   --group persistence --observe scripts/ci/observe-shellcheck.sh \

@@ -146,9 +146,7 @@ Git/TOML readers refuse without a partial context. Git, jq and prepared Mike Far
 yq are required; no Cargo invocation, fetch, installation, editing or Git mutation occurs.
 
 Consumers retain root-manifest authentication, member/package eligibility,
-version policy and independent graph admission. This input preparation does not
-implement a TOML editor and survives the planned editor replacement in
-[#273 — Adopt released IC Build Cargo editor and retire Perl renderers](https://github.com/dragginzgame/toko-tooling/issues/273).
+version policy and independent graph admission. The release adapter passes this context to the selected IC Build metadata editor.
 
 ## Local documentation links
 

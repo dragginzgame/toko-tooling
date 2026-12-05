@@ -43,7 +43,7 @@ help:
 	@echo "Prepare/reuse pending notes and Cargo.toml: make prepare-work [WORK_VERSION_KIND=patch|minor|major]"
 	@echo "Repeatable maintenance catalog: make tasks"
 	@echo "Rust and frontend LOC reports: tcloc [options]; sibling summaries: tcloc .."
-	@echo "Toko stack README diagram: stack-graph, check-stack-graph [STACK_PARENT=/path/to/projects]"
+	@echo "Local fleet dependency reports: stack-graph, check-stack-graph [STACK_PARENT=/path/to/projects]"
 	@echo "Focused: affected script fixtures, check-no-symlinks, check-pins, check-doc-links, check-release-commands"
 	@echo "Local IC executables: install-ic-tools; offline verification: ic-tools-check"
 	@echo "Complete common host, IC and Rust toolset: install-tools; offline verification: tools-check"

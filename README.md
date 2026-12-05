@@ -31,9 +31,7 @@ Browse the [documentation index](docs/README.md) for guides organised by topic.
 Read the [current fleet plan](docs/fleet/current-plan.md) for active architectural
 reconstruction and coordination guidance.
 
-See the [application and library overview](docs/fleet/overview.md) and the
-[full package graph and manifest evidence](docs/fleet/stack.md). These generated
-reports describe local declarations, not published or deployment-qualified graphs.
+Generate the [local dependency reports](docs/fleet/stack.md) to inspect current manifests and package relationships.
 
 ## Repository fleet ownership
 

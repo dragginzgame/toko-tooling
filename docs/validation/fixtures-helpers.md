@@ -162,11 +162,8 @@ release/formatting inputs, logs and Git index after child or assertion failures.
 Consumers retain their own status/diagnostic checks without inspecting these
 shared checkers' internal directory layout.
 
-IC Metrics' [recovery packaging contribution](https://github.com/dragginzgame/ic-metrics/pull/88)
-owns full native recovery packaging under
-`scripts/ci/package-native-recovery-evidence.sh` in its repository, including
-hidden Git state, inventory replay and archive checksums. Its workflow publishes
-separately selected readable diagnostics through the shared sanitized exporter.
+IC Observability owns native recovery packaging and archive replay. The shared exporter handles sanitized diagnostics.
+
 ## Controlled hosted-scenario verification
 
 `FailureEvidence.pm` also exports

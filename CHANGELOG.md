@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.48.5] - Unreleased
+
+### 📚 Documentation
+
+- Generate fleet dependency reports under `target/stack-graph` from the current sibling catalog. Correct consumer setup paths and retire superseded migration and qualification guidance.
+
 ## [0.48.4] - 2026-12-05
 
 ### 🐛 Fixed

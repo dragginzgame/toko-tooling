@@ -102,15 +102,7 @@ The installed hash receipt detects accidental byte changes; it is not a signed
 attestation against an attacker who can rewrite the checkout and receipts.
 The reviewed archive hashes and snapshot provenance establish admitted inputs.
 The native CI matrix exercises installation, archive integrity, version execution
-and offline reuse on Linux x86-64 and Apple Silicon. Semantic optimizer qualification
-is owned by [IC Build](https://github.com/dragginzgame/ic-build/pull/62): its native
-matrix runs real `-O3`, `-Os` and `-Oz` transforms through retained artifact
-transactions, checks repaired cache reuse and executes the transferred Wasm oracle.
-Run its local `scripts/ci/qualify-wasm-opt.sh` with an explicitly admitted optimizer
-and a new absolute evidence directory. The former Toko Tooling qualification command
-is removed; this does not replace product canister/deployment acceptance.
-Product build and deployment qualification stay with consumers;
-PocketIC compatibility and server admission belong to Testkit.
+and offline reuse on Linux x86-64 and Apple Silicon. IC Build owns semantic optimizer qualification. Consumers qualify their product builds and deployments. IC Testkit owns PocketIC server admission.
 
 ## Consumer adoption
 

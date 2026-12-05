@@ -338,11 +338,7 @@ an already admitted generation.
 Source-cache initialization uses idempotent private directory creation, admitting
 existing paths before creation and checking cache routes/configuration before
 Cargo dispatch. It has no global installation lock; Cargo owns actual source
-download serialization. Old source-preparation slots remain untouched.
-The 0.26.8 build-helper change alters its policy digest: after adoption, rerun
-explicit Cargo-tool setup to select tools under that policy. Previous generations
-remain protected until explicitly migrated to the current maintenance policy,
-and offline checks never repair selections.
+download serialization. Rerun explicit setup when a policy change invalidates the selected installation. Offline checks never repair it.
 
 Tool builds have a cleared environment, a fresh private HOME per attempt, the
 selected compiler's bin directory followed by system executable directories,
@@ -386,34 +382,20 @@ publisher attestation.
 
 ### Consumer-selected Cargo tools
 
-The same installer also accepts an exact crates.io package, one binary or example
-target, and an explicit `debug` or `release` profile. Prepare the shared host tools
-(including jq and Perl) and the consumer-selected Rust toolchain first:
+Select one binary or example target and a build profile. Consumers own the package selection, compiler and qualification.
+
+Use the consumer’s lockfile for an installed tool used by that workspace:
 
 ```bash
-bash scripts/dev/install-rust-tools.sh --consumer "$PWD" \
-  --package ic-blob-storage --version 0.15.1 --example prepare_upload --profile debug
-# Repeat the same selection with --check for an offline, non-building check.
-```
-
-This example is a caller selection, not a new fleet-wide package pin. Consumers
-own package versions, profiles, compiler selection, explicit executable overrides
-and product qualification. Use `--bin NAME` for a published binary. This mode
-does not install the formatter bundle or read its versions catalog; `make
-install-rust-tools` prepares the common formatter tools through this same engine.
-
-For a tool selected by a consumer lockfile, replace `--version` with `--lockfile`:
-
-```bash
-bash scripts/dev/install-rust-tools.sh --consumer "$PWD" \
+bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$PWD" \
   --package ic-testkit --lockfile Cargo.lock --bin ic-testkit-server \
   --profile release --features cli
-bash scripts/dev/install-rust-tools.sh --consumer "$PWD" \
+bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$PWD" \
   --package ic-testkit --lockfile Cargo.lock --bin ic-testkit-server \
   --profile release --features cli --check
 ```
 
-Testkit 0.63 requires `cli` for the server binary. Setup and offline admission
+The Testkit server requires `cli` for the server binary. Setup and offline admission
 must request the same feature set, which is part of the tool's identity.
 Library-only Testkit dependencies should omit `cli`.
 
@@ -434,7 +416,7 @@ For a target gated by Cargo features, pass `--features NAME[,NAME]...` on both
 setup and check. For example, Host's file CLI requires its `cli` feature:
 
 ```bash
-bash scripts/dev/install-rust-tools.sh --consumer "$PWD" \
+bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$PWD" \
   --package ic-host-fs --lockfile Cargo.lock --bin ic-host-file --profile debug \
   --features cli
 # Repeat the same arguments with --check for offline admission.
@@ -592,10 +574,7 @@ identity remain in the evidence root.
 The manually triggered **Cargo installation qualification** workflow runs this
 assessment on Linux x86-64 and Apple Silicon with GitHub Actions' default
 duration limits and failure evidence collection. It does not add registry builds
-to the default portable gate. Native results, consumer-specific versions and an actual shared
-installer's path/receipt/lock refusal still need qualification before extraction
-under [#65](https://github.com/dragginzgame/toko-tooling/issues/65). The current
-shared Rust installer remains the supported setup contract.
+to the default portable gate.
 
 ## Observed common tool versions
 

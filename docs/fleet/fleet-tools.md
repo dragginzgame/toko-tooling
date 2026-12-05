@@ -291,7 +291,4 @@ their optional schedule live in the [task catalog](../../tasks/README.md).
 
 ## Stack dependency overview
 
-The [overview diagram](overview.md) and [manifest evidence](stack.md)
-have a separate deterministic daily local refresher. It reads existing checkouts
-and leaves generated documentation changes for the next commit; it does not
-launch an agent, stage files or fetch upstream changes.
+Generate [local fleet dependency reports](stack.md) from the selected checkouts.

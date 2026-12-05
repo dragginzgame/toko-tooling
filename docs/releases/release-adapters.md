@@ -6,22 +6,7 @@ For release commands and recovery, use the [operator guide](releases.md).
 
 ### Deployment latency
 
-The baseline's [release policy](../../TOKO-TOOLING.md#release-commands) measures
-the maintainer's request through GitHub and registry availability. When improving
-this path, trace setup, selected validation, version preparation, packaging,
-publication and registry propagation. Report cold and prepared-tool cases
-separately, using existing logs from authorised attempts; CI timings are supporting
-evidence, not measurements of local deployment savings.
-
-Give each repeated obligation one execution owner. Publication should freshly
-admit the final source, archive and destination, reusing earlier expensive stages
-only under the [qualified reuse contract](release-validation-reuse.md).
-Version changes can invalidate stage inputs; never assume they are cosmetic.
-Keep full-versus-selected mapping qualification tied to changes in its admitted
-contract and inputs, rather than replaying every group on every deployment.
-Preserve consumer wiring and recovery tests; generic tooling matrices stay with
-their producer. A workflow optimisation must qualify invalidation and fallback
-as well as the faster path, without adding another runner or recurring gate.
+Measure setup through registry availability under the [release policy](../../TOKO-TOOLING.md#release-commands). Compare cold and prepared-tool runs separately. Apply the [validation reuse contract](release-validation-reuse.md) before skipping a stage.
 
 ### Flow ownership and consumer adoption
 

@@ -5,12 +5,7 @@ Toko Tooling owns the approved algorithm/purpose inventory; consumers own their 
 domain separation, budgets and versioned formats. A common import facade is not
 required. Use root workspace dependency declarations and inherit them in members.
 
-This replaces the earlier recommendation to route pure BLAKE3 hashing through
-`ic-platform`. Centralize algorithm decisions and their enforcement in Toko
-Tooling; keep pure implementation dependencies with their consumers. The purpose
-is to prevent unnoticed algorithm proliferation without coupling unrelated
-consumers to Platform releases. This policy does not require existing consumers
-to switch algorithms.
+Use approved hash implementations directly in their owning crates. Preserve protocol bytes when changing imports.
 
 | Algorithm | Approved purpose observed in the sibling audit |
 | --- | --- |
@@ -21,23 +16,13 @@ to switch algorithms.
 | HMAC-SHA-256 (`hmac`, `sha2`) | Existing keyed diagnostic fingerprints in Canic Host. Preserve key custody and domain separation. |
 | CRC32 (`crc32fast`) | Existing external Principal/account checksum formats. Not cryptographic integrity or authentication. |
 
-This is the 2026-11-07 source audit baseline, not permission to expand every
-algorithm to arbitrary purposes. Before adding an algorithm, hash implementation
+Before adding an algorithm, hash implementation
 package, or new purpose, obtain explicit maintainer agreement and update this
 shared inventory with the reason, owner and relevant tests. Prefer an existing
 approved choice. Different crate versions of SHA-256 are not different algorithms;
 do not require coordinated releases just to align harmless implementation versions.
 
-Pure hashing may depend directly on the approved implementation. In particular,
-IcyDB may replace Platform's BLAKE3 re-export with the same upstream version and
-features. This exception does not move IC signatures, key custody, certification,
-Candid/CBOR, external protocol adapters or runtime operations out of Platform.
-Do not introduce a wrapper crate for each hashing dependency.
-
-When retiring an existing facade, adopt this policy and its checker first,
-migrate consumers while preserving outputs, then remove the unused facade.
-Keep those source changes in their owning repositories; adopting this policy
-alone does not mean the sibling migrations have been completed.
+Keep signatures, key custody, certification and runtime operations with their protocol owner.
 
 The existing Cargo boundary check with `--external-ic` loads
 `ci/hash-dependencies.json`. It refuses known review-required direct hashing or
@@ -47,8 +32,7 @@ inside Platform. Approved packages still obey stricter consumer ownership rules.
 The reviewed adapter inventory admits Platform’s optional, portable, normal
 `digest` ^0.10.7 dependency with defaults and extra features disabled. It only
 forwards the external BLS curve’s Digest interface into the approved SHA-2 0.11
-provider; it introduces no algorithm. The 2026-11-11 maintainer approval includes
-independent byte/admission comparisons and installed BLS/certificate checks.
+provider; it introduces no algorithm.
 Other owners, versions, build/dev/target edges and consumer relaxations remain
 refused; stricter consumer rules still apply.
 

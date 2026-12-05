@@ -34,8 +34,7 @@ release/publication/deployment acceptance gates remain in force.
 
 ## Host-specific setup and commands
 
-Rust workflows can adopt the shared [toolchain preparation action](rust-toolchains.md)
-while keeping their own development/MSRV selections and qualification gates.
+Prepare the selected compiler using the [Rust toolchain guide](rust-toolchains.md#preparation). The two-compiler action is for approved compiler exceptions.
 
 Dependency installation and CI/deployment setup may differ by host. Document
 those differences at the owning boundary and preserve the same product

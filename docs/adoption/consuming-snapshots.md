@@ -8,7 +8,7 @@ may download the selected archive, tools and locked dependencies.
 ## Start here
 
 For a Rust consumer, use this sequence. Select a published, reviewed release;
-the `0.47.6` examples below are a concrete selection, not a latest-version alias.
+replace `<version>` below with that exact version in every maintained workspace.
 
 1. Add the root pin and each member's inherited dev-dependency and cargo-machete
    exemption under [Cargo selection](#cargo-selection-and-installation). From each maintained workspace root, run
@@ -87,7 +87,7 @@ Declare the exact version once in root `Cargo.toml`:
 
 ```toml
 [workspace.dependencies]
-toko-tooling = "=0.47.6"
+toko-tooling = "=<version>"
 ```
 
 Every real workspace package, including a root package and private/test packages,
@@ -112,7 +112,7 @@ keep the ordinary dev-dependency.
 Merge the cargo-machete exemption with existing entries: the dependency supplies
 installed source tooling, not imported Rust APIs. Do not add an artificial Rust
 import. Do not create a package to hold this dependency. A standalone package
-without `[workspace]` declares `toko-tooling = "=0.47.6"` directly in its root
+without `[workspace]` declares `toko-tooling = "=<version>"` directly in its root
 `[dev-dependencies]`, with the same exemption. The producer `toko-tooling` itself
 is exempt from consuming its own package; it validates the packaged payload.
 

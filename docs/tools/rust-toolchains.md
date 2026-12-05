@@ -90,7 +90,7 @@ Prepare it once from the repository's admitted `rust-toolchain.toml`. Rustup,
 
 ```yaml
 - name: Prepare the selected Rust compiler
-  run: bash scripts/dev/prepare-rust-toolchain.sh --toolchain-file rust-toolchain.toml
+  run: bash vendor/toko-tooling/scripts/dev/prepare-rust-toolchain.sh --toolchain-file rust-toolchain.toml
 ```
 
 Declare rustfmt, Clippy and applicable targets in that file. Consolidate duplicate
@@ -114,7 +114,7 @@ components when the minimum-toolchain lane also runs lint or formatting.
 Local setup or single-toolchain CI lanes can call the same installer directly:
 
 ```bash
-bash scripts/dev/prepare-rust-toolchain.sh 1.100.0 \
+bash vendor/toko-tooling/scripts/dev/prepare-rust-toolchain.sh 1.100.0 \
   --component clippy --component rustfmt --target wasm32-unknown-unknown
 ```
 
@@ -128,8 +128,8 @@ When policy already lives in TOML, put the prepared Mike Farah `yq` and `jq`
 on PATH and select the existing file:
 
 ```bash
-bash scripts/dev/prepare-rust-toolchain.sh --toolchain-file rust-toolchain.toml
-bash scripts/dev/prepare-rust-toolchain.sh --workspace-manifest Cargo.toml \
+bash vendor/toko-tooling/scripts/dev/prepare-rust-toolchain.sh --toolchain-file rust-toolchain.toml
+bash vendor/toko-tooling/scripts/dev/prepare-rust-toolchain.sh --workspace-manifest Cargo.toml \
   --target wasm32-unknown-unknown
 ```
 
@@ -148,7 +148,7 @@ Validation callers that need only the workspace floor can use the same read-only
 projection without calling the installer:
 
 ```bash
-minimum="$(bash scripts/ci/read-cargo-workspace-rust-version.sh Cargo.toml)"
+minimum="$(bash vendor/toko-tooling/scripts/ci/read-cargo-workspace-rust-version.sh Cargo.toml)"
 ```
 
 This reader needs only prepared `yq` and `jq`, so it works before Cargo/Rust

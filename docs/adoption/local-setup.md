@@ -27,8 +27,8 @@ used by normal operation, without creating stores, probing installed binaries,
 invoking Cargo/Rustup or downloading. For example:
 
 ```bash
-bash scripts/dev/install-rust-tools.sh --consumer "$PWD" --describe
-bash scripts/dev/install-ic-tools.sh --consumer "$PWD" --tool wasm-opt --describe
+bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$PWD" --describe
+bash vendor/toko-tooling/scripts/dev/install-ic-tools.sh --consumer "$PWD" --tool wasm-opt --describe
 ```
 
 Catalog selections include absolute consumer/catalog/source paths, the installer

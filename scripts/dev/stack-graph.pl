@@ -4,6 +4,7 @@ use warnings;
 use Cwd qw(abs_path);
 use File::Basename qw(dirname);
 use File::Spec;
+use File::Path qw(make_path);
 use File::Temp qw(tempfile);
 use FindBin;
 use Getopt::Long qw(GetOptions);
@@ -17,16 +18,17 @@ GetOptions('parent=s' => \$parent, 'catalog=s' => \$catalog_file,
     'help' => \$help) or die "Use --help for usage\n";
 if ($help) {
     print "Usage: perl scripts/dev/stack-graph.pl (--write | --check) [--parent DIR]\n",
-        "Read catalogued local sibling manifests, then update or check the README\n",
+        "Read catalogued local sibling manifests, then update or check the local\n",
         "overview and docs/fleet/stack.md evidence. No builds, downloads or sibling edits.\n",
-        "Advanced: --catalog FILE --output-root DIR (defaults to this checkout).\n";
+        "Advanced: --catalog FILE --output-root DIR (defaults to target/stack-graph).\n";
     exit 0;
 }
 die "Select exactly one of --write or --check; use --help\n"
     if @ARGV || (!!$write == !!$check);
 $parent //= "$root/..";
 $parent = abs_path($parent) // die "Cannot find sibling parent\n";
-$output_root //= $root;
+my $local_report = !defined $output_root;
+$output_root //= "$root/target/stack-graph";
 $catalog_file //= "$root/docs/fleet/stack-catalog.json";
 
 sub read_file {
@@ -402,7 +404,9 @@ for my $selection (['docs/fleet/overview.md', $overview_diagram], ['docs/fleet/s
     my ($relative, $generated) = @$selection;
     my $file = "$output_root/$relative";
     die "Refusing symlink output: $file\n" if -l $file;
-    my $old = read_file($file);
+    make_path(dirname($file)) if $local_report && $write;
+    my $old = $local_report && !-e $file && $write
+        ? "<!-- stack-graph:start -->\n<!-- stack-graph:end -->\n" : read_file($file);
     my $start = '<!-- stack-graph:start -->';
     my $end = '<!-- stack-graph:end -->';
     die "Expected one generated block in $file\n"

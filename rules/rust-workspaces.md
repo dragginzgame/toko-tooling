@@ -423,18 +423,6 @@ Do not copy generic release machinery into every consumer, or claim multi-lock
 support merely from this policy. Qualify shared mechanics before consumer release
 adoption; keep any existing qualified adapter narrowly scoped until replacement.
 
-### Approved IcyDB layout
-
-The 2026-10-07 permission to retain IcyDB's `crates/`, `canisters/`, `schema/`
-and `testing/` trees is historical migration context. The maintainer's 2026-11-09
-common product/qualification standard supersedes that general layout exemption.
-During scoped adoption, classify actual product schemas/tools and qualification
-fixtures separately, preserve package identities and move them into the standard
-owners. Do not collapse IcyDB's independently resolved Canic qualification into
-the product graph. This policy change is not authority to edit IcyDB or silently
-move packages during unrelated maintenance; complete its migration as a coherent,
-separately scoped consumer task.
-
 ## Adoption and verification
 
 Adopt the reviewed [baseline snapshot](../docs/adoption/consuming-snapshots.md)
