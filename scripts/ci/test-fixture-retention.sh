@@ -51,12 +51,39 @@ validation_directory_case() (
         [[ ! -s "$GITHUB_OUTPUT" ]]
     done
 )
+portable_failure_case() (
+    mkdir -p "$fixture/portable/bin"
+    export RETENTION_REAL_BASH="$BASH"
+    printf '#!%s\n' "$BASH" > "$fixture/portable/bin/bash"
+    cat >> "$fixture/portable/bin/bash" <<'SCRIPT'
+case "${1:-}" in
+    */test-fixture-timing.sh) exit 24 ;;
+esac
+exec "$RETENTION_REAL_BASH" "$@"
+SCRIPT
+    chmod +x "$fixture/portable/bin/bash"
+    status=0
+    printf '#!/bin/sh\nexit 99\n' > "$fixture/portable/editor"
+    chmod +x "$fixture/portable/editor"
+    TMPDIR="$fixture/portable" PATH="$fixture/portable/bin:$PATH" \
+        CARGO_RELEASE_METADATA_EDITOR="$fixture/portable/editor" CARGO_RELEASE_METADATA_MAX_BYTES=1 \
+        "$BASH" "$ROOT/scripts/ci/test-portable-tools.sh" > "$fixture/portable.log" 2>&1 || status=$?
+    [[ "$status" == 24 ]] || exit 1
+    set -- "$fixture/portable"/toko-tooling-test.*
+    [[ $# == 1 ]]
+    awk -F '\t' 'END {exit !(NF == 3 && $1 == "test-fixture-timing.sh" && $3 == 24)}' "$1/timings.tsv"
+)
+if [[ $# == 1 && $1 == --portable-failure ]]; then
+    portable_failure_case
+    fixture_complete=true
+    exit 0
+fi
 if [[ ${1:-} == --validation-directory || $# == 0 ]]; then
     validation_directory_case
     if [[ $# == 1 ]]; then fixture_complete=true; exit 0; fi
 fi
 if [[ $# != 0 && ! ( $# == 1 && "$1" == --vendor-only ) ]]; then
-    echo 'usage: test-fixture-retention.sh [--vendor-only|--validation-directory]' >&2; exit 2
+    echo 'usage: test-fixture-retention.sh [--vendor-only|--validation-directory|--portable-failure]' >&2; exit 2
 fi
 # Keep consumer identity distinct from the installed helper owner. Source the
 # helper relatively, then change cwd before probing consumer-owned initialization.
@@ -439,21 +466,9 @@ set -- "$fixture/assertion-disk"/runner-disk-test.*
     "$(cat "$1/workspace [one]/artifact")" == 'retained build/evidence input' ]] || exit 1
 grep -F 'before build: 4 MiB available; 4 MiB required' "$1/output.log" > /dev/null
 
-mkdir "$fixture/bin" "$fixture/cloc" "$fixture/portable"
-export RETENTION_REAL_BASH="$BASH"
-cat > "$fixture/bin/cloc" <<'SCRIPT'
-#!/usr/bin/env bash
-exit 23
-SCRIPT
-# Write the absolute interpreter directly: BSD sed replacement can join lines.
-printf '#!%s\n' "$BASH" > "$fixture/bin/bash"
-cat >> "$fixture/bin/bash" <<'SCRIPT'
-case "${1:-}" in
-    */verify-file-checksum.sh) exit 24 ;;
-esac
-exec "$RETENTION_REAL_BASH" "$@"
-SCRIPT
-chmod +x "$fixture/bin/"*
+mkdir "$fixture/bin" "$fixture/cloc"
+printf '#!/bin/sh\nexit 23\n' > "$fixture/bin/cloc"
+chmod +x "$fixture/bin/cloc"
 # Isolate the report from this checkout's prepared host set so the failing
 # cloc substitute exercises retention even when local tools take precedence.
 mkdir -p "$fixture/source"
@@ -465,15 +480,7 @@ TMPDIR="$fixture/cloc" PATH="$fixture/bin:$PATH" RUSTUP_AUTO_INSTALL=0 \
 set -- "$fixture/cloc"/shared-cloc-test.*
 [[ $# == 1 && -f "$1/scopes/Cargo.toml" && -f "$1/scopes/src/lib.rs" ]] || exit 1
 
-status=0
-printf '#!/bin/sh\nexit 99\n' > "$fixture/portable/editor"
-chmod +x "$fixture/portable/editor"
-TMPDIR="$fixture/portable" PATH="$fixture/bin:$PATH" \
-    CARGO_RELEASE_METADATA_EDITOR="$fixture/portable/editor" CARGO_RELEASE_METADATA_MAX_BYTES=1 \
-    "$BASH" "$ROOT/scripts/ci/test-portable-tools.sh" > "$fixture/portable.log" 2>&1 || status=$?
-[[ "$status" == 24 ]] || exit 1
-set -- "$fixture/portable"/toko-tooling-test.*
-[[ $# == 1 && -f "$1/input.txt" ]] || exit 1
+portable_failure_case
 
 # Timing and child-stop behavior are qualified independently by
 # test-fixture-timing.sh; no suite ordering is assumed here.

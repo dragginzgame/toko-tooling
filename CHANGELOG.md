@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.48.3] - Unreleased
+
+### 🛠️ Tooling
+
+- Fix the portable CI retention test to verify the failed child in the retained timing report.
+
 ## [0.48.2] - 2026-12-05
 
 ### 🥾 Governance
