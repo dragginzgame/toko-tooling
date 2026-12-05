@@ -1127,7 +1127,7 @@ Explicit assignment instructions take precedence.
 Use owning GitHub issues for follow-up; no parallel local trackers. CI/issue
 maintenance and scheduled work run only when activated. Read [feedback details](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/rules/engineering-details.md#feedback-and-handoff)
 when reporting findings across repositories or maintaining issues.
-Use the [shared audit methods](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/audits/README.md) for selected code/structural
+Use the [shared audit methods](https://github.com/dragginzgame/toko-tooling/blob/5e6f202cfda5dc47ced73499db1c96b83d835000/audits/README.md) for selected code/structural
 audits; adoption activates neither an audit schedule nor repair authority.
 
 ### Repository handoff files
